@@ -131,50 +131,46 @@ def status_block(nodes: list[dict]) -> str:
     proved_cited = proved_citations(nodes)
     draft = [n["id"] for n in nodes if n["state"] == "DRAFT_SORRY"]
     proved = sum(counts.get(s, 0) for s in PROVED_STATES)
-    state_label = proved_state_label(counts)
-    audited = counts.get("PROVED", 0) == proved and proved > 0
-    sentence = (
-        f"{len(nodes)} registered nodes: {proved} {state_label} "
-        f"(statements of the paper, proved"
-        f"{' and independently audited' if audited else ''}), "
-        f"{counts['FROZEN']} FROZEN "
-        f"(cited external inputs, stated as hypotheses; {len(companions)} "
-        "of them with a proved companion"
-        + (f", {len(bridges)} proved by a separate theorem" if bridges else "") + ")")
+    paper_sealed = sum(n["id"].startswith("N-") and n["state"] in PROVED_STATES
+                       for n in nodes)
+    stated = counts["FROZEN"]
+    sentence = (f"{len(nodes)} statements are listed in `ledger/manifest.yaml`. {proved} are proved: "
+                f"{paper_sealed} statements of the paper and {proved - paper_sealed} results of "
+                "other works that the paper quotes")
+    if stated:
+        sentence += (f". The remaining {'one is a result of another work' if stated == 1 else f'{stated} are results of other works'} "
+                     "that the statements using "
+                     f"{'it take' if stated == 1 else 'them take'} as a hypothesis")
+        if len(bridges) == stated:
+            sentence += f"; a separate theorem proves {'it' if stated == 1 else 'them'}"
     other = [f"{count} {state}" for state, count in sorted(counts.items())
              if state not in {*PROVED_STATES, "FROZEN"}]
     if other:
         sentence += "; " + ", ".join(other)
-    paper_sealed = sum(n["id"].startswith("N-") and n["state"] in PROVED_STATES
-                       for n in nodes)
     body = [f"Status: **{sentence}.**", "",
-            f"The {state_label} count includes {paper_sealed} paper statements and "
-            f"{len(companions)} companion theorems. Their proofs are machine-checked,",
-            "and their axiom closures are exactly Lean's three standard axioms "
-            "`propext`, `Classical.choice` and `Quot.sound`: no `sorry`, and no "
-            "axiom added by this development.",
-            "Run `python3 tools/check_axioms.py` to verify the registered theorems."]
+            "The proofs are machine-checked, and their axioms are exactly Lean's three standard "
+            "axioms `propext`, `Classical.choice` and `Quot.sound`: no `sorry`, and no axiom added "
+            "by this development. Run `python3 tools/check_axioms.py` to verify the listed theorems."]
     if draft:
         body += ["", "Proofs in progress: " + ", ".join(f"`{nid}`" for nid in draft) + "."]
     if companions:
-        body += ["", "Proved companions: " + ", ".join(
-            f"`{nid}` → `{companion['id']}`" for nid, companion in sorted(companions.items())) + ".",
-            "Companions discharge a cited input under their own hypotheses;",
-            "see [the certificate](CERTIFICATE.md) for their scope."]
+        body += ["", "Results of other works proved under their own hypotheses: " + ", ".join(
+            f"`{companion['export']}`" for _, companion in sorted(companions.items())) + ".",
+            "See [the certificate](CERTIFICATE.md) for their scope."]
     if bridges:
-        body += ["", "Cited inputs proved by a separate theorem: " + ", ".join(
-            f"`{nid}` (`{b['export']}` in `{b['file']}`)" for nid, b in sorted(bridges.items())) + ".",
-            "The frozen statements that carry them are restated without them by applying",
+        body += ["", "Results of other works proved by a separate theorem: " + ", ".join(
+            f"`{b['export']}` (in `{b['file']}`)" for _, b in sorted(bridges.items())) + ".",
+            "The statements that take it as a hypothesis are restated without it by applying "
             "that theorem."]
     if proved_cited:
-        body += ["", "Cited inputs proved outright, as ordinary proved theorem nodes: " + ", ".join(
-            f"`{n['id']}` (`{n['export']}`)" for n in proved_cited) + ".",
-            "No frozen statement carries any of them as a hypothesis."]
+        body += ["", "Results of other works proved outright: " + ", ".join(
+            f"`{n['export']}`" for n in proved_cited) + ".",
+            "No statement takes any of them as a hypothesis."]
     names = unconditional_names()
     if names:
-        body += ["", "Corollaries with every cited input discharged:", ""]
+        body += ["", "Corollaries with every result of another work discharged:", ""]
         body += [f"- `{name}`" for name in names]
-        body += ["", "These retain the other hypotheses of the corresponding frozen statements."]
+        body += ["", "These keep the other hypotheses of the corresponding statements."]
     body += ["", "This section is generated by `python3 tools/sync_docs.py --write`."]
     return "\n".join(body)
 
