@@ -153,7 +153,7 @@ theorem indicator_sum_hitEvent_add_noHit (C : ℕ → Finset V) (ε : ℝ) (ℓ 
       · rw [ite_eq_left rfl]
         exact Set.indicator_of_mem
           (Set.mem_inter hi₀trap
-            (Set.mem_setOf.2 fun j hj => hmin j hj)) _
+            (Set.mem_ofPred.2 fun j hj => hmin j hj)) _
       · rw [ite_eq_right hne]
         by_cases hlt : i < i₀
         · exact Set.indicator_of_notMem (fun h => hmin i hlt h.1) _
@@ -169,7 +169,7 @@ theorem indicator_sum_hitEvent_add_noHit (C : ℕ → Finset V) (ε : ℝ) (ℓ 
         (hitEvent C ε i).indicator (fun _ => (1 : ℝ)) ξ = 0 :=
       fun i hi => Set.indicator_of_notMem (fun h => hex i (Finset.mem_range.1 hi) h.1) _
     rw [Finset.sum_congr rfl hzero, Finset.sum_const_zero]
-    rw [Set.indicator_of_mem (Set.mem_setOf.2 fun i _ => hex i (by omega)) _]
+    rw [Set.indicator_of_mem (Set.mem_ofPred.2 fun i _ => hex i (by omega)) _]
     ring
 
 

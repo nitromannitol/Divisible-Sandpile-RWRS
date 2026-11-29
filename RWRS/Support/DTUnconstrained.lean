@@ -107,7 +107,7 @@ theorem uncTime_lt (G : SimpleGraph V) [G.LocallyFinite] (r : ℕ)
     simp only [uncTime, uncStageState, uncStageStep]
     rw [← hn]
     simp only [dite_eq_left hex]
-    exact ENat.coe_lt_coe.mpr (Nat.find_spec hex).1
+    exact ENat.natCast_lt_natCast.mpr (Nat.find_spec hex).1
   · simp only [uncTime, uncStageState, uncStageStep]
     split
     · exact absurd (by assumption) hfin

@@ -39,7 +39,7 @@ theorem trapPotential_trapRuleCapped_eq_zero_of_noHit (r : ℕ) (C : V → Finse
       stageState_eq_of_lt_stageCnt r C ℓ K N X hjlt
     have hTi : (uncTime G r C X i).toNat = trapRuleCapped G r C ℓ K N ε ξ X := by
       rw [← hstage, hagree]
-    refine hξ i hjlt (Set.mem_setOf.2 fun v hv => htrap v ?_)
+    refine hξ i hjlt (Set.mem_ofPred.2 fun v hv => htrap v ?_)
     rw [← hTi]
     exact hv
 

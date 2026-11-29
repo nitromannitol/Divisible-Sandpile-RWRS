@@ -44,7 +44,7 @@ theorem walkEvent2_inter_exit_subset_walkGood (r : ℕ) (C : V → Finset V) (�
     by_contra hcon
     have hstayn : X ∈ LatticeProb.Graph.stayIn (K : Set V) n := by
       rw [LatticeProb.Graph.stayIn_eq_lt_exitTime]
-      exact Set.mem_setOf.2 (not_le.1 hcon)
+      exact Set.mem_ofPred.2 (not_le.1 hcon)
     exact hnK (hstayn n le_rfl)
   have hTN : uncTime G r C X ℓ < (N : ℕ∞) :=
     lt_of_lt_of_le (lt_of_lt_of_le hlt hexitle) (by exact_mod_cast Nat.le_of_lt hnN)

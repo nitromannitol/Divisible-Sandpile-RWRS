@@ -54,20 +54,20 @@ theorem integral_partition_hitEvent_add_noHit (C : ℕ → Finset V) (ε : ℝ) 
               · have hnot : ξ ∉ hitEvent C ε i' := by
                   intro hmem
                   obtain ⟨_, hb⟩ := (hmem : ξ ∈ trapEvent (C i') ε ∩ _)
-                  exact Set.mem_setOf.1 hb i₀ (by omega) hi₀trap
+                  exact Set.mem_ofPred.1 hb i₀ (by omega) hi₀trap
                 rw [Set.indicator_of_notMem hnot])
             (fun hcon => absurd (Finset.mem_filter.1 hi₀mem).1 hcon)
         rw [hsingle, Set.indicator_of_mem hi₀hit]
       rw [hsum]
       rw [Set.indicator_of_notMem (fun hmem =>
-        Set.mem_setOf.1 (hmem : ξ ∈ {ξ' : V → ℝ | ∀ j < n, ξ' ∉ trapEvent (C j) ε})
+        Set.mem_ofPred.1 (hmem : ξ ∈ {ξ' : V → ℝ | ∀ j < n, ξ' ∉ trapEvent (C j) ε})
           i₀ (Finset.mem_range.1 hi₀lt) hi₀trap)]
       ring
     · have hnohit : ξ ∈ {ξ : V → ℝ | ∀ j < n, ξ ∉ trapEvent (C j) ε} := by
         by_contra hcon
         have hex' : ∃ j < n, ξ ∈ trapEvent (C j) ε := by
           by_contra hno
-          exact hcon (Set.mem_setOf.2 (by
+          exact hcon (Set.mem_ofPred.2 (by
             intro j hj
             by_contra htrap
             exact hno ⟨j, hj, htrap⟩))

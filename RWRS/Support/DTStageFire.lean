@@ -32,7 +32,7 @@ theorem trapRuleCapped_eq_stageTime_of_hitEvent (r : ℕ) (C : V → Finset V)
     stageState_eq_of_lt_stageCnt r C ℓ K N X hi
   have hTiN : (uncTime G r C X i).toNat < N := toNat_lt_of_lt_coe _ _ hok.1
   obtain ⟨ha, hb⟩ := hξ
-  have ha' : ∀ v ∈ C (X ((uncTime G r C X i).toNat)), ξ v ≤ -ε := Set.mem_setOf.1 ha
+  have ha' : ∀ v ∈ C (X ((uncTime G r C X i).toNat)), ξ v ≤ -ε := Set.mem_ofPred.1 ha
   have hb' : ∀ j < i, ξ ∉ trapEvent (C (X ((uncTime G r C X j).toNat))) ε := hb
   have hstageeq : (stageState G r C K N X i).1 = (uncTime G r C X i).toNat := by
     rw [hagree]
@@ -66,7 +66,7 @@ theorem trapRuleCapped_eq_stageTime_of_hitEvent (r : ℕ) (C : V → Finset V)
           ne_top_of_lt (stageOK_of_lt_stageCnt r C ℓ K N X hjlt).2.1
         have := ENat.toNat_le_toNat hmono hjne
         omega
-      refine hb' j hji (Set.mem_setOf.2 ?_)
+      refine hb' j hji (Set.mem_ofPred.2 ?_)
       intro v hv
       exact htrap v (by rw [← hjT]; exact hv)
 
