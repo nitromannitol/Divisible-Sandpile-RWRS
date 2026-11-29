@@ -1,5 +1,5 @@
 import RWRS.Network
-import LatticeProb.Prob.ConditionalMeasure
+import LatticeProb.Prob.MarkovAndConditionalLaws.ConditionalMeasure
 
 /-!
 # Conditional laws of rooted graphs

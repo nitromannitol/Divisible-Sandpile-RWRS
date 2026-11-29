@@ -9,7 +9,7 @@ weight, which lives in the universe of the ambient vertex type.
 -/
 import RWRS.Setting
 import RWRS.Support.PaleyZygmund
-import LatticeProb.Prob.Moments
+import LatticeProb.Prob.MomentInequalities.Moments
 import Mathlib.Probability.Independence.Basic
 import Mathlib.Probability.Moments.Variance
 

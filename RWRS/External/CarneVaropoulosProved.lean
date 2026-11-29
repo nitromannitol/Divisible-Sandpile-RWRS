@@ -4,7 +4,7 @@ import RWRS.Support.Transience
 import LatticeProb.Graph.ExitTime
 import LatticeProb.Graph.Nash
 import LatticeProb.Graph.Reach
-import LatticeProb.Walk.SRWTail
+import LatticeProb.Walk.SimpleRandomWalkKernels.SRWTail
 
 set_option linter.unusedSimpArgs false
 

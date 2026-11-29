@@ -9,7 +9,7 @@ no single weight carries a positive fraction of the total is used through
 `∑_v w_v^2 / (∑_v w_v)^2 → 0`.
 -/
 import RWRS.Support.ClockRatio
-import LatticeProb.Prob.Moments
+import LatticeProb.Prob.MomentInequalities.Moments
 import Mathlib.Probability.Independence.InfinitePi
 
 namespace RWRS.Support

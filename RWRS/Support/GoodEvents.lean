@@ -12,7 +12,7 @@ and membership in the `limsup` of a sequence of sets is the infinitude of the
 index set.
 -/
 import RWRS.Support.Spike
-import LatticeProb.Prob.Blocks
+import LatticeProb.Prob.MomentInequalities.Blocks
 import Mathlib.Probability.BorelCantelli
 
 namespace RWRS.Support

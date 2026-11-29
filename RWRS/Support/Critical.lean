@@ -30,7 +30,7 @@ import RWRS.Support.PositivePart
 import RWRS.Support.Truncation
 import RWRS.External.EfronStein
 import RWRS.Support.Swap
-import LatticeProb.Prob.HewittSavage
+import LatticeProb.Prob.ErgodicTheorems.HewittSavage
 
 namespace RWRS.Support
 

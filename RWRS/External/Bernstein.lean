@@ -13,7 +13,7 @@ of the sum into a product, and Chernoff's bound at `λ = t/(B² + Mt/3)`, where
 -/
 import RWRS.Setting
 import Mathlib.Probability.Independence.Basic
-import LatticeProb.Prob.Bernstein
+import LatticeProb.Prob.BernsteinMomentBounds.Bernstein
 
 open MeasureTheory
 

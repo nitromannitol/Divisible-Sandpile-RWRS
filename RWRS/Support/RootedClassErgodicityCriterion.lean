@@ -1,5 +1,5 @@
 import RWRS.Support.RootedClassPathTail
-import LatticeProb.Prob.ErgodicDecomposition
+import LatticeProb.Prob.ErgodicTheorems.ErgodicDecomposition
 
 /-!
 # Ergodicity from class-walk averages

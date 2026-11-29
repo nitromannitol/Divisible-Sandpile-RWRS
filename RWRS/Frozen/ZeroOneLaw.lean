@@ -14,7 +14,7 @@ supremum; the scenery is the excess mass `ξ = σ - 1`, which is i.i.d. exactly
 when `σ` is.
 -/
 import RWRS.Support.Swap
-import LatticeProb.Prob.HewittSavage
+import LatticeProb.Prob.ErgodicTheorems.HewittSavage
 import RWRS.External.VoltageFunctionConnected
 
 open MeasureTheory

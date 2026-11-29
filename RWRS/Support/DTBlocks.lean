@@ -12,7 +12,7 @@ probability of the conditioning, divided by the probability of the block event
 it sits in.
 -/
 import RWRS.Support.DTAdmissible
-import LatticeProb.Prob.Blocks
+import LatticeProb.Prob.MomentInequalities.Blocks
 
 namespace RWRS.Support
 

@@ -1,5 +1,5 @@
 import RWRS.Support.RootedClassPathShift
-import LatticeProb.Prob.Birkhoff
+import LatticeProb.Prob.ErgodicTheorems.Birkhoff
 
 /-!
 # Time averages along rooted-class paths

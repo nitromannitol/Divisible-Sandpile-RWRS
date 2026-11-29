@@ -10,7 +10,7 @@ no hypothesis of any frozen statement carries it any longer.
 -/
 import RWRS.Setting
 import Mathlib.Probability.Moments.Variance
-import LatticeProb.Prob.EfronSteinCountable
+import LatticeProb.Prob.MomentInequalities.EfronSteinCountable
 
 open MeasureTheory
 open scoped ENNReal

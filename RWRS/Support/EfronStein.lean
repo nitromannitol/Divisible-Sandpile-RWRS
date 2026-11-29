@@ -9,7 +9,7 @@ is the library's `Function.update` and whose `iidLaw` is the library's
 -/
 import RWRS.External.EfronStein
 import RWRS.Support.Countable
-import LatticeProb.Prob.EfronSteinCountable
+import LatticeProb.Prob.MomentInequalities.EfronSteinCountable
 
 open MeasureTheory
 open scoped ENNReal

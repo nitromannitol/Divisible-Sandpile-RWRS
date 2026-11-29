@@ -6,7 +6,7 @@ hypothesis of any frozen statement carries it any longer.
 -/
 import RWRS.Setting
 import Mathlib.Probability.Independence.Basic
-import LatticeProb.Prob.VonBahrEsseenSum
+import LatticeProb.Prob.MomentInequalities.VonBahrEsseenSum
 
 open MeasureTheory
 

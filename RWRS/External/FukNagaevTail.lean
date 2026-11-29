@@ -6,7 +6,7 @@ hypothesis of any frozen statement carries it any longer.
 -/
 import RWRS.Setting
 import Mathlib.Probability.Independence.Basic
-import LatticeProb.Prob.FukNagaev
+import LatticeProb.Prob.BernsteinMomentBounds.FukNagaev
 
 open MeasureTheory
 

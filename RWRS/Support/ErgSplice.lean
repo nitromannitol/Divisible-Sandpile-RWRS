@@ -11,7 +11,7 @@ and it reads the marks only inside the ball, which is what makes two such
 averages at distant roots independent.
 -/
 import RWRS.Support.ErgReroot
-import LatticeProb.Prob.Splice
+import LatticeProb.Prob.ProductMeasuresAndResampling.Splice
 
 namespace RWRS.Support
 

@@ -11,7 +11,7 @@ permutation of the vertex set, and the i.i.d. law is invariant under such a
 permutation.
 -/
 import RWRS.Network
-import LatticeProb.Prob.ZeroOne
+import LatticeProb.Prob.ErgodicTheorems.ZeroOne
 
 namespace RWRS.Support
 

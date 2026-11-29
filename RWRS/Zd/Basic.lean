@@ -6,7 +6,7 @@ degree `2d`, and the averaging operator is `LatticeProb.walkOp`.
 -/
 import RWRS.Support.HeatBasic
 import RWRS.Support.Green
-import LatticeProb.Site
+import LatticeProb.Lattice.Site
 
 namespace RWRS.Zd
 

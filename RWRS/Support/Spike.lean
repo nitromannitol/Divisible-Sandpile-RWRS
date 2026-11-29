@@ -12,7 +12,7 @@ at most `exp(-|S| p)`, and the construction makes `|S| p` bounded below.
 import RWRS.Support.WeakLaw
 import RWRS.Support.PipeTree
 import RWRS.Support.GadgetBall
-import LatticeProb.Prob.FiniteMarginal
+import LatticeProb.Prob.MomentInequalities.FiniteMarginal
 
 namespace RWRS.Support
 
