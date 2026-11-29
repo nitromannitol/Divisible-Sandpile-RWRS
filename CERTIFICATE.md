@@ -24,12 +24,12 @@ named in the table below.
 
 | | |
 |---|---|
-| Lean toolchain | `leanprover/lean4:v4.32.0` |
-| Mathlib revision | `81a5d257c8e410db227a6665ed08f64fea08e997` |
+| Lean toolchain | `leanprover/lean4:v4.35.0-rc2` |
+| Mathlib revision | `065356127b1dc0016f66b7283ce0ce2c4055aa55` |
 | Paper (`paper/rwrs.tex`) SHA-256 | `809373589ee57976f2eb57cd62a1cb1d94d8e66ac576632be65385e9a06ded6c` |
-| Build | succeeded, 9077 jobs |
+| Build | succeeded, 9353 jobs |
 | Build warnings | 0 |
-| Generated | 2026-11-21 |
+| Generated | 2026-11-29 |
 
 ## Reproducing it
 
