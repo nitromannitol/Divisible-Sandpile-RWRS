@@ -249,9 +249,9 @@ main theorems and what they use. The dependencies are public repositories, used 
 recorded in [`lake-manifest.json`](lake-manifest.json):
 
 - mathlib: `https://github.com/leanprover-community/mathlib4` at
-  `81a5d257c8e410db227a6665ed08f64fea08e997`;
+  `065356127b1dc0016f66b7283ce0ce2c4055aa55`;
 - Lattice-Probability: `https://github.com/nitromannitol/Lattice-Probability` at
-  `9d44b4d4670df393bb86ac5a4e042f215001cddf`.
+  `4813e841be22ce80bb1ad2d24ba606a63eb98b8a`.
 
 To reproduce the axiom reports, build the comparator pairs and run the checkers (Python 3 and
 PyYAML, `pip install pyyaml`):
