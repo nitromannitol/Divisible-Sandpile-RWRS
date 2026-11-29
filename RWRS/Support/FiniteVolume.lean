@@ -64,7 +64,7 @@ theorem bddAbove_stopValuesExit (hdeg : ∀ v : V, 0 < G.degree v) (ξ : V → �
     have h2 : ((τ X : ℕ) : ℝ)
         ≤ (((LatticeProb.Graph.exitTime (K : Set V) X).toNat : ℕ) : ℝ) := by
       have : (τ X : ℕ∞) ≤ ((LatticeProb.Graph.exitTime (K : Set V) X).toNat : ℕ∞) := by
-        rw [ENat.coe_toNat hX]
+        rw [ENat.natCast_toNat hX]
         exact hτle X
       exact_mod_cast this
     have h3 : (0 : ℝ) ≤ stepBound G ξ K := stepBound_nonneg ξ K

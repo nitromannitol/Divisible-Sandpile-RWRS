@@ -105,18 +105,18 @@ theorem killedHeat_pipeSub (C : Set (List (Fin B) × ℕ)) :
       intro u v
       by_cases hu : (u : List (Fin B) × ℕ) ∈ C
       · have hu' : u ∈ Subtype.val ⁻¹' C := hu
-        simp only [RWRS.killedHeat, if_pos hu, if_pos hu']
+        simp only [RWRS.killedHeat, ite_eq_left hu, ite_eq_left hu']
         by_cases huv : u = v
         · simp [huv]
         · have : (u : List (Fin B) × ℕ) ≠ v.1 := fun h => huv (Subtype.ext h)
           simp [huv, this]
       · have hu' : u ∉ Subtype.val ⁻¹' C := hu
-        simp only [RWRS.killedHeat, if_neg hu, if_neg hu']
+        simp only [RWRS.killedHeat, ite_eq_right hu, ite_eq_right hu']
   | succ k ih =>
       intro u v
       by_cases hu : (u : List (Fin B) × ℕ) ∈ C
       · have hu' : u ∈ Subtype.val ⁻¹' C := hu
-        simp only [RWRS.killedHeat, if_pos hu, if_pos hu']
+        simp only [RWRS.killedHeat, ite_eq_left hu, ite_eq_left hu']
         have hw := walkOp_pipeSub (fun y : List (Fin B) × ℕ =>
           RWRS.killedHeat (pipeGraph B L false) C k y v.1) u
         rw [← hw]
@@ -124,7 +124,7 @@ theorem killedHeat_pipeSub (C : Set (List (Fin B) × ℕ)) :
         funext z
         exact ih z v
       · have hu' : u ∉ Subtype.val ⁻¹' C := hu
-        simp only [RWRS.killedHeat, if_neg hu, if_neg hu']
+        simp only [RWRS.killedHeat, ite_eq_right hu, ite_eq_right hu']
 
 /-- The killed Green's function transfers from `pipeSub` to the ambient graph the same way
 as the heat kernel, summing `killedHeat_pipeSub` over time and dividing by the shared
@@ -177,7 +177,7 @@ theorem reachable_pipeRootSub (hL : ∀ j, 1 ≤ j → 1 ≤ L j) :
 /-- The tree of pipes `pipeSub` is connected: every site reaches the root by
 `reachable_pipeRootSub`, hence any two sites reach each other. -/
 theorem pipeSub_connected (hL : ∀ j, 1 ≤ j → 1 ≤ L j) : (pipeSub B L).Connected := by
-  haveI : Nonempty (pipeSites B L) := ⟨pipeRootSub B L⟩
+  have : Nonempty (pipeSites B L) := ⟨pipeRootSub B L⟩
   refine SimpleGraph.Connected.mk ?_
   intro u v
   exact ((reachable_pipeRootSub hL _ u le_rfl).symm).trans
@@ -187,7 +187,7 @@ theorem pipeSub_connected (hL : ∀ j, 1 ≤ j → 1 ≤ L j) : (pipeSub B L).Co
 /-- The site set `pipeSites B L` is infinite whenever `B ≥ 1`: the map sending a word `w` to
 `(w, 0)` is an injection from the infinite type of words. -/
 theorem pipeSites_infinite (hB : 1 ≤ B) : Infinite (pipeSites B L) := by
-  haveI : Nonempty (Fin B) := ⟨⟨0, hB⟩⟩
+  have : Nonempty (Fin B) := ⟨⟨0, hB⟩⟩
   refine Infinite.of_injective
     (fun w : List (Fin B) => (⟨(w, 0), Or.inl rfl⟩ : pipeSites B L)) ?_
   intro a b h

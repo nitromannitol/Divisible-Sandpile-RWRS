@@ -19,7 +19,7 @@ theorem ae_eq_of_stationary_harmonic {α : Type*} [MeasurableSpace α]
     (hharm : ∀ x, f x = ∫ y, f y ∂P x) :
     ∀ᵐ p ∂(ν ⊗ₘ P), f p.2 = f p.1 := by
   let J := ν ⊗ₘ P
-  haveI : IsProbabilityMeasure J := inferInstance
+  have : IsProbabilityMeasure J := inferInstance
   let a : α × α → ℝ := fun p => f p.1
   let b : α × α → ℝ := fun p => f p.2
   have ha : Measurable a := hf.comp measurable_fst

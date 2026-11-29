@@ -42,7 +42,7 @@ theorem measure_forall_lt (ν : Measure ℝ) [IsProbabilityMeasure ν] (S : Fins
     iidLaw V ν {Y : V → ℝ | ∀ v ∈ S, Y v < c} = ν (Set.Iio c) ^ S.card := by
   classical
   set T : (V → ℝ) → ({x // x ∈ S} → ℝ) := fun ω i => ω (i : V) with hT
-  have hTm : Measurable T := measurable_pi_lambda _ fun i => measurable_pi_apply (i : V)
+  have hTm : Measurable T := Measurable.of_eval fun i => measurable_pi_apply (i : V)
   have hmap : (iidLaw V ν).map T = Measure.pi fun _ : {x // x ∈ S} => ν :=
     LatticeProb.infinitePi_map_comp ν (fun i : {x // x ∈ S} => (i : V))
       Subtype.val_injective
@@ -60,11 +60,11 @@ theorem le_measure_exists_ge (ν : Measure ℝ) [IsProbabilityMeasure ν] (S : F
     1 - ν (Set.Iio c) ^ S.card
       ≤ iidLaw V ν {Y : V → ℝ | ∃ v ∈ S, c ≤ Y v} := by
   classical
-  haveI : IsProbabilityMeasure (iidLaw V ν) := by
+  have : IsProbabilityMeasure (iidLaw V ν) := by
     rw [iidLaw]; infer_instance
   have hcompl : {Y : V → ℝ | ∃ v ∈ S, c ≤ Y v} = {Y : V → ℝ | ∀ v ∈ S, Y v < c}ᶜ := by
     ext Y
-    simp [Set.mem_setOf_eq, Set.mem_compl_iff, not_forall, not_lt]
+    simp [Set.mem_ofPred_eq, Set.mem_compl_iff, not_forall, not_lt]
   rw [hcompl, prob_compl_eq_one_sub (measurableSet_forall_lt S c), measure_forall_lt]
 
 /-! ### The Pareto marginal -/

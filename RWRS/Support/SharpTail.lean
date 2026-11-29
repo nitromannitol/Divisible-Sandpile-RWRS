@@ -29,14 +29,14 @@ theorem tsum_min_one_eq_top {a : ℕ → ℝ≥0∞} (hfin : ∀ t, a t ≠ ⊤)
   have hpt : ∀ t, a t ≤ min (a t) 1 + (if t ∈ S then a t else 0) := by
     intro t
     by_cases ht : t ∈ S
-    · simp only [ht, if_pos]
+    · simp only [ht, ite_eq_left]
       exact le_add_self
     · have hlt : ¬ ((1 : ℝ≥0∞) ≤ min (a t) 1) := by simpa [hSdef] using ht
       have hmin : min (a t) 1 = a t := by
         rcases min_cases (a t) (1 : ℝ≥0∞) with ⟨h1, _⟩ | ⟨h1, _⟩
         · exact h1
         · exact absurd (le_of_eq h1.symm) hlt
-      simp only [ht, if_neg, not_false_iff, add_zero, hmin]
+      simp only [ht, ite_eq_right, not_false_iff, add_zero, hmin]
       exact le_refl _
   have hle : (∑' t, a t) ≤ (∑' t, min (a t) 1) + ∑' t, (if t ∈ S then a t else 0) := by
     rw [← ENNReal.tsum_add]
@@ -62,9 +62,9 @@ theorem tsum_eq_top_of_eventually_le {f g : ℕ → ℝ≥0∞} (T : ℕ) (hg : 
   have hpt : ∀ t, g t ≤ f t + (if t < T then g t else 0) := by
     intro t
     by_cases ht : t < T
-    · simp only [ht, if_pos]
+    · simp only [ht, ite_eq_left]
       exact le_add_self
-    · simp only [ht, if_neg, not_false_iff, add_zero]
+    · simp only [ht, ite_eq_right, not_false_iff, add_zero]
       exact h t (Nat.le_of_not_lt ht)
   have hle : (∑' t, g t) ≤ (∑' t, f t) + ∑' t, (if t < T then g t else 0) := by
     rw [← ENNReal.tsum_add]

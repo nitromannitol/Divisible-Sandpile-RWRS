@@ -26,7 +26,7 @@ theorem pipeDepth_le_gadgetRadius {m : ℕ} {v : List (Fin B) × ℕ}
     (hv : v ∈ gadgetSites B L m) : pipeDepth L v ≤ gadgetRadius L m := by
   obtain ⟨hval, hlen⟩ := hv
   rcases hval with h0 | ⟨hne, h1, h2⟩
-  · rw [pipeDepth, if_pos h0]
+  · rw [pipeDepth, ite_eq_left h0]
     exact gadgetRadius_mono L hlen
   · have hpos : 1 ≤ v.1.length := List.length_pos_iff.2 hne
     obtain ⟨j, hj⟩ : ∃ j, v.1.length = j + 1 := ⟨v.1.length - 1, by omega⟩
@@ -35,7 +35,7 @@ theorem pipeDepth_le_gadgetRadius {m : ℕ} {v : List (Fin B) × ℕ}
       gadgetRadius_succ L j
     have hmono : gadgetRadius L (j + 1) ≤ gadgetRadius L m := by
       rw [← hj]; exact gadgetRadius_mono L hlen
-    rw [pipeDepth, if_neg hne0, hj]
+    rw [pipeDepth, ite_eq_right hne0, hj]
     simp only [Nat.add_sub_cancel]
     rw [hj] at h2
     omega
@@ -48,11 +48,11 @@ theorem pipePred_valid {v : List (Fin B) × ℕ} (hv : PipeValid B L v) :
   | 0 =>
       by_cases hw : w = []
       · subst hw; simp [pipePred, PipeValid]
-      · simp only [pipePred, if_neg hw]
+      · simp only [pipePred, ite_eq_right hw]
         by_cases hL2 : 2 ≤ L w.length
-        · rw [if_pos hL2]
+        · rw [ite_eq_left hL2]
           exact Or.inr ⟨hw, by dsimp only; omega, by dsimp only; omega⟩
-        · rw [if_neg hL2]
+        · rw [ite_eq_right hL2]
           exact Or.inl rfl
   | i + 1 =>
       rcases hv with h0 | ⟨hne, h1, h2⟩
@@ -76,10 +76,10 @@ theorem pipePred_length_le (v : List (Fin B) × ℕ) :
   | 0 =>
       by_cases hw : w = []
       · subst hw; simp [pipePred]
-      · simp only [pipePred, if_neg hw]
+      · simp only [pipePred, ite_eq_right hw]
         by_cases hL2 : 2 ≤ L w.length
-        · rw [if_pos hL2]
-        · rw [if_neg hL2]; simp [List.length_dropLast]
+        · rw [ite_eq_left hL2]
+        · rw [ite_eq_right hL2]; simp [List.length_dropLast]
   | i + 1 =>
       by_cases hi : i = 0
       · simp [pipePred, hi, List.length_dropLast]
@@ -100,16 +100,16 @@ theorem pipeDepth_pred_lt (hL : ∀ j, 1 ≤ j → 1 ≤ L j) {v : List (Fin B) 
       have hLpos : 1 ≤ L w.length := hL _ hpos
       have hv0 : pipeDepth L (w, 0) = gadgetRadius L j + L w.length := by
         rw [pipeDepth_zero, hj, gadgetRadius_succ, ← hj]
-      simp only [pipePred, if_neg hw]
+      simp only [pipePred, ite_eq_right hw]
       by_cases hL2 : 2 ≤ L w.length
-      · rw [if_pos hL2]
+      · rw [ite_eq_left hL2]
         have hs : L w.length - 1 = (L w.length - 2) + 1 := by omega
         have hp : pipeDepth L (w, L w.length - 1)
             = gadgetRadius L j + (L w.length - 1) := by
           rw [hs, pipeDepth_succ', hj]
           simp
         omega
-      · rw [if_neg hL2]
+      · rw [ite_eq_right hL2]
         have hp : pipeDepth L (w.dropLast, 0) = gadgetRadius L j := by
           rw [pipeDepth_zero, List.length_dropLast, hj]
           simp
@@ -158,13 +158,13 @@ theorem eq_root_of_pipeDepth_zero (hL : ∀ j, 1 ≤ j → 1 ≤ L j)
     {v : List (Fin B) × ℕ} (hv : PipeValid B L v)
     (h : pipeDepth L v = 0) : v = pipeRoot B := by
   rcases hv with h0 | ⟨hne, h1, _⟩
-  · rw [pipeDepth, if_pos h0] at h
+  · rw [pipeDepth, ite_eq_left h0] at h
     have := le_gadgetRadius_self hL v.1.length
     have hlen : v.1.length = 0 := by omega
     have : v.1 = [] := List.length_eq_zero_iff.1 hlen
     exact Prod.ext this h0
   · have hne0 : v.2 ≠ 0 := by omega
-    rw [pipeDepth, if_neg hne0] at h
+    rw [pipeDepth, ite_eq_right hne0] at h
     omega
 
 /-- Adjacency in `gadgetGraph B L m` is exactly adjacency in the underlying pipe graph
@@ -610,7 +610,7 @@ theorem closedBall_subset (hRG : RayGadget G o B L m s ray φ)
         · have := index_le_of_le (L := L) (m := m) (r := r) (k := k) hsep (by omega)
           omega
         · omega
-      · exact ⟨v, ⟨by simp only [Set.mem_setOf_eq]; omega, hroot⟩, hv.symm⟩
+      · exact ⟨v, ⟨by simp only [Set.mem_ofPred_eq]; omega, hroot⟩, hv.symm⟩
 
 open scoped Classical in
 /-- **Counting bound for the closed ball.**  From the covering `closedBall_subset`, the

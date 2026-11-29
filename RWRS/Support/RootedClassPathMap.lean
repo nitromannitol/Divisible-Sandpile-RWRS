@@ -33,13 +33,13 @@ def rootedClassPrefixShift (n : ℕ) (x : Finset.Iic (n + 1) → RootedBallClass
 
 /-- Dropping the first state of a finite path is measurable. -/
 theorem measurable_rootedClassPrefixShift (n : ℕ) : Measurable (rootedClassPrefixShift n) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro i
   exact measurable_pi_apply _
 
 /-- Dropping the first state of an infinite path is measurable. -/
 theorem measurable_rootedClassPathShift : Measurable rootedClassPathShift := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro n
   exact measurable_pi_apply (n + 1)
 

@@ -26,9 +26,9 @@ theorem exitTime_notMem_at (C : Set V) (X : ℕ → V) (h : exitTime C X ≠ ⊤
       show exitTime C X ≤ (j : ℕ∞)
       exact sInf_le hw
     rw [← hr] at hle
-    have htr : (exitTime C X).toNat = r := by rw [← hr, ENat.toNat_coe]
+    have htr : (exitTime C X).toNat = r := by rw [← hr, ENat.toNat_natCast]
     rw [htr] at hj'
-    rw [ENat.coe_le_coe] at hle
+    rw [ENat.natCast_le_natCast] at hle
     omega
   · have hjr : j = (exitTime C X).toNat := Nat.le_antisymm hj hj'
     subst hjr

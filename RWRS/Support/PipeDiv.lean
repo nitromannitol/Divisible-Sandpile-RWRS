@@ -126,12 +126,12 @@ theorem divergence_pipeFlow (hL : ∀ j, 1 ≤ j → 1 ≤ L j) (hL2 : ∀ j, 1 
   by_cases hroot : x = pipeRootSub B L
   · have hw0 : ((w : List (Fin B)), i) = (([] : List (Fin B)), 0) := by
       rw [← hxv, hroot]; rfl
-    rw [if_pos hroot, hw0]
+    rw [ite_eq_left hroot, hw0]
     exact sum_pipeFlowAmb_root hL2 hB
   · have hne : ((w : List (Fin B)), i) ≠ (([] : List (Fin B)), 0) := by
       intro hc
       exact hroot (Subtype.ext (by rw [hxv, hc]; rfl))
-    rw [if_neg hroot]
+    rw [ite_eq_right hroot]
     rcases hval with h0 | ⟨hw, hi, hiL⟩
     · simp only at h0
       subst h0
@@ -146,13 +146,13 @@ theorem divergence_pipeFlow (hL : ∀ j, 1 ≤ j → 1 ≤ L j) (hL2 : ∀ j, 1 
 theorem divergence_pipeFlow_root (hL : ∀ j, 1 ≤ j → 1 ≤ L j) (hL2 : ∀ j, 1 ≤ j → 2 ≤ L j)
     (hB : 1 ≤ B) :
     LatticeProb.Network.divergence (pipeSub B L) (pipeFlow B L) (pipeRootSub B L) = 1 := by
-  rw [divergence_pipeFlow hL hL2 hB, if_pos rfl]
+  rw [divergence_pipeFlow hL hL2 hB, ite_eq_left rfl]
 
 /-- Away from the root the unit flow's divergence vanishes, the non-root case of
 `divergence_pipeFlow`. -/
 theorem divergence_pipeFlow_of_ne (hL : ∀ j, 1 ≤ j → 1 ≤ L j) (hL2 : ∀ j, 1 ≤ j → 2 ≤ L j)
     (hB : 1 ≤ B) {x : pipeSites B L} (hx : x ≠ pipeRootSub B L) :
     LatticeProb.Network.divergence (pipeSub B L) (pipeFlow B L) x = 0 := by
-  rw [divergence_pipeFlow hL hL2 hB, if_neg hx]
+  rw [divergence_pipeFlow hL hL2 hB, ite_eq_right hx]
 
 end RWRS.Support

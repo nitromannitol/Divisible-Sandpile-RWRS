@@ -36,7 +36,7 @@ theorem zetaField_sub (ρ : Measure ℝ) (M m : ℝ) (t ξ : V → ℝ) (v : V) 
 measurability of `siteShift` at each coordinate. -/
 theorem measurable_zetaField (ρ : Measure ℝ) (M m : ℝ) (t : V → ℝ) :
     Measurable fun ξ : V → ℝ => zetaField ρ M m t ξ :=
-  measurable_pi_lambda _ fun v => (measurable_siteShift ρ M m (t v)).comp (measurable_pi_apply v)
+  Measurable.of_eval fun v => (measurable_siteShift ρ M m (t v)).comp (measurable_pi_apply v)
 
 /-- **The recentred field dominates the scenery on the scenery event.** -/
 theorem le_zetaField {M m : ℝ} {t : V → ℝ} (hc : ∀ v : V, siteMean ρ M (t v) ≤ m)

@@ -36,7 +36,7 @@ theorem RWRS.Support.positivePart_bound {Ω ι : Type*} [MeasurableSpace Ω] [Fi
     RWRS.Support.cStar * B ≤ ∫ ω, max (∑ i, Z i ω) 0 ∂P := by
   classical
   rw [RWRS.Support.cStar]
-  haveI : IsProbabilityMeasure P := hP
+  have : IsProbabilityMeasure P := hP
   -- A measurable modification of the family; nothing in the hypotheses changes.
   set W : ι → Ω → ℝ := fun i => (hint i).1.mk (Z i) with hWdef
   have hWm : ∀ i, Measurable (W i) := fun i => (hint i).1.stronglyMeasurable_mk.measurable
@@ -135,7 +135,7 @@ theorem RWRS.Support.positivePart_bound {Ω ι : Type*} [MeasurableSpace Ω] [Fi
   -- Pass from `S^2` to `|S|`.
   have hsub : {ω | (1 / 2 : ℝ) * B ^ 2 ≤ Y ω} ⊆ {ω | B / Real.sqrt 2 ≤ |S ω|} := by
     intro ω hω
-    simp only [Set.mem_setOf_eq, hYdef] at hω ⊢
+    simp only [Set.mem_ofPred_eq, hYdef] at hω ⊢
     have h2 : (0 : ℝ) < Real.sqrt 2 := by positivity
     have hsq : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
     have ht : (B / Real.sqrt 2) ^ 2 = 1 / 2 * B ^ 2 := by

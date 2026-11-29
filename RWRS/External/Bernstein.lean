@@ -37,5 +37,5 @@ theorem RWRS.External.bernstein : RWRS.External.Bernstein
 -- FROZEN-STATEMENT-END
 := by
   intro Ω ι _ _ P hP Y hindep hint hmean M B hM hB hb hB2 hsq t ht
-  haveI := hP
+  have := hP
   exact LatticeProb.bernstein P Y hindep hint hmean M B hM hB hb hB2 hsq t ht

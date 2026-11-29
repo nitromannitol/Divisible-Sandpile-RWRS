@@ -67,11 +67,11 @@ noncomputable def rayGraph (B : ℕ) (L : ℕ → ℕ) (m s : ℕ → ℕ) : Sim
       rw [h1] at h2
       by_cases hv : v = gadgetRoot B L (m k) <;> by_cases hw : w = gadgetRoot B L (m k)
       · exact hne (hv.trans hw.symm)
-      · simp only [rayEmb, dif_pos hv, dif_neg hw] at h2
+      · simp only [rayEmb, dite_eq_left hv, dite_eq_right hw] at h2
         exact Sum.inl_ne_inr h2
-      · simp only [rayEmb, dif_neg hv, dif_pos hw] at h2
+      · simp only [rayEmb, dite_eq_right hv, dite_eq_left hw] at h2
         exact Sum.inr_ne_inl h2
-      · simp only [rayEmb, dif_neg hv, dif_neg hw, Sum.inr.injEq, Sigma.mk.injEq,
+      · simp only [rayEmb, dite_eq_right hv, dite_eq_right hw, Sum.inr.injEq, Sigma.mk.injEq,
           heq_eq_eq, Subtype.mk.injEq, true_and] at h2
         exact hne h2⟩
 
@@ -79,23 +79,23 @@ variable {m s : ℕ → ℕ}
 
 /-- The root of the `k`-th gadget embeds to the ray vertex it is attached to. -/
 theorem rayEmb_root (k : ℕ) :
-    rayEmb B L m s k (gadgetRoot B L (m k)) = rayPt B L m (s k) := dif_pos rfl
+    rayEmb B L m s k (gadgetRoot B L (m k)) = rayPt B L m (s k) := dite_eq_left rfl
 
 /-- A non-root site of the `k`-th gadget embeds to its own copy on the disjoint-union side of
 `RayV`. -/
 theorem rayEmb_of_ne {k : ℕ} {v : gadgetSites B L (m k)} (hv : v ≠ gadgetRoot B L (m k)) :
-    rayEmb B L m s k v = Sum.inr ⟨k, ⟨v, hv⟩⟩ := dif_neg hv
+    rayEmb B L m s k v = Sum.inr ⟨k, ⟨v, hv⟩⟩ := dite_eq_right hv
 
 /-- The embedding `rayEmb` of the `k`-th gadget into the ray graph is injective. -/
 theorem rayEmb_injective (k : ℕ) : Function.Injective (rayEmb B L m s k) := by
   intro v w h
   by_cases hv : v = gadgetRoot B L (m k) <;> by_cases hw : w = gadgetRoot B L (m k)
   · exact hv.trans hw.symm
-  · rw [rayEmb, dif_pos hv, rayEmb, dif_neg hw] at h
+  · rw [rayEmb, dite_eq_left hv, rayEmb, dite_eq_right hw] at h
     exact absurd h (Sum.inl_ne_inr)
-  · rw [rayEmb, dif_neg hv, rayEmb, dif_pos hw] at h
+  · rw [rayEmb, dite_eq_right hv, rayEmb, dite_eq_left hw] at h
     exact absurd h (Sum.inr_ne_inl)
-  · rw [rayEmb, dif_neg hv, rayEmb, dif_neg hw] at h
+  · rw [rayEmb, dite_eq_right hv, rayEmb, dite_eq_right hw] at h
     simp only [Sum.inr.injEq, Sigma.mk.injEq, heq_eq_eq, Subtype.mk.injEq, true_and] at h
     exact h
 
@@ -115,11 +115,11 @@ theorem rayGadget_rayGraph :
     intro k l v w hkl h
     by_cases hv : v = gadgetRoot B L (m k) <;> by_cases hw : w = gadgetRoot B L (m l)
     · exact ⟨hv, hw⟩
-    · rw [rayEmb, dif_pos hv, rayEmb, dif_neg hw] at h
+    · rw [rayEmb, dite_eq_left hv, rayEmb, dite_eq_right hw] at h
       exact absurd h Sum.inl_ne_inr
-    · rw [rayEmb, dif_neg hv, rayEmb, dif_pos hw] at h
+    · rw [rayEmb, dite_eq_right hv, rayEmb, dite_eq_left hw] at h
       exact absurd h Sum.inr_ne_inl
-    · rw [rayEmb, dif_neg hv, rayEmb, dif_neg hw] at h
+    · rw [rayEmb, dite_eq_right hv, rayEmb, dite_eq_right hw] at h
       simp only [Sum.inr.injEq, Sigma.mk.injEq] at h
       exact absurd h.1 hkl
   adj := fun _ _ => Iff.rfl
@@ -160,7 +160,7 @@ theorem reachable_rayEmb_zero (hL : ∀ j, 1 ≤ j → 1 ≤ L j) (k : ℕ)
 origin by `reachable_rayPt_zero` or `reachable_rayEmb_zero`. -/
 theorem rayGraph_connected (hL : ∀ j, 1 ≤ j → 1 ≤ L j) :
     (rayGraph B L m s).Connected := by
-  haveI : Nonempty (RayV B L m) := ⟨rayPt B L m 0⟩
+  have : Nonempty (RayV B L m) := ⟨rayPt B L m 0⟩
   refine SimpleGraph.Connected.mk ?_
   have hall : ∀ x : RayV B L m, (rayGraph B L m s).Reachable x (rayPt B L m 0) := by
     rintro (i | ⟨k, ⟨v, hv⟩⟩)

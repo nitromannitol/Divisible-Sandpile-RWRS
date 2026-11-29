@@ -61,14 +61,14 @@ theorem exists_potential (hVF : RWRS.External.VoltageFunction G)
   have hgbound : ∀ v w : V, 0 ≤ g v w ∧ g v w ≤ Cb v := by
     intro v w
     by_cases hv : π.symm v ≠ v
-    · simp only [hgdef, hCdef, dif_pos hv]
+    · simp only [hgdef, hCdef, dite_eq_left hv]
       exact hfM v hv w
-    · simp only [hgdef, hCdef, dif_neg hv]
+    · simp only [hgdef, hCdef, dite_eq_right hv]
       exact ⟨le_rfl, le_rfl⟩
   have hglap : ∀ v : V, π.symm v ≠ v → ∀ x : V,
       laplacian G (g v) x = (if x = π.symm v then (1 : ℝ) else 0) - (if x = v then 1 else 0) := by
     intro v hv x
-    simp only [hgdef, dif_pos hv]
+    simp only [hgdef, dite_eq_left hv]
     exact hlap v hv x
   refine ⟨fun w => ∑ v ∈ S, σ v * g v w, ∑ v ∈ S, |σ v| * Cb v, ?_, ?_, ?_⟩
   · exact Finset.sum_nonneg fun v _ => mul_nonneg (abs_nonneg _)
@@ -88,13 +88,13 @@ theorem exists_potential (hVF : RWRS.External.VoltageFunction G)
     have hcond : ∀ v : V, (if x = π.symm v then σ v else 0) = if v = π x then σ v else 0 := by
       intro v
       by_cases h : v = π x
-      · rw [if_pos h, if_pos (by rw [h]; simp)]
-      · rw [if_neg h, if_neg (by intro hc; exact h (by rw [hc]; simp))]
+      · rw [ite_eq_left h, ite_eq_left (by rw [h]; simp)]
+      · rw [ite_eq_right h, ite_eq_right (by intro hc; exact h (by rw [hc]; simp))]
     rw [Finset.sum_congr rfl fun v _ => hcond v, Finset.sum_ite_eq' S (π x) σ,
       Finset.sum_ite_eq S x σ]
     by_cases hx : x ∈ S
-    · rw [if_pos ((hpi_mem x).mpr hx), if_pos hx]
-    · rw [if_neg (fun hc => hx ((hpi_mem x).mp hc)), if_neg hx]
+    · rw [ite_eq_left ((hpi_mem x).mpr hx), ite_eq_left hx]
+    · rw [ite_eq_right (fun hc => hx ((hpi_mem x).mp hc)), ite_eq_right hx]
       have : π x = x := by
         by_contra hc
         exact hx ((hmemS x).mpr hc)
@@ -185,7 +185,7 @@ theorem perm_symm_finite {π : Equiv.Perm V} (hfin : {i : V | π i ≠ i}.Finite
     {i : V | π.symm i ≠ i}.Finite := by
   have : {i : V | π.symm i ≠ i} = {i : V | π i ≠ i} := by
     ext i
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     constructor
     · intro h hc
       exact h (by rw [Equiv.symm_apply_eq]; exact hc.symm)

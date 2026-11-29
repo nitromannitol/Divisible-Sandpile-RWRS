@@ -78,7 +78,7 @@ theorem measurableSet_comap_spike [Countable V] (A : Set V) (c : ℝ) :
 theorem measurableSet_spike [Countable V] (A : Set V) (c : ℝ) :
     MeasurableSet {Y : V → ℝ | ∃ v ∈ A, c ≤ Y v} := by
   have hm : Measurable (fun Y : V → ℝ => A.restrict Y) :=
-    measurable_pi_lambda _ fun v => measurable_pi_apply (v : V)
+    Measurable.of_eval fun v => measurable_pi_apply (v : V)
   exact hm.comap_le _ (measurableSet_comap_spike A c)
 
 /-! ### The two steps of the second Borel-Cantelli lemma -/

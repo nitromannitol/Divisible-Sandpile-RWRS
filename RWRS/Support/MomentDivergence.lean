@@ -150,7 +150,7 @@ theorem tsum_tail_eq_top {ν : Measure ℝ} [IsProbabilityMeasure ν] {c α K : 
           calc K * (i : ℝ) ^ α ≤ K * (z / K) := mul_le_mul_of_nonneg_left h1 hK.le
             _ = z := by field_simp
         rw [hgdef]
-        simp only [if_pos hpow, mul_one]
+        simp only [ite_eq_left hpow, mul_one]
       have hfin : ∑ i ∈ Finset.Icc 1 T, ENNReal.ofReal ((i : ℝ) ^ c)
           ≤ ∑' t : ℕ, g t z := by
         rw [← Finset.sum_congr rfl hind]

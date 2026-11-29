@@ -60,7 +60,7 @@ theorem ae_supMeanPayoff_top_of_mean [Infinite V] (hG : G.Connected) (x : V)
       have h1 : meanPayoff G ξ n x ≤ B := hξ n
       rw [meanPayoff_eq_drift_add hG ξ m n x] at h1
       rw [div_lt_iff₀ hmpos] at hn
-      simp only [Set.mem_setOf_eq]
+      simp only [Set.mem_ofPred_eq]
       refine le_trans ?_ (neg_le_abs _)
       nlinarith [h1, hn, hn0]
     have hle0 : (iidLaw V ν).real (E B) ≤ 0 := ge_of_tendsto hweak hle
@@ -69,7 +69,7 @@ theorem ae_supMeanPayoff_top_of_mean [Infinite V] (hG : G.Connected) (x : V)
   rw [ae_iff]
   refine measure_mono_null ?_ (measure_iUnion_null fun k : ℕ => hEzero (k : ℝ))
   intro ξ hξ
-  simp only [Set.mem_setOf_eq] at hξ
+  simp only [Set.mem_ofPred_eq] at hξ
   have hlt : supMeanPayoff G ξ x ≠ ⊤ := hξ
   obtain ⟨k, hk⟩ := exists_nat_gt (supMeanPayoff G ξ x).toReal
   refine Set.mem_iUnion.2 ⟨k, fun n => ?_⟩
@@ -230,7 +230,7 @@ theorem ae_supMeanPayoff_top [Infinite V] (hG : G.Connected) (x : V)
     obtain ⟨K, hpK, hnK, hlt⟩ := exists_truncation ν hp hn
     set f : ℝ → ℝ := fun z => min z (K : ℝ) with hf
     have hfm : Measurable f := measurable_id.min measurable_const
-    haveI : IsProbabilityMeasure (ν.map f) := Measure.isProbabilityMeasure_map hfm.aemeasurable
+    have : IsProbabilityMeasure (ν.map f) := inferInstance
     have hintK : Integrable (fun z : ℝ => z) (ν.map f) := integrable_id_of_finite hpK hnK
     have hmK : ∫ z, z ∂(ν.map f) = (posPart (ν.map f)).toReal - (negPart (ν.map f)).toReal :=
       integral_id_eq hintK
@@ -238,7 +238,7 @@ theorem ae_supMeanPayoff_top [Infinite V] (hG : G.Connected) (x : V)
       ((posPart (ν.map f)).toReal - (negPart (ν.map f)).toReal) (by linarith) hintK hmK
     rw [ae_iff] at hae ⊢
     set Φ : (V → ℝ) → (V → ℝ) := fun ξ v => f (ξ v) with hΦ
-    have hΦm : Measurable Φ := measurable_pi_lambda _ fun v => hfm.comp (measurable_pi_apply v)
+    have hΦm : Measurable Φ := Measurable.of_eval fun v => hfm.comp (measurable_pi_apply v)
     have hsub : {ξ : V → ℝ | ¬ supMeanPayoff G ξ x = ⊤}
         ⊆ Φ ⁻¹' {η : V → ℝ | ¬ supMeanPayoff G η x = ⊤} := by
       intro ξ hξ hcon

@@ -62,14 +62,14 @@ theorem walkExp_markov (v : V) (F : (ℕ → V) → ℝ) :
         have h1 : walkExp G n x (fun X => (if X 0 = x then (1 : ℝ) else 0)
             * F (fun j => X (0 + j))) = walkExp G n x F := by
           refine walkExp_congr fun X hX => ?_
-          rw [hX, if_pos rfl, one_mul, hshift]
+          rw [hX, ite_eq_left rfl, one_mul, hshift]
         rw [h1]
         simp [heat]
       · have h1 : walkExp G n x (fun X => (if X 0 = v then (1 : ℝ) else 0)
             * F (fun j => X (0 + j))) = 0 := by
           rw [show walkExp G n x (fun X => (if X 0 = v then (1 : ℝ) else 0)
               * F (fun j => X (0 + j))) = walkExp G n x (fun _ => (0 : ℝ)) from
-            walkExp_congr fun X hX => by rw [hX, if_neg hxv, zero_mul]]
+            walkExp_congr fun X hX => by rw [hX, ite_eq_right hxv, zero_mul]]
           exact walkExp_zero_fun n x
         rw [h1]
         simp [heat, hxv]
@@ -106,10 +106,10 @@ theorem sum_heat_le_one (hdeg : ∀ v : V, 0 < G.degree v) :
       intro x S
       simp only [heat]
       by_cases hx : x ∈ S
-      · rw [Finset.sum_eq_single x (fun b _ hb => if_neg (Ne.symm hb)) (fun h => absurd hx h),
-          if_pos rfl]
+      · rw [Finset.sum_eq_single x (fun b _ hb => ite_eq_right (Ne.symm hb)) (fun h => absurd hx h),
+          ite_eq_left rfl]
       · refine le_trans (le_of_eq (Finset.sum_eq_zero fun b hb => ?_)) zero_le_one
-        refine if_neg fun hc => hx ?_
+        refine ite_eq_right fun hc => hx ?_
         rw [hc]; exact hb
   | succ k ih =>
       intro x S

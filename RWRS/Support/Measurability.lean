@@ -51,7 +51,7 @@ graph the stabilizing set is a countable intersection of the measurable sets
 where the odometer limit at each vertex is finite. -/
 theorem measurableSet_stabilizes (hG : G.Connected) :
     MeasurableSet {σ : V → ℝ | Stabilizes G σ} := by
-  haveI := countable_of_connected hG
+  have := countable_of_connected hG
   have : {σ : V → ℝ | Stabilizes G σ}
       = ⋂ v : V, {σ : V → ℝ | odometerLimit G σ v ≠ ⊤} := by
     ext σ

@@ -266,7 +266,7 @@ theorem laplacian_root (hL2 : ∀ j, 1 ≤ j → 2 ≤ L j) (e : Bool)
     cases e with
     | false => simp
     | true =>
-        simp only [if_true, Finset.disjoint_singleton_right, Finset.mem_image,
+        simp only [ite_true, Finset.disjoint_singleton_right, Finset.mem_image,
           Finset.mem_univ, true_and, not_exists]
         intro c hc
         have := congrArg (fun p => p.1.length) hc

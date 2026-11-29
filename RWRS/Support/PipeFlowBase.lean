@@ -60,7 +60,7 @@ theorem pipeFlowAmb_self (u : List (Fin B) × ℕ) : pipeFlowAmb B L u u = 0 := 
 theorem pipeFlowAmb_of_pred {u v : List (Fin B) × ℕ} (hne : u ≠ v)
     (h : u = pipePred B L v) :
     pipeFlowAmb B L u v = ((B : ℝ) ^ (v.1.length))⁻¹ := by
-  rw [pipeFlowAmb, if_neg hne, if_pos h]
+  rw [pipeFlowAmb, ite_eq_right hne, ite_eq_left h]
 
 /-- Along the parent-edge `v = pipePred B L u`, the ambient unit flow from `u` to `v` is
 `-B ^ (-n)` for `n` the word length of `u`; `pipePred_not_both` rules out both predecessor
@@ -69,7 +69,7 @@ theorem pipeFlowAmb_of_pred' (hL : ∀ j, 1 ≤ j → 1 ≤ L j) {u v : List (Fi
     (hu : PipeValid B L u) (hv : PipeValid B L v) (hne : u ≠ v)
     (h : v = pipePred B L u) :
     pipeFlowAmb B L u v = -(((B : ℝ) ^ (u.1.length))⁻¹) := by
-  rw [pipeFlowAmb, if_neg hne, if_neg ?_, if_pos h]
+  rw [pipeFlowAmb, ite_eq_right hne, ite_eq_right ?_, ite_eq_left h]
   intro hc
   exact pipePred_not_both hL hu hv hne hc h
 
@@ -78,7 +78,7 @@ vanishes. -/
 theorem pipeFlowAmb_of_neither {u v : List (Fin B) × ℕ}
     (h1 : u ≠ pipePred B L v) (h2 : v ≠ pipePred B L u) :
     pipeFlowAmb B L u v = 0 := by
-  simp only [pipeFlowAmb, if_neg h1, if_neg h2, ite_self]
+  simp only [pipeFlowAmb, ite_eq_right h1, ite_eq_right h2, ite_self]
 
 /-- The unit flow `pipeFlow` on `pipeSites`, read off `pipeFlowAmb_of_pred`, from a site `u` to
 a site `v` whose pipe-predecessor is `u`. -/

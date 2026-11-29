@@ -57,7 +57,7 @@ theorem mem_of_lt_exitTrunc (C : Finset V) (N : ℕ) (X : ℕ → V) {k : ℕ}
     (hk : k < exitTrunc (C : Set V) N X) : X k ∈ C := by
   classical
   by_cases hX : X ∈ stayIn (C : Set V) N
-  · rw [exitTrunc, if_pos hX] at hk
+  · rw [exitTrunc, ite_eq_left hX] at hk
     exact hX k (le_of_lt hk)
   · rw [exitTrunc_of_notMem hX] at hk
     have hlt : (k : ℕ∞) < LatticeProb.Graph.exitTime (C : Set V) X := by
@@ -165,7 +165,7 @@ theorem exitTrunc_le_exitNat {C : Finset V} {N : ℕ} {X : ℕ → V}
     exitTrunc (C : Set V) N X ≤ (LatticeProb.Graph.exitTime (C : Set V) X).toNat := by
   classical
   by_cases h : X ∈ stayIn (C : Set V) N
-  · rw [exitTrunc, if_pos h]
+  · rw [exitTrunc, ite_eq_left h]
     by_contra hcon
     exact (notMem_stayIn_of_le hX (by omega)) h
   · rw [exitTrunc_of_notMem h]
@@ -242,10 +242,10 @@ theorem ofReal_sum_le_odometerLimit' {V : Type*} {G : SimpleGraph V} [G.LocallyF
     ENNReal.ofReal (∑ v ∈ C, RWRS.killedGreenReal G (C : Set V) o v * (σ v - 1))
       ≤ RWRS.odometerLimit G σ o := by
   classical
-  letI : MeasurableSpace V := ⊤
-  haveI : MeasurableSingletonClass V := ⟨fun _ => MeasurableSpace.measurableSet_top⟩
-  haveI : Countable V := countable_of_connected hG
-  haveI : DecidableEq V := Classical.decEq V
+  let : MeasurableSpace V := ⊤
+  have : MeasurableSingletonClass V := ⟨fun _ => MeasurableSpace.measurableSet_top⟩
+  have : Countable V := countable_of_connected hG
+  have : DecidableEq V := Classical.decEq V
   have hdeg : ∀ v : V, 0 < G.degree v := by
     intro v
     rw [SimpleGraph.degree_pos_iff_exists_adj]

@@ -147,7 +147,7 @@ theorem trunk_drop (hL2 : ∀ j, 1 ≤ j → 2 ≤ L j) (e : Bool) (hwn : w.leng
     (hjn : j ≤ n) :
     pipeDrop B L e n w (w.take j) = combI B L e n w j := by
   rw [pipeDrop, combI, combBranch, dropLast_take hwn hjn,
-    if_pos (hL2 j hj)]
+    ite_eq_left (hL2 j hj)]
 
 /-- **The trunk step.**  `V_j = V_{j-1} - I_j L_j`. -/
 theorem trunk_step (hB : 2 ≤ B) (hL2 : ∀ j, 1 ≤ j → 2 ≤ L j) (e : Bool) (hwn : w.length = n) (hn : 1
@@ -383,10 +383,10 @@ theorem node_law_root (hB : 2 ≤ B) (hL2 : ∀ j, 1 ≤ j → 2 ≤ L j) (e : B
   rw [hextra] at hsrc
   cases e with
   | false =>
-      simp only [Bool.false_eq_true, if_false] at hsrc ⊢
+      simp only [Bool.false_eq_true, ite_false] at hsrc ⊢
       nlinarith [hsrc, hsumval, hcont', hroot]
   | true =>
-      simp only [if_true] at hsrc ⊢
+      simp only [ite_true] at hsrc ⊢
       nlinarith [hsrc, hsumval, hcont', hroot]
 
 end Pipes

@@ -25,7 +25,7 @@ theorem netLaplacian_unitCond_eq [G.LocallyFinite] (f : V → ℝ) (x : V) :
   classical
   rw [netLaplacian, RWRS.laplacian]
   refine Finset.sum_congr rfl fun y hy => ?_
-  rw [unitCond, if_pos ((SimpleGraph.mem_neighborFinset _ _ _).mp hy), one_mul]
+  rw [unitCond, ite_eq_left ((SimpleGraph.mem_neighborFinset _ _ _).mp hy), one_mul]
 
 /-- **The maximum principle from an escape hypothesis.**  The connectedness of
 the whole graph is more than the argument needs: what carries the maximum out of

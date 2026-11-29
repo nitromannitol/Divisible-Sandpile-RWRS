@@ -15,7 +15,7 @@ namespace RWRS.Support
 /-- **The restriction of an i.i.d. field to a subset of its index set** is the
 i.i.d. field indexed by that subset. -/
 theorem iidLaw_restrict {ι : Type*} (S : Set ι) (ν : Measure ℝ) [IsProbabilityMeasure ν] :
-    (RWRS.iidLaw ι ν).map S.restrict = RWRS.iidLaw S ν := by
+    (RWRS.iidLaw ι ν).map S.domRestrict = RWRS.iidLaw S ν := by
   simpa [RWRS.iidLaw] using
     (Measure.infinitePi_map_restrict' (μ := fun _ : ι => ν) (I := S))
 

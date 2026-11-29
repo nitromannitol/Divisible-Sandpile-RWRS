@@ -46,7 +46,7 @@ theorem reachable_compIn_of_walk {D : Set V} {o : V} :
 theorem connected_induce_compIn {D : Set V} {o : V} (ho : o ∈ D) :
     (G.induce (RWRS.compIn G D o)).Connected := by
   have hoc : o ∈ RWRS.compIn G D o := mem_compIn_self ho
-  haveI : Nonempty (RWRS.compIn G D o : Set V) := ⟨⟨o, hoc⟩⟩
+  have : Nonempty (RWRS.compIn G D o : Set V) := ⟨⟨o, hoc⟩⟩
   refine ⟨?_⟩
   intro u v
   have key : ∀ w : (RWRS.compIn G D o : Set V),

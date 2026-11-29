@@ -108,7 +108,7 @@ theorem RWRS.Frozen.recurrentNonstabilization (p d_f : ℝ) (hp0 : 0 < p) (hp3 :
     (
     have hΦm : Measurable (fun (Y : RWRS.Support.RayV B L m → ℝ)
         (v : RWRS.Support.RayV B L m) => Y v + cshift) := by
-      refine measurable_pi_lambda _ fun v => ?_
+      refine Measurable.of_eval fun v => ?_
       have hco : Measurable (fun Y : RWRS.Support.RayV B L m → ℝ => Y v) :=
         measurable_pi_apply v
       exact hco.add_const cshift

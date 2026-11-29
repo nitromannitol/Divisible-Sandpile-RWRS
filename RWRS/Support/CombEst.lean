@@ -129,7 +129,7 @@ theorem combI_one_ge (hB : 2 ≤ B) (hL2 : ∀ j, 1 ≤ j → 2 ≤ L j)
     have hb : combV B L e n w 0 * (L 1 : ℝ)
         ≤ ((B : ℝ) - 1) * (combI B L e n w 1 * (L 1 : ℝ)) := by nlinarith
     cases e with
-    | false => simp only [Bool.false_eq_true, if_false]; nlinarith
+    | false => simp only [Bool.false_eq_true, ite_false]; nlinarith
     | true => simpa using hb
   have hside : ((B : ℝ) - 1) * combV B L e n w 0
       ≤ 2 * ((B : ℝ) - 1) * (combI B L e n w 1 * (L 1 : ℝ)) := by nlinarith

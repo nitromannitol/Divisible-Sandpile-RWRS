@@ -32,13 +32,13 @@ theorem RWRS.Frozen.unboundedDegreeTree :
     RWRS.Support.treeLocallyFinite RWRS.Support.bTree, ?_, RWRS.Support.treeIsTree _, ?_⟩
   · exact RWRS.Support.treeInfinite RWRS.Support.bTree RWRS.Support.bTree_pos
   · intro ν hν habs
-    haveI := hν
-    haveI : MeasureTheory.IsProbabilityMeasure
+    have := hν
+    have : MeasureTheory.IsProbabilityMeasure
         (RWRS.iidLaw (RWRS.Support.TreeV RWRS.Support.bTree) ν) := by
       rw [RWRS.iidLaw]; infer_instance
-    haveI := RWRS.Support.countable_of_connected
+    have := RWRS.Support.countable_of_connected
       (RWRS.Support.treeConnected RWRS.Support.bTree)
-    haveI := RWRS.Support.treeInfinite RWRS.Support.bTree RWRS.Support.bTree_pos
+    have := RWRS.Support.treeInfinite RWRS.Support.bTree RWRS.Support.bTree_pos
     have hG := RWRS.Support.treeConnected RWRS.Support.bTree
     have hshift : Measurable fun z : ℝ => ENNReal.ofReal (max (z - 1) 0) :=
       ((measurable_id.sub measurable_const).max measurable_const).ennreal_ofReal

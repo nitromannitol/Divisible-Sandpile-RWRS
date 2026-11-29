@@ -54,9 +54,9 @@ theorem payoff_sub_resample (ξ : V → ℝ) (v : V) (t : ℝ) (k : ℕ) (X : �
   rw [payoff, payoff, payoff, ← Finset.sum_sub_distrib, Finset.mul_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
   by_cases h : X j = v
-  · rw [h, resample, if_pos rfl, spike, if_pos rfl]
+  · rw [h, resample, ite_eq_left rfl, spike, ite_eq_left rfl]
     ring
-  · rw [resample, if_neg h, spike, if_neg h]
+  · rw [resample, ite_eq_right h, spike, ite_eq_right h]
     ring
 
 open scoped Classical in
@@ -69,8 +69,8 @@ theorem walkExp_payoff_spike [Infinite V] (hG : G.Connected) (n : ℕ) (o v : V)
       = fun u => if u = v then 1 / (G.degree v : ℝ) else 0 := by
     funext u
     by_cases h : u = v
-    · rw [spike, if_pos h, if_pos h, h]
-    · rw [spike, if_neg h, if_neg h, zero_div]
+    · rw [spike, ite_eq_left h, ite_eq_left h, h]
+    · rw [spike, ite_eq_right h, ite_eq_right h, zero_div]
   rw [hfun, Finset.sum_congr rfl fun k _ =>
     walkOp_iterate_single (G := G) v (1 / (G.degree v : ℝ)) k o]
   rw [← Finset.sum_mul, greenTime, meanLocalTime]
@@ -141,13 +141,13 @@ theorem resample_resample (ξ : V → ℝ) (v : V) (t : ℝ) :
     resample (resample ξ v t) v (ξ v) = ξ := by
   funext u
   by_cases h : u = v
-  · rw [resample, if_pos h, h]
-  · rw [resample, if_neg h, resample, if_neg h]
+  · rw [resample, ite_eq_left h, h]
+  · rw [resample, ite_eq_right h, resample, ite_eq_right h]
 
 open scoped Classical in
 /-- The resampled scenery takes the value `t` at the resampled vertex `v`. -/
 theorem resample_self (ξ : V → ℝ) (v : V) (t : ℝ) : resample ξ v t v = t := by
-  rw [resample, if_pos rfl]
+  rw [resample, ite_eq_left rfl]
 
 /-- One side of the sensitivity bound for the finite-horizon value. -/
 theorem value_le_resample [Infinite V] (hG : G.Connected) (ζ : V → ℝ) (v : V) (s : ℝ)

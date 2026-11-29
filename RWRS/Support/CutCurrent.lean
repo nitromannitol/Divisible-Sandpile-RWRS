@@ -94,7 +94,7 @@ theorem current_across_cut (C : Finset V)
     exact laplacian_killedGreenReal_of_escape C hesc hdeg ho (hU hu)
   have hsum : ∑ u ∈ U, laplacian G g u = -1 := by
     rw [Finset.sum_congr rfl hlap, Finset.sum_neg_distrib,
-      Finset.sum_ite_eq' U o (fun _ => (1 : ℝ)), if_pos hoU]
+      Finset.sum_ite_eq' U o (fun _ => (1 : ℝ)), ite_eq_left hoU]
   rw [sum_laplacian_eq U g] at hsum
   have hneg : ∑ u ∈ U, ∑ y ∈ (G.neighborFinset u).filter (fun y => y ∉ U), (g u - g y)
       = -∑ u ∈ U, ∑ y ∈ (G.neighborFinset u).filter (fun y => y ∉ U), (g y - g u) := by

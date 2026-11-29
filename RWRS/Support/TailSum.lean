@@ -24,18 +24,18 @@ theorem sum_range_indicator_le (z : ℝ≥0∞) :
   | succ n ih =>
       rw [Finset.sum_range_succ]
       by_cases h : (n : ℝ≥0∞) + 1 ≤ z
-      · rw [if_pos h]
+      · rw [ite_eq_left h]
         have hall : ∀ t ∈ Finset.range n,
             (if (t : ℝ≥0∞) + 1 ≤ z then (1 : ℝ≥0∞) else 0) = 1 := by
           intro t ht
-          refine if_pos (le_trans ?_ h)
+          refine ite_eq_left (le_trans ?_ h)
           have hle : (t : ℝ≥0∞) ≤ (n : ℝ≥0∞) := by
             exact_mod_cast Nat.cast_le.2 (le_of_lt (Finset.mem_range.1 ht))
           gcongr
         rw [Finset.sum_congr rfl hall, Finset.sum_const, Finset.card_range, nsmul_eq_mul,
           mul_one]
         exact h
-      · rw [if_neg h, add_zero]
+      · rw [ite_eq_right h, add_zero]
         exact ih
 
 /-- The full tail sum `∑_t 1{t + 1 ≤ z}` is at most `z`, taking the supremum of the finite

@@ -69,14 +69,14 @@ theorem escapeProb_succ (o : V) (k : ℕ) (x : V) :
 
 /-- `escapeProb` vanishes at `o` itself, at every time `k`. -/
 theorem escapeProb_self (o : V) : ∀ k : ℕ, escapeProb G o k o = 0
-  | 0 => by classical rw [escapeProb_zero, if_pos rfl]
-  | _ + 1 => by classical rw [escapeProb_succ, if_pos rfl]
+  | 0 => by classical rw [escapeProb_zero, ite_eq_left rfl]
+  | _ + 1 => by classical rw [escapeProb_succ, ite_eq_left rfl]
 
 /-- Away from `o`, `escapeProb` at time `k + 1` is the one-step average
 `walkOp` of `escapeProb` at time `k`. -/
 theorem escapeProb_succ_of_ne {o x : V} (hx : x ≠ o) (k : ℕ) :
     escapeProb G o (k + 1) x = walkOp G (escapeProb G o k) x := by
-  classical rw [escapeProb_succ, if_neg hx]
+  classical rw [escapeProb_succ, ite_eq_right hx]
 
 /-- `escapeProb` is nonnegative, by induction on the time using nonnegativity
 of `walkOp`'s averaging sum. -/
@@ -123,7 +123,7 @@ theorem escapeProb_antitone [Infinite V] (hG : G.Connected) (o : V) :
       intro x
       by_cases hx : x = o
       · rw [hx, escapeProb_self, escapeProb_self]
-      · rw [escapeProb_zero, if_neg hx]
+      · rw [escapeProb_zero, ite_eq_right hx]
         exact escapeProb_le_one hG o 1 x
   | succ k ih =>
       intro x
@@ -173,7 +173,7 @@ theorem defect_succ_of_ne {o x : V} (hx : x ≠ o) (n : ℕ) :
   rw [defect, Finset.sum_range_succ' (fun j => escapeProb G o j x * heat G (n + 1 - 1 - j) o o) n]
   have h0 : escapeProb G o 0 x * heat G (n + 1 - 1 - 0) o o = heat G n o o := by
     classical
-    rw [escapeProb_zero, if_neg hx, one_mul]
+    rw [escapeProb_zero, ite_eq_right hx, one_mul]
     norm_num
   have hstep : ∀ i ∈ Finset.range n,
       escapeProb G o (i + 1) x * heat G (n + 1 - 1 - (i + 1)) o o
@@ -203,7 +203,7 @@ theorem meanLocalTime_eq_add_defect [Infinite V] (hG : G.Connected) (o : V) :
           rw [meanLocalTime, meanLocalTime, Finset.sum_range_succ]
         have hT : meanLocalTime G (n + 1) x o
             = walkOp G (fun z => meanLocalTime G n z o) x := by
-          rw [meanLocalTime_succ, if_neg hx, zero_add]
+          rw [meanLocalTime_succ, ite_eq_right hx, zero_add]
         have hcomb : walkOp G (fun z => meanLocalTime G n z o) x
             + walkOp G (fun z => defect G o n z) x = meanLocalTime G n o o := by
           rw [walkOp, walkOp, ← add_div, ← Finset.sum_add_distrib,
@@ -292,9 +292,9 @@ theorem defect_le [Infinite V] (hG : G.Connected) (o : V) (J n : ℕ) (x : V) :
     rw [← add_mul]
     refine mul_le_mul_of_nonneg_right ?_ (heat_nonneg (G := G) (n - 1 - j) o o)
     by_cases h : j < J
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       linarith [escapeProb_le_one hG o j x, escapeProb_nonneg (G := G) o J x]
-    · rw [if_neg h, zero_add]
+    · rw [ite_eq_right h, zero_add]
       exact escapeProb_le_of_le hG o (Nat.not_lt.mp h) x
   have hbound : ∑ j ∈ Finset.range n, (if j < J then (1 : ℝ) else 0) * heat G (n - 1 - j) o o
       ≤ (J : ℝ) := by
@@ -302,8 +302,8 @@ theorem defect_le [Infinite V] (hG : G.Connected) (o : V) (J n : ℕ) (x : V) :
         ≤ ∑ j ∈ Finset.range n, (if j < J then (1 : ℝ) else 0) := by
       refine Finset.sum_le_sum fun j _ => ?_
       by_cases h : j < J
-      · rw [if_pos h, one_mul]; exact heat_le_one (G := G) hG (n - 1 - j) o o
-      · rw [if_neg h, zero_mul]
+      · rw [ite_eq_left h, one_mul]; exact heat_le_one (G := G) hG (n - 1 - j) o o
+      · rw [ite_eq_right h, zero_mul]
     have h2 : ∑ j ∈ Finset.range n, (if j < J then (1 : ℝ) else 0) ≤ (J : ℝ) := by
       rw [Finset.sum_boole]
       have hsub : (Finset.range n).filter (fun j => j < J) ⊆ Finset.range J := by
@@ -358,7 +358,7 @@ theorem escapeLimit_eq_zero [Infinite V] (hG : G.Connected) (o : V)
               rw [walkOp]; field_simp
       have hstep : meanLocalTime G (n + 1) o o
           ≤ 1 + meanLocalTime G n o o * (1 - walkOp G (escapeLimit G o) o) := by
-        rw [meanLocalTime_succ, if_pos rfl]
+        rw [meanLocalTime_succ, ite_eq_left rfl]
         linarith
       have hmono := meanLocalTime_mono (G := G) n o o
       rw [div_lt_iff₀ h] at hn

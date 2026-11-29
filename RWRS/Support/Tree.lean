@@ -150,7 +150,7 @@ theorem treeInfinite (hb : ∀ i, 0 < b i) : Infinite (TreeV b) := by
 /-- `treeGraph b` is connected: every vertex reaches the root by `reachable_root`, hence any
 two vertices reach each other. -/
 theorem treeConnected : (treeGraph b).Connected := by
-  haveI : Nonempty (TreeV b) := ⟨⟨[], valid_nil b⟩⟩
+  have : Nonempty (TreeV b) := ⟨⟨[], valid_nil b⟩⟩
   refine ⟨fun p q => ?_⟩
   exact ((reachable_root b p.1.length p rfl).symm).trans (reachable_root b q.1.length q rfl)
 
@@ -224,7 +224,7 @@ noncomputable def childOf (v : TreeV b) (j : ℕ) : TreeV b :=
 /-- When `j` is a valid child index, `childOf b v j` is literally `v` with `j` appended. -/
 theorem childOf_val {v : TreeV b} {j : ℕ} (h : j < b v.1.length) :
     (childOf b v j).1 = v.1 ++ [j] := by
-  rw [childOf, dif_pos h]
+  rw [childOf, dite_eq_left h]
 
 /-- The parent of `v`, and the root itself at the root. -/
 def parentOf (v : TreeV b) : TreeV b := ⟨v.1.dropLast, valid_dropLast b v.2⟩
@@ -280,12 +280,12 @@ theorem mem_nbrFinsetTree {v w : TreeV b} :
   · rintro (⟨j, hj, rfl⟩ | hp)
     · exact Or.inl ⟨j, Finset.mem_range.mp hj, rfl⟩
     · by_cases hv : v.1 = []
-      · rw [if_pos hv] at hp; simp at hp
-      · rw [if_neg hv, Finset.mem_singleton] at hp
+      · rw [ite_eq_left hv] at hp; simp at hp
+      · rw [ite_eq_right hv, Finset.mem_singleton] at hp
         exact Or.inr ⟨hv, hp⟩
   · rintro (⟨j, hj, rfl⟩ | ⟨hv, rfl⟩)
     · exact Or.inl ⟨j, Finset.mem_range.mpr hj, rfl⟩
-    · exact Or.inr (by rw [if_neg hv]; exact Finset.mem_singleton_self _)
+    · exact Or.inr (by rw [ite_eq_right hv]; exact Finset.mem_singleton_self _)
 
 /-- The graph's own `neighborFinset` coincides with the explicit `nbrFinsetTree`, by
 `mem_nbrFinsetTree`. -/
@@ -311,8 +311,8 @@ theorem disjoint_children_parent (v : TreeV b) :
       (if v.1 = [] then (∅ : Finset (TreeV b)) else {parentOf b v}) := by
   classical
   by_cases hv : v.1 = []
-  · rw [if_pos hv]; exact Finset.disjoint_empty_right _
-  · rw [if_neg hv]
+  · rw [ite_eq_left hv]; exact Finset.disjoint_empty_right _
+  · rw [ite_eq_right hv]
     rw [Finset.disjoint_singleton_right]
     rintro hmem
     obtain ⟨j, hj, hjc⟩ := Finset.mem_image.mp hmem
@@ -351,8 +351,8 @@ theorem sum_over_neighbors (v : TreeV b) (ψ : ℕ → ℝ) :
     simp
   rw [Finset.sum_congr rfl hchild, Finset.sum_const, Finset.card_range, nsmul_eq_mul]
   by_cases hv : v.1 = []
-  · rw [if_pos hv, if_pos hv, Finset.sum_empty]
-  · rw [if_neg hv, if_neg hv, Finset.sum_singleton]
+  · rw [ite_eq_left hv, ite_eq_left hv, Finset.sum_empty]
+  · rw [ite_eq_right hv, ite_eq_right hv, Finset.sum_singleton]
     have hp : (parentOf b v).1.length = v.1.length - 1 := @List.length_dropLast _ v.1
     rw [hp]
 

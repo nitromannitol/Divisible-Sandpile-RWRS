@@ -67,19 +67,19 @@ theorem RWRS.Frozen.transientNonstabilization (p : ℝ) (hp0 : 0 < p) (hp3 : p <
     -- the law of the scenery is the image of the Pareto field
     have hΦm : Measurable (fun (Y : (List (Fin B) × ℕ) → ℝ)
         (v : pipeSites B (RWRS.combLen B α)) => Y (v : List (Fin B) × ℕ) + c) := by
-      refine measurable_pi_lambda _ fun v => ?_
+      refine Measurable.of_eval fun v => ?_
       have hco : Measurable (fun Y : (List (Fin B) × ℕ) → ℝ => Y (v : List (Fin B) × ℕ)) :=
         measurable_pi_apply _
       exact hco.add_const c
     have hm1 : Measurable (fun (ξ : pipeSites B (RWRS.combLen B α) → ℝ)
         (v : pipeSites B (RWRS.combLen B α)) => ξ v + c) := by
-      refine measurable_pi_lambda _ fun v => ?_
+      refine Measurable.of_eval fun v => ?_
       have hco : Measurable (fun ξ : pipeSites B (RWRS.combLen B α) → ℝ => ξ v) :=
         measurable_pi_apply _
       exact hco.add_const c
     have hm2 : Measurable (Set.restrict (pipeSites B (RWRS.combLen B α))
         (π := fun _ : List (Fin B) × ℕ => ℝ)) := by
-      refine measurable_pi_lambda _ fun v => ?_
+      refine Measurable.of_eval fun v => ?_
       exact measurable_pi_apply (v : List (Fin B) × ℕ)
     have hshift : shiftedParetoLaw q μ = ν₀.map (fun z => z + c) := rfl
     have hlaw : RWRS.iidLaw (pipeSites B (RWRS.combLen B α)) (shiftedParetoLaw q μ)

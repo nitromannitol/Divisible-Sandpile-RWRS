@@ -28,20 +28,20 @@ theorem exitNat_spec {C : Set V} {X : ℕ → V} (hX : LatticeProb.Graph.exitTim
   refine ⟨?_, ?_⟩
   · rw [hrr]
     have hnot : X ∉ stayIn C r := by
-      rw [stayIn_eq_lt_exitTime, Set.mem_setOf_eq, ← hr]
+      rw [stayIn_eq_lt_exitTime, Set.mem_ofPred_eq, ← hr]
       exact_mod_cast lt_irrefl r
     by_contra hc
     refine hnot fun j hj => ?_
     rcases lt_or_eq_of_le hj with h | h
     · have : X ∈ stayIn C j := by
-        rw [stayIn_eq_lt_exitTime, Set.mem_setOf_eq, ← hr]
+        rw [stayIn_eq_lt_exitTime, Set.mem_ofPred_eq, ← hr]
         exact_mod_cast h
       exact this j le_rfl
     · rw [h]; exact hc
   · intro j hj
     rw [hrr] at hj
     have : X ∈ stayIn C j := by
-      rw [stayIn_eq_lt_exitTime, Set.mem_setOf_eq, ← hr]
+      rw [stayIn_eq_lt_exitTime, Set.mem_ofPred_eq, ← hr]
       exact_mod_cast hj
     exact this j le_rfl
 
@@ -61,7 +61,7 @@ theorem exitTime_cons_of_mem {C : Set V} {x : V} (hx : x ∈ C) (X : ℕ → V) 
     simp
   · obtain ⟨hout, hin⟩ := exitNat_spec h
     set r := (LatticeProb.Graph.exitTime C X).toNat with hrdef
-    have hr : LatticeProb.Graph.exitTime C X = (r : ℕ∞) := (ENat.coe_toNat h).symm
+    have hr : LatticeProb.Graph.exitTime C X = (r : ℕ∞) := (ENat.natCast_toNat h).symm
     have hout' : RWRS.cons x X (r + 1) ∉ C := hout
     have hin' : ∀ j < r + 1, RWRS.cons x X j ∈ C := by
       intro j hj
@@ -91,9 +91,9 @@ theorem measurable_of_isStopping {τ : (ℕ → V) → ℕ} (hτ : RWRS.IsStoppi
     intro X Y hXY
     show (if τ X = k then (1 : ℝ) else 0) = (if τ Y = k then (1 : ℝ) else 0)
     by_cases h : τ X = k
-    · rw [if_pos h, if_pos (hτ k X Y hXY h)]
+    · rw [ite_eq_left h, ite_eq_left (hτ k X Y hXY h)]
     · have h' : τ Y ≠ k := fun hc => h (hτ k Y X (fun j hj => (hXY j hj).symm) hc)
-      rw [if_neg h, if_neg h']
+      rw [ite_eq_right h, ite_eq_right h']
   have hm : Measurable (fun X : ℕ → V => if τ X = k then (1 : ℝ) else 0) :=
     LatticeProb.Graph.measurable_of_dependsUpTo hdep
   have hset : τ ⁻¹' {k} = (fun X : ℕ → V => if τ X = k then (1 : ℝ) else 0) ⁻¹' {(1 : ℝ)} := by
@@ -147,7 +147,7 @@ theorem integrable_payoff_stopping (hdeg : ∀ v : V, 0 < G.degree v) (ξ : V �
   have h2 : ((τ X : ℕ) : ℝ)
       ≤ (((LatticeProb.Graph.exitTime (K : Set V) X).toNat : ℕ) : ℝ) := by
     have : (τ X : ℕ∞) ≤ ((LatticeProb.Graph.exitTime (K : Set V) X).toNat : ℕ∞) := by
-      rw [ENat.coe_toNat hX]
+      rw [ENat.natCast_toNat hX]
       exact hτle X
     exact_mod_cast this
   have h3 : (0 : ℝ) ≤ stepBound G ξ K := stepBound_nonneg ξ K
@@ -308,8 +308,8 @@ theorem isStopping_prepend_guard (K : Finset V) {τ : V → (ℕ → V) → ℕ}
   have h0 : X 0 = Y 0 := hXY 0 (by omega)
   simp only at hk ⊢
   by_cases hxK : X 0 ∈ K
-  · rw [if_pos hxK] at hk
-    rw [if_pos (h0 ▸ hxK)]
+  · rw [ite_eq_left hxK] at hk
+    rw [ite_eq_left (h0 ▸ hxK)]
     obtain ⟨m, rfl⟩ : ∃ m, k = m + 1 := ⟨k - 1, by omega⟩
     have h1 : X 1 = Y 1 := hXY 1 (by omega)
     have hm : τ (X 1) (shift X) = m := by omega
@@ -317,8 +317,8 @@ theorem isStopping_prepend_guard (K : Finset V) {τ : V → (ℕ → V) → ℕ}
       hτ (X 1) m (shift X) (shift Y) (fun j hj => hXY (j + 1) (by omega)) hm
     rw [← h1, h2]
     omega
-  · rw [if_neg hxK] at hk
-    rw [if_neg (h0 ▸ hxK)]
+  · rw [ite_eq_right hxK] at hk
+    rw [ite_eq_right (h0 ▸ hxK)]
     omega
 
 /-- The Bellman right side is at most the value at a site of `K`. -/
@@ -347,12 +347,12 @@ theorem bellman_le_valueExit (hdeg : ∀ v : V, 0 < G.degree v) (ξ : V → ℝ)
     · have hmem : X 0 ∈ (K : Set V) := by exact_mod_cast hxK
       rw [exitTime_shift hmem]
       have h1 := hτyle (X 1) (shift X)
-      simp only [hτdef, if_pos hxK]
+      simp only [hτdef, ite_eq_left hxK]
       have hcast : ((1 + τy (X 1) (shift X) : ℕ) : ℕ∞)
           = (τy (X 1) (shift X) : ℕ∞) + 1 := by push_cast; ring
       rw [hcast]
       gcongr
-    · simp only [hτdef, if_neg hxK]
+    · simp only [hτdef, ite_eq_right hxK]
       simp
   have hint : Integrable (fun X => RWRS.payoff G ξ (τ X) X) (LatticeProb.Graph.walkLaw G x) := by
     have := integrable_payoff_stopping hdeg ξ K hesc hτstop hτle x
@@ -371,7 +371,7 @@ theorem bellman_le_valueExit (hdeg : ∀ v : V, 0 < G.degree v) (ξ : V → ℝ)
       filter_upwards [hstart] with X hX
       rw [← cons_eq_lib]
       have h1 : τ (RWRS.cons x X) = 1 + τy (X 0) X := by
-        simp only [hτdef, cons_zero, cons_succ, shift_cons, if_pos hx]
+        simp only [hτdef, cons_zero, cons_succ, shift_cons, ite_eq_left hx]
       rw [h1, hX, show 1 + τy y X = τy y X + 1 from Nat.add_comm _ _, payoff_cons]
     rw [integral_congr_ae hae]
     have hint' : Integrable (fun X => RWRS.payoff G ξ (τy y X) X)

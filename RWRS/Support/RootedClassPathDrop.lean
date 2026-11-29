@@ -22,13 +22,13 @@ def rootedClassPrefixDrop (n k : ℕ) (x : Finset.Iic (n + k) → RootedBallClas
 
 /-- Dropping an initial path segment is measurable. -/
 theorem measurable_rootedClassPathDrop (n : ℕ) : Measurable (rootedClassPathDrop n) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro k
   exact measurable_pi_apply (n + k)
 
 /-- Dropping an initial finite-prefix segment is measurable. -/
 theorem measurable_rootedClassPrefixDrop (n k : ℕ) : Measurable (rootedClassPrefixDrop n k) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro i
   exact measurable_pi_apply _
 

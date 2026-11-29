@@ -66,7 +66,7 @@ theorem measurePreserving_netComb (ν : Measure ℝ) [IsProbabilityMeasure ν] (
 mark fields `ξ`, `η`. -/
 theorem measurable_netComb (r : ℕ) :
     Measurable fun p : RWRS.Net 0 × (ℕ → ℝ) × (ℕ → ℝ) => netComb p.1 r p.2.1 p.2.2 := by
-  refine measurable_pi_lambda _ fun i => ?_
+  refine Measurable.of_eval fun i => ?_
   have hset : MeasurableSet {p : RWRS.Net 0 × (ℕ → ℝ) × (ℕ → ℝ) | i ∈ netBallX p.1 r} :=
     measurable_fst (measurableSet_mem_netBallX i r)
   exact Measurable.ite hset (((measurable_pi_apply i).comp measurable_fst).comp measurable_snd)

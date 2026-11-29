@@ -17,7 +17,7 @@ noncomputable def netBallTypes {m : ℕ} (N : Net m) : ℕ → ℕ :=
 
 /-- The sequence of rooted finite-ball types is measurable. -/
 theorem measurable_netBallTypes {m : ℕ} : Measurable (netBallTypes : Net m → ℕ → ℕ) := by
-  exact measurable_pi_lambda _ fun r => measurable_netBallType r
+  exact Measurable.of_eval fun r => measurable_netBallType r
 
 /-- Rooted isomorphic networks have identical sequences of finite-ball types. -/
 theorem netBallTypes_eq_of_netIso {m : ℕ} {N N' : Net m} (h : NetIso N N') :

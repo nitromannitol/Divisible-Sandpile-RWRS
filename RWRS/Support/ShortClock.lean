@@ -90,8 +90,8 @@ theorem lintegral_green_bound (hG : G.Connected) (o : V) (ν : MeasureTheory.Mea
     (hν : MeasureTheory.IsProbabilityMeasure ν) :
     (∫⁻ ξ, ∑' v : V, green G o v * ENNReal.ofReal (max (ξ v) 0) ∂(iidLaw V ν))
       = (∑' v : V, green G o v) * posPart ν := by
-  haveI := hν
-  haveI := countable_of_connected hG
+  have := hν
+  have := countable_of_connected hG
   have hmeas : ∀ v : V, Measurable fun ξ : V → ℝ => ENNReal.ofReal (max (ξ v) 0) :=
     fun v => ((measurable_pi_apply v).max measurable_const).ennreal_ofReal
   rw [MeasureTheory.lintegral_tsum fun v => ((hmeas v).const_mul _).aemeasurable]
@@ -124,8 +124,8 @@ theorem lintegral_green_bound' (hG : G.Connected) (o : V) (ν : MeasureTheory.Me
     (hν : MeasureTheory.IsProbabilityMeasure ν) (h : ℝ → ℝ≥0∞) (hh : Measurable h) :
     (∫⁻ σ, ∑' v : V, green G o v * h (σ v) ∂(iidLaw V ν))
       = (∑' v : V, green G o v) * ∫⁻ z, h z ∂ν := by
-  haveI := hν
-  haveI := countable_of_connected hG
+  have := hν
+  have := countable_of_connected hG
   have hmeas : ∀ v : V, Measurable fun σ : V → ℝ => h (σ v) :=
     fun v => hh.comp (measurable_pi_apply v)
   rw [MeasureTheory.lintegral_tsum fun v => ((hmeas v).const_mul _).aemeasurable]

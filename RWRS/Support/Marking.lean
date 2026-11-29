@@ -31,7 +31,7 @@ def markMap (p : Net 0 × (ℕ → ℝ)) : Net 1 := (p.1.1, p.1.2.1, fun i (_ : 
 theorem measurable_markMap : Measurable markMap := by
   refine Measurable.prodMk (measurable_fst.comp measurable_fst) (Measurable.prodMk
     ((measurable_fst.comp measurable_snd).comp measurable_fst) ?_)
-  refine measurable_pi_lambda _ fun i => measurable_pi_lambda _ fun _ => ?_
+  refine Measurable.of_eval fun i => Measurable.of_eval fun _ => ?_
   exact (measurable_pi_apply i).comp measurable_snd
 
 /-- `markIid Q ν` unfolds to the pushforward of the product measure
@@ -133,7 +133,7 @@ theorem measurableSet_adj {m : ℕ} (r j : ℕ) :
     rw [this]; exact MeasurableSet.empty
   · have : {N : Net m | (netGraph N).Adj r j} = {N : Net m | j ∈ N.1 r} ∩ {N | r ∈ N.1 j} := by
       ext N
-      simp only [Set.mem_setOf_eq, Set.mem_inter_iff]
+      simp only [Set.mem_ofPred_eq, Set.mem_inter_iff]
       exact ⟨fun h => ⟨h.2.1, h.2.2⟩, fun h => ⟨hrj, h.1, h.2⟩⟩
     rw [this]; exact h1.inter h2
 
@@ -145,8 +145,8 @@ theorem sum_neighborFinset_eq_tsum {m : ℕ} (h : Net m → ℝ≥0∞) (N : Net
       = ∑' j : ℕ, if (netGraph N).Adj r j then h (netReroot N j) else 0 := by
   rw [tsum_eq_sum (s := (netGraph N).neighborFinset r) fun j hj => ?_]
   · exact (Finset.sum_congr rfl fun y hy => by
-      rw [if_pos ((SimpleGraph.mem_neighborFinset _ _ _).mp hy)]).symm
-  · rw [if_neg fun hc => hj ((SimpleGraph.mem_neighborFinset _ _ _).mpr hc)]
+      rw [ite_eq_left ((SimpleGraph.mem_neighborFinset _ _ _).mp hy)]).symm
+  · rw [ite_eq_right fun hc => hj ((SimpleGraph.mem_neighborFinset _ _ _).mpr hc)]
 
 open scoped Classical in
 /-- The degree of `r`, coerced into `ℝ≥0∞`, is the unconditional sum of the
@@ -155,9 +155,9 @@ theorem degree_eq_tsum {m : ℕ} (N : Net m) (r : ℕ) :
     ((netGraph N).degree r : ℝ≥0∞)
       = ∑' j : ℕ, if (netGraph N).Adj r j then (1 : ℝ≥0∞) else 0 := by
   rw [tsum_eq_sum (s := (netGraph N).neighborFinset r) fun j hj => ?_]
-  · rw [Finset.sum_congr rfl fun y hy => if_pos ((SimpleGraph.mem_neighborFinset _ _ _).mp hy),
+  · rw [Finset.sum_congr rfl fun y hy => ite_eq_left ((SimpleGraph.mem_neighborFinset _ _ _).mp hy),
       Finset.sum_const, SimpleGraph.card_neighborFinset_eq_degree, nsmul_eq_mul, mul_one]
-  · rw [if_neg fun hc => hj ((SimpleGraph.mem_neighborFinset _ _ _).mpr hc)]
+  · rw [ite_eq_right fun hc => hj ((SimpleGraph.mem_neighborFinset _ _ _).mpr hc)]
 
 /-- The rerooting average as a function of the network and of the root. -/
 noncomputable def rerootPair {m : ℕ} (h : Net m → ℝ≥0∞) (q : Net m × ℕ) : ℝ≥0∞ :=

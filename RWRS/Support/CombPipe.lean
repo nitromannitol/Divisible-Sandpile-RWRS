@@ -71,7 +71,7 @@ theorem pipe_affine (hB : 1 ≤ B) (hL : ∀ j, 1 ≤ j → 1 ≤ L j) (e : Bool
         · intro _
           simp [pipeAt]
         · intro _
-          simp only [pipeAt, Nat.zero_add, if_neg (by omega : ¬ (1 : ℕ) = 0)]
+          simp only [pipeAt, Nat.zero_add, ite_eq_right (by omega : ¬ (1 : ℕ) = 0)]
           rw [hd, pipeDrop]
           push_cast
           ring

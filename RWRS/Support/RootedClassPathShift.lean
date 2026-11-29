@@ -21,7 +21,7 @@ def rootedClassPrefixAppend (n : ℕ)
 /-- Adjoining a state to a finite prefix is measurable. -/
 theorem measurable_rootedClassPrefixAppend (n : ℕ) :
     Measurable (rootedClassPrefixAppend n) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro i
   by_cases h : i.1 ≤ n
   · simpa only [rootedClassPrefixAppend, dif_pos h, Function.comp_def] using

@@ -98,7 +98,7 @@ theorem measure_stabilizes_eq_one_of_ae_supStopValue [Infinite V] (hG : G.Connec
     RWRS.iidLaw V ν {σ : V → ℝ | RWRS.Stabilizes G σ} = 1 := by
   haveI : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
   have hexcm : Measurable fun σ : V → ℝ => RWRS.excess σ :=
-    measurable_pi_lambda _ fun w => (measurable_pi_apply w).sub_const 1
+    Measurable.of_eval fun w => (measurable_pi_apply w).sub_const 1
   have hmapexc : (RWRS.iidLaw V ν).map (fun σ : V → ℝ => RWRS.excess σ)
       = RWRS.iidLaw V (ν.map (fun z : ℝ => z - 1)) :=
     iidLaw_map ν (measurable_id.sub_const 1)

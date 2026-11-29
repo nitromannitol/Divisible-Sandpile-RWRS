@@ -30,7 +30,7 @@ theorem paley_zygmund {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   have hcompl : ∫ ω in Aᶜ, Z ω ∂P ≤ θ * m := by
     have hle : ∀ ω ∈ Aᶜ, Z ω ≤ θ * m := by
       intro ω hω
-      simp only [hAdef, Set.mem_compl_iff, Set.mem_setOf_eq, not_le] at hω
+      simp only [hAdef, Set.mem_compl_iff, Set.mem_ofPred_eq, not_le] at hω
       exact hω.le
     calc ∫ ω in Aᶜ, Z ω ∂P ≤ ∫ _ω in Aᶜ, θ * m ∂P :=
           setIntegral_mono_on hZ.integrableOn integrableOn_const hA.compl hle

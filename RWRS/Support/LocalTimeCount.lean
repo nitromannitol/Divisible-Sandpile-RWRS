@@ -178,8 +178,8 @@ theorem localTime_rpow_le {p : ℝ} (hp : 1 ≤ p) (n : ℕ) (v : V) (X : ℕ �
     rw [visitSet, Finset.sum_filter]
     refine Finset.sum_congr rfl fun k _ => ?_
     by_cases hk : X k = v
-    · rw [if_pos hk, if_pos hk, one_mul]
-    · rw [if_neg hk, if_neg hk, zero_mul]
+    · rw [ite_eq_left hk, ite_eq_left hk, one_mul]
+    · rw [ite_eq_right hk, ite_eq_right hk, zero_mul]
   rw [hfilter, sum_visitSet_tailTime n v X (fun i => (i : ℝ) ^ (p - 1))]
   exact pow_le_mul_sum_pow hp _
 

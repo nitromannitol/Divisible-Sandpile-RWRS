@@ -29,7 +29,7 @@ discharges the external hypothesis `RWRS.External.EfronStein`. -/
 theorem efronStein (V : Type*) [Countable V] : RWRS.External.EfronStein V := by
   classical
   intro ν hν F hFm hF2
-  haveI := hν
+  have := hν
   have hres : ∀ (ξ : V → ℝ) (v : V) (t : ℝ),
       RWRS.resample ξ v t = Function.update ξ v t := fun ξ v t =>
     resample_eq_update ξ v t

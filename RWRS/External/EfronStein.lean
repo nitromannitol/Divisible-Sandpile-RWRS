@@ -40,7 +40,7 @@ theorem RWRS.External.efronStein (V : Type*) [Countable V] :
 := by
   classical
   intro ν hν F hFm hF2
-  haveI := hν
+  have := hν
   have hres : ∀ (ξ : V → ℝ) (v : V) (t : ℝ),
       RWRS.resample ξ v t = Function.update ξ v t := fun ξ v t => by
     funext w; by_cases h : w = v <;> simp [RWRS.resample, h]

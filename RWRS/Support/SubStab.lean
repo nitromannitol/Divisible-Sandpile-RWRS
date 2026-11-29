@@ -207,7 +207,7 @@ theorem lintegral_odometerLimit_rpow_ne_top [Infinite V] [MeasurableSpace V]
           ∂(RWRS.iidLaw V ν))
         = ∫⁻ ξ, (∫⁻ X, RWRS.supPayoff G ξ X ^ q ∂(RWRS.walkLaw G v)) ∂(RWRS.iidLaw V ν') := by
           have hexcm : Measurable fun σ : V → ℝ => RWRS.excess σ :=
-            measurable_pi_lambda _ fun w => (measurable_pi_apply w).sub_const 1
+            Measurable.of_eval fun w => (measurable_pi_apply w).sub_const 1
           rw [← hmapexc, lintegral_map hmeasg hexcm]
       _ = ∫⁻ z, RWRS.supPayoff G z.1 z.2 ^ q ∂(RWRS.jointLaw G ν' v) := by
           rw [RWRS.jointLaw,

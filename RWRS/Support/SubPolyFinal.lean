@@ -531,7 +531,7 @@ theorem ae_supStopValue_ne_top_poly_of_exit [Infinite V] (hG : G.Connected)
       ρ hmeq hm hp1 habsM o hExit hM0 hM01 hβ0 hβdw hδdef hp2a hp2b hCm0 (hvarbd M0 hM01)
     have hae := ae_lintegral_supPayoff_ne_top_of_lintegral hG hc o hfin
     have hTmeas : Measurable fun (ξ : V → ℝ) (v : V) => lowTrunc M (ξ v) :=
-      measurable_pi_lambda _ fun v => (measurable_lowTrunc M).comp (measurable_pi_apply v)
+      Measurable.of_eval fun v => (measurable_lowTrunc M).comp (measurable_pi_apply v)
     have hmapT : (RWRS.iidLaw V ν).map (fun (ξ : V → ℝ) (v : V) => lowTrunc M (ξ v))
         = RWRS.iidLaw V ρ := iidLaw_map ν (measurable_lowTrunc M)
     have hJmeas : Measurable fun ξ : V → ℝ =>

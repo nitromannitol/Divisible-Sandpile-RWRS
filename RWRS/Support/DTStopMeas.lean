@@ -53,7 +53,7 @@ theorem measurable_stopNat (τ : (ℕ → V) → ℕ∞) (hτ : IsWalkStoppingE 
       simp only [Set.mem_compl_iff, Set.mem_iUnion, not_exists]
       constructor
       · intro h m hm
-        simp only [Set.mem_setOf_eq] at h hm
+        simp only [Set.mem_ofPred_eq] at h hm
         rw [h] at hm
         exact absurd hm (by simp)
       · intro hc
@@ -69,7 +69,7 @@ theorem measurable_stopNat (τ : (ℕ → V) → ℕ∞) (hτ : IsWalkStoppingE 
           = {X : ℕ → V | τ X = ⊤} ∪ {X : ℕ → V | τ X = (0 : ℕ∞)} := by
         ext X
         simp only [ENat.toNat_eq_zero, Set.mem_preimage, Set.mem_singleton_iff,
-          Set.mem_union, Set.mem_setOf_eq]
+          Set.mem_union, Set.mem_ofPred_eq]
         tauto
       rw [h0]
       exact htop.union (measurableSet_eq_of_isWalkStopping τ hτ 0)
@@ -79,17 +79,17 @@ theorem measurable_stopNat (τ : (ℕ → V) → ℕ∞) (hτ : IsWalkStoppingE 
         ext X
         by_cases hX : τ X = ⊤
         · simp only [hX, Set.mem_preimage, Set.mem_singleton_iff,
-            Set.mem_setOf_eq]
+            Set.mem_ofPred_eq]
           have h0 : ¬ ((0 : ℕ) = m + 1) := by omega
           simp only [ENat.toNat_top]
           exact ⟨fun h => absurd h h0,
             fun h : (⊤ : ℕ∞) = ↑(m + 1) =>
-              (ENat.coe_ne_top (m + 1) h.symm).elim⟩
+              (ENat.natCast_ne_top (m + 1) h.symm).elim⟩
         · obtain ⟨k, hk⟩ := ENat.ne_top_iff_exists.mp hX
-          simp only [Set.mem_preimage, Set.mem_setOf_eq, Set.mem_singleton_iff]
+          simp only [Set.mem_preimage, Set.mem_ofPred_eq, Set.mem_singleton_iff]
           rw [← hk]
-          simp only [ENat.toNat_coe]
-          exact ENat.coe_inj.symm
+          simp only [ENat.toNat_natCast]
+          exact ENat.natCast_inj.symm
       rw [h1]
       exact measurableSet_eq_of_isWalkStopping τ hτ (m + 1)
 

@@ -55,7 +55,7 @@ list `pipeNbrList`, by case analysis on the defining `pipePred` equation. -/
 theorem pipe_nbr_subset (B : ℕ) (L : ℕ → ℕ) (e : Bool) (v : List (Fin B) × ℕ) :
     (pipeGraph B L e).neighborSet v ⊆ {u | u ∈ pipeNbrList B L v} := by
   rintro ⟨w, i⟩ ⟨-, -, hne, hadj⟩
-  simp only [Set.mem_setOf_eq, pipeNbrList, List.mem_cons, List.mem_flatMap,
+  simp only [Set.mem_ofPred_eq, pipeNbrList, List.mem_cons, List.mem_flatMap,
     List.mem_finRange, true_and]
   rcases hadj with h | h
   · exact Or.inl h
@@ -66,12 +66,12 @@ theorem pipe_nbr_subset (B : ℕ) (L : ℕ → ℕ) (e : Bool) (v : List (Fin B)
         · subst hw
           simp only [pipePred] at h
           exact absurd h hne
-        · simp only [pipePred, if_neg hw] at h
+        · simp only [pipePred, ite_eq_right hw] at h
           by_cases hL : 2 ≤ L w.length
-          · rw [if_pos hL] at h
+          · rw [ite_eq_left hL] at h
             subst h
             exact Or.inr (Or.inl rfl)
-          · rw [if_neg hL] at h
+          · rw [ite_eq_right hL] at h
             subst h
             obtain ⟨l, c, rfl⟩ : ∃ l c, w = l ++ [c] := by
               rcases List.eq_nil_or_concat w with h' | ⟨l, c, h'⟩
@@ -90,7 +90,7 @@ theorem pipe_nbr_subset (B : ℕ) (L : ℕ → ℕ) (e : Bool) (v : List (Fin B)
               · exact absurd h' hw
               · exact ⟨l, c, by simpa using h'⟩
             exact Or.inr (Or.inr ⟨c, by simp⟩)
-        · simp only [pipePred, if_neg hi] at h
+        · simp only [pipePred, ite_eq_right hi] at h
           subst h
           exact Or.inl rfl
 

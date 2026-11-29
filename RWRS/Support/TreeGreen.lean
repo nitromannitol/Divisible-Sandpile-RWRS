@@ -148,12 +148,12 @@ theorem superharmonic (v : TreeV bTree) :
   have hbpos : (0 : ℝ) < bTree n := by exact_mod_cast bTree_pos n
   have hmul : (bTree n : ℝ) * (1 / bTree n) = 1 := by field_simp
   by_cases hv : v.1 = []
-  · rw [if_pos hv, if_pos hv]
+  · rw [ite_eq_left hv, ite_eq_left hv]
     push_cast
     have hz : (bTree n : ℝ) * phiTail n - bTree n * phiTail (n + 1) = 1 := by
       rw [← mul_sub, h1, hmul]
     linarith
-  · rw [if_neg hv, if_neg hv]
+  · rw [ite_eq_right hv, ite_eq_right hv]
     have hn1 : 1 ≤ n := by
       rcases Nat.eq_zero_or_pos n with h | h
       · exact absurd (List.eq_nil_of_length_eq_zero h) hv

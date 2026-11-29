@@ -78,7 +78,7 @@ theorem lintegral_incLaw_add (d : ℕ) [NeZero d] (ψ : Site d → ℝ≥0∞) (
 /-- `RWRS.cons x` is measurable as a map on trajectories, since each coordinate is either the
 constant `x` or a projection. -/
 theorem measurable_cons (x : Site d) : Measurable (RWRS.cons (V := Site d) x) := by
-  refine measurable_pi_lambda _ fun k => ?_
+  refine Measurable.of_eval fun k => ?_
   match k with
   | 0 => exact measurable_const
   | k + 1 => exact measurable_pi_apply k

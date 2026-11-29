@@ -70,14 +70,14 @@ theorem pred_eq_iff_of_interior (e : Bool) {w : List (Fin B)} {i : ℕ}
           subst hw'w
           subst hji
           simp only [pipeUp]
-          rw [if_pos hval]
+          rw [ite_eq_left hval]
   · intro h
     subst h
     by_cases hup : i + 1 ≤ L w.length - 1
-    · simp only [pipeUp, if_pos hup]
+    · simp only [pipeUp, ite_eq_left hup]
       have hne : ¬ (i = 0) := by omega
       simp [pipePred, hne]
-    · simp only [pipeUp, if_neg hup]
+    · simp only [pipeUp, ite_eq_right hup]
       have hiv : i = L w.length - 1 := by omega
       simp [pipePred, hw, hL2, hiv]
 
@@ -86,21 +86,21 @@ theorem pipeValidPlus_pipeUp (e : Bool) {w : List (Fin B)} {i : ℕ}
     (hw : w ≠ []) (hi : 1 ≤ i) :
     PipeValidPlus B L e (pipeUp B L (w, i)) := by
   by_cases hup : i + 1 ≤ L w.length - 1
-  · simp only [pipeUp, if_pos hup]
+  · simp only [pipeUp, ite_eq_left hup]
     exact Or.inl (Or.inr ⟨hw, by omega, hup⟩)
-  · simp only [pipeUp, if_neg hup]
+  · simp only [pipeUp, ite_eq_right hup]
     exact Or.inl (Or.inl rfl)
 
 /-- An interior site never equals its own `pipeUp`. -/
 theorem ne_pipeUp {w : List (Fin B)} {i : ℕ} (hi : 1 ≤ i) :
     ((w : List (Fin B)), i) ≠ pipeUp B L (w, i) := by
   by_cases hup : i + 1 ≤ L w.length - 1
-  · simp only [pipeUp, if_pos hup]
+  · simp only [pipeUp, ite_eq_left hup]
     intro h
     have := congrArg Prod.snd h
     simp only at this
     omega
-  · simp only [pipeUp, if_neg hup]
+  · simp only [pipeUp, ite_eq_right hup]
     intro h
     have := congrArg Prod.snd h
     simp only at this
@@ -154,22 +154,22 @@ theorem pipePred_ne_pipeUp {w : List (Fin B)} {i : ℕ} (hw : w ≠ []) (hi : 1 
       simp [pipePred]
     rw [hpe]
     by_cases hup : 0 + 1 + 1 ≤ L w.length - 1
-    · simp only [pipeUp, if_pos hup]
+    · simp only [pipeUp, ite_eq_left hup]
       intro h
       exact absurd (congrArg Prod.snd h) (by simp)
-    · simp only [pipeUp, if_neg hup]
+    · simp only [pipeUp, ite_eq_right hup]
       intro h
       exact hdrop (congrArg Prod.fst h)
   · have hpe : pipePred B L ((w : List (Fin B)), k + 1) = (w, k) := by
       simp [pipePred, hk0]
     rw [hpe]
     by_cases hup : k + 1 + 1 ≤ L w.length - 1
-    · simp only [pipeUp, if_pos hup]
+    · simp only [pipeUp, ite_eq_left hup]
       intro h
       have := congrArg Prod.snd h
       simp only at this
       omega
-    · simp only [pipeUp, if_neg hup]
+    · simp only [pipeUp, ite_eq_right hup]
       intro h
       have := congrArg Prod.snd h
       simp only at this

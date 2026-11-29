@@ -34,7 +34,7 @@ theorem RWRS.Frozen.zeroOneLaw
   have hVF : RWRS.External.VoltageFunction G :=
     RWRS.External.voltageFunction_of_connected hG
   classical
-  haveI := hν
+  have := hν
   constructor
   · exact LatticeProb.measure_zero_or_one_of_exchangeable ν
       (RWRS.Support.measurableSet_stabilizes hG)

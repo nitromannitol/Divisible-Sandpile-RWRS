@@ -88,14 +88,14 @@ theorem pipeDepth_pred (L : ℕ → ℕ) (v : List (Fin B) × ℕ) :
         have hv : pipeDepth L (w, 0) = gadgetRadius L j + L w.length := by
           rw [pipeDepth_zero, hj, gadgetRadius_succ, ← hj]
         by_cases hL : 2 ≤ L w.length
-        · simp only [pipePred, if_neg hw, if_pos hL]
+        · simp only [pipePred, ite_eq_right hw, ite_eq_left hL]
           have hs : L w.length - 1 = (L w.length - 2) + 1 := by omega
           have hp : pipeDepth L (w, L w.length - 1)
               = gadgetRadius L j + (L w.length - 1) := by
             rw [hs, pipeDepth_succ', hj]
             simp
           omega
-        · simp only [pipePred, if_neg hw, if_neg hL]
+        · simp only [pipePred, ite_eq_right hw, ite_eq_right hL]
           have hp : pipeDepth L (w.dropLast, 0) = gadgetRadius L j := by
             rw [pipeDepth_zero, List.length_dropLast, hj]
             simp
@@ -111,7 +111,7 @@ theorem pipeDepth_pred (L : ℕ → ℕ) (v : List (Fin B) × ℕ) :
         have hp : pipeDepth L (w.dropLast, 0) = gadgetRadius L (w.length - 1) := by
           rw [pipeDepth_zero, List.length_dropLast]
         omega
-      · simp only [pipePred, if_neg hi]
+      · simp only [pipePred, ite_eq_right hi]
         obtain ⟨k, hk⟩ : ∃ k, i = k + 1 := ⟨i - 1, by omega⟩
         have hp : pipeDepth L (w, i) = gadgetRadius L (w.length - 1) + i := by
           rw [hk, pipeDepth_succ']
