@@ -89,7 +89,7 @@ theorem dependsUpTo_walkGoodEvent (r : ℕ) (C : V → Finset V) (ℓ : ℕ) (K 
   have hpre : stageState G r C K N X ℓ = stageState G r C K N Y ℓ :=
     stageState_prefix r C K hN hXY ℓ (stageState_le r C K hN X ℓ)
   have hiff : X ∈ walkGoodEvent G r C ℓ K N ↔ Y ∈ walkGoodEvent G r C ℓ K N := by
-    simp only [walkGoodEvent, exitEvent, Set.mem_setOf_eq, hpre]
+    simp only [walkGoodEvent, exitEvent, Set.mem_ofPred_eq, hpre]
     constructor
     · rintro ⟨h1, h2, h3, n, hn, hnK⟩
       refine ⟨h1, fun j hj => ?_, h3, n, hn, ?_⟩

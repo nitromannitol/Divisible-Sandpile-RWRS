@@ -74,7 +74,7 @@ theorem uncTime_succ_of_ex (G : SimpleGraph V) [G.LocallyFinite] (r : ℕ)
     uncTime G r C X (i + 1) = Nat.find h ∧
     uncUsed G r C X (i + 1) =
       (uncStageState G r C X i).2 ∪ C (X (Nat.find h)) := by
-  simp only [uncTime, uncUsed, uncStageState, uncStageStep, if_neg hne, dif_pos h]
+  simp only [uncTime, uncUsed, uncStageState, uncStageStep, ite_eq_right hne, dite_eq_left h]
   trivial
 
 
@@ -106,7 +106,7 @@ theorem uncTime_lt (G : SimpleGraph V) [G.LocallyFinite] (r : ℕ)
     rw [← hn] at hex
     simp only [uncTime, uncStageState, uncStageStep]
     rw [← hn]
-    simp only [dif_pos hex]
+    simp only [dite_eq_left hex]
     exact ENat.coe_lt_coe.mpr (Nat.find_spec hex).1
   · simp only [uncTime, uncStageState, uncStageStep]
     split
@@ -126,7 +126,7 @@ theorem uncTime_top_frozen (G : SimpleGraph V) [G.LocallyFinite] (r : ℕ)
     show uncStageStep G r C X (uncStageState G r C X j) = uncStageState G r C X i
     rw [ih]
     simp only [uncStageStep]
-    rw [if_pos (show (uncStageState G r C X i).1 = ⊤ from hi)]
+    rw [ite_eq_left (show (uncStageState G r C X i).1 = ⊤ from hi)]
     have heta : (uncStageState G r C X i)
         = ((uncStageState G r C X i).1, (uncStageState G r C X i).2) := Prod.mk.eta
     rw [heta, show ((uncStageState G r C X i).1 : ℕ∞) = ⊤ from hi]
@@ -180,7 +180,7 @@ theorem uncStageState_det (G : SimpleGraph V) [G.LocallyFinite] (r : ℕ)
           = uncStageStep G r C X (uncStageState G r C X i) := rfl
       by_cases htop : (uncStageState G r C X i).1 = ⊤
       · have : uncTime G r C X (i + 1) = ⊤ := by
-          simp only [uncTime, uncStageState, uncStageStep, if_pos htop]
+          simp only [uncTime, uncStageState, uncStageStep, ite_eq_left htop]
         rw [this] at hs; exact absurd hs.symm hstop
       · by_cases hex : ∃ m : ℕ, (uncStageState G r C X i).1.toNat < m ∧
           Admissible G r (uncStageState G r C X i).2 (X m)
@@ -222,7 +222,7 @@ theorem uncStageState_det (G : SimpleGraph V) [G.LocallyFinite] (r : ℕ)
             least_witness_transport _ hex hex' hagree rfl
           -- both steps now agree
           simp only [uncStageState, uncStageStep, ← hstate]
-          rw [if_neg htop, if_neg htop, dif_pos hex, dif_pos hex', hfind]
+          rw [ite_eq_right htop, ite_eq_right htop, dite_eq_left hex, dite_eq_left hex', hfind]
           exact Prod.ext rfl (by rw [hXYm])
         · have : uncTime G r C X (i + 1) = ⊤ := by
             rw [(uncTime_succ_of_nex G r C X i hex).1]
@@ -356,7 +356,7 @@ theorem uncTime_succ_le_exit (G : SimpleGraph V) [G.LocallyFinite] (r : ℕ)
         ∉ {z : V | ¬ Admissible G r (uncStageState G r C X i).2 z} := by
       have htn : (exitTime {z : V | ¬ Admissible G r (uncStageState G r C X i).2 z}
           (LatticeProb.Graph.shiftPath (uncStageState G r C X i).1.toNat X)).toNat = n := by
-        rw [← hn, ENat.toNat_coe]
+        rw [← hn, ENat.toNat_natCast]
       rw [htn] at hout0
       exact hout0
     have hn0 : 0 < n := by
@@ -372,7 +372,7 @@ theorem uncTime_succ_le_exit (G : SimpleGraph V) [G.LocallyFinite] (r : ℕ)
     have hwit2 : Admissible G r (uncStageState G r C X i).2
           (X ((uncStageState G r C X i).1.toNat + n)) := by
       have := hout
-      simp only [LatticeProb.Graph.shiftPath, Set.mem_setOf_eq, not_not] at this
+      simp only [LatticeProb.Graph.shiftPath, Set.mem_ofPred_eq, not_not] at this
       simpa using this
     have hexw : (uncStageState G r C X i).1.toNat <
         ((uncStageState G r C X i).1.toNat + n) ∧
@@ -382,7 +382,7 @@ theorem uncTime_succ_le_exit (G : SimpleGraph V) [G.LocallyFinite] (r : ℕ)
       Nat.find_le hexw
     obtain ⟨t, ht⟩ := ENat.ne_top_iff_exists.mp hfin
     have htt : (uncStageState G r C X i).1.toNat = t := by
-      rw [← ht, ENat.toNat_coe]
+      rw [← ht, ENat.toNat_natCast]
     have hfind : Nat.find hex ≤ t + n := htt ▸ Nat.find_le hexw
     have hA : ((t + n : ℕ) : ℕ∞) = (uncStageState G r C X i).1 + (n : ℕ∞) := by
       rw [← ht]

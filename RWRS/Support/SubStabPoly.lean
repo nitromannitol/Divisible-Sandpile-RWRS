@@ -39,8 +39,8 @@ theorem measure_stabilizes_eq_one_part_two [Infinite V] [MeasurableSpace V]
   have hd1 : 1 ≤ d := le_trans (hdeg o) (hbd o)
   obtain ⟨A, hA0, hsp⟩ := hHK d hd1 hbd
   set ν' : Measure ℝ := ν.map (fun z : ℝ => z - 1) with hν'
-  haveI : IsProbabilityMeasure ν' :=
-    Measure.isProbabilityMeasure_map (measurable_id.sub_const 1).aemeasurable
+  have : IsProbabilityMeasure ν' :=
+    inferInstance
   have hmean' : RWRS.extMean ν' < 0 := extMean_map_sub_one_lt ν hmean
   have hdf0 : (0:ℝ) < d_f := lt_of_lt_of_le zero_lt_one hdf
   have hp1 : (1:ℝ) ≤ p := le_trans hdf hp.le

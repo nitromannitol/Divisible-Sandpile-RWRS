@@ -46,7 +46,7 @@ theorem block_gt_subset (m u : ℝ) (X : ℕ → V) (k : ℕ) :
   obtain ⟨n, hn, hgt⟩ := hξ
   rw [Finset.mem_Ico] at hn
   by_contra hcon
-  simp only [Set.mem_iUnion, Set.mem_setOf_eq, not_exists, not_lt] at hcon
+  simp only [Set.mem_iUnion, Set.mem_ofPred_eq, not_exists, not_lt] at hcon
   have hbase : |fluctOn G ξ m 0 (2 ^ k) X| ≤ u / ((k : ℝ) + 1) := by
     have := hcon (k, 0) (mem_dyadicIdx (le_refl k) (by simp))
     simpa [dyadicInc] using this
@@ -158,6 +158,7 @@ section Joint
 
 variable [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V]
 
+omit [MeasurableSingletonClass V] in
 /-- The joint law slices over the walk: the scenery being independent of it,
 the probability of a joint event is the walk average of the conditional
 probability. -/
@@ -165,8 +166,8 @@ theorem jointLaw_apply_slice (ν : Measure ℝ) [IsProbabilityMeasure ν] (x : V
     {S : Set ((V → ℝ) × (ℕ → V))} (hS : MeasurableSet S) :
     RWRS.jointLaw G ν x S
       = ∫⁻ X, RWRS.iidLaw V ν ((fun ξ => (ξ, X)) ⁻¹' S) ∂(RWRS.walkLaw G x) := by
-  haveI : IsProbabilityMeasure (RWRS.walkLaw G x) := by rw [walkLaw_eq_lib]; infer_instance
-  haveI : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
+  have : IsProbabilityMeasure (RWRS.walkLaw G x) := by rw [walkLaw_eq_lib]; infer_instance
+  have : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
   exact Measure.prod_apply_symm hS
 
 /-- **The layer cake for `Y_k`**: its `q`-th moment is the integral of its tail

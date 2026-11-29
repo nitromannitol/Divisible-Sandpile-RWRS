@@ -19,9 +19,9 @@ theorem rootedClassPathLaw_map_succ (ν : Measure RWRS.Support.RootedBallClass)
       RWRS.Support.classRerootKernel ∘ₘ
         (RWRS.Support.rootedClassPathLaw ν).map (fun x => x n) := by
   let P := RWRS.Support.rootedClassPathLaw ν
-  haveI : IsProbabilityMeasure P := RWRS.Support.isProbabilityMeasure_rootedClassPathLaw ν
-  haveI : IsProbabilityMeasure (P.map (frestrictLe n)) :=
-    Measure.isProbabilityMeasure_map (measurable_frestrictLe n).aemeasurable
+  have : IsProbabilityMeasure P := RWRS.Support.isProbabilityMeasure_rootedClassPathLaw ν
+  have : IsProbabilityMeasure (P.map (frestrictLe n)) :=
+    inferInstance
   have h := congrArg Measure.snd (RWRS.Support.rootedClassPathLaw_prefix ν n)
   change ((P.map (frestrictLe n)) ⊗ₘ RWRS.Support.rootedClassPathStep n).snd =
     (P.map (fun x => (frestrictLe n x, x (n + 1)))).snd at h

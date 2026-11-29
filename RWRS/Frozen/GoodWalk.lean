@@ -68,8 +68,8 @@ theorem RWRS.Frozen.goodWalkBounds [Infinite V] [MeasurableSpace V]
 -- FROZEN-STATEMENT-END
 := by
   classical
-  haveI := hν
-  haveI : Countable V := RWRS.Support.countable_of_connected hG
+  have := hν
+  have : Countable V := RWRS.Support.countable_of_connected hG
   have hp0 : (0 : ℝ) < p := lt_of_lt_of_le zero_lt_one hp
   have hδ0' : (0 : ℝ) < δ := hδ0
   have hA : ∀ r : ℕ, 1 ≤ r → ∃ Cr : ℝ, 0 < Cr ∧ ∀ (x : V) (k : ℕ),

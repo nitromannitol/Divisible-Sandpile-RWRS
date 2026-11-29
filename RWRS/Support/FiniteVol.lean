@@ -69,7 +69,7 @@ theorem sum_killedGreen_le_valueExit (hdeg : ∀ v : V, 0 < G.degree v) (ξ : V 
         ≤ LatticeProb.Graph.exitTime (K : Set V) X := by
     intro N X
     by_cases h : X ∈ stayIn (C : Set V) N
-    · rw [exitTrunc, if_pos h]
+    · rw [exitTrunc, ite_eq_left h]
       have hK : X ∈ stayIn (K : Set V) N := fun j hj => hCK' (h j hj)
       rw [stayIn_eq_lt_exitTime] at hK
       exact le_of_lt hK
@@ -77,7 +77,7 @@ theorem sum_killedGreen_le_valueExit (hdeg : ∀ v : V, 0 < G.degree v) (ξ : V 
       have hfin : LatticeProb.Graph.exitTime (C : Set V) X ≠ ⊤ := by
         intro hc
         exact h ((LatticeProb.Graph.exitTime_eq_top_iff (C : Set V) X).mp hc N)
-      rw [ENat.coe_toNat hfin]
+      rw [ENat.natCast_toNat hfin]
       exact hCle X
   set μ : Measure (ℕ → V) := RWRS.walkLaw G o with hμ
   have hstop : ∀ N : ℕ,
@@ -138,7 +138,7 @@ theorem coe_activeComp (ξ : V → ℝ) (K : Finset V) (o : V) :
     (activeComp G ξ K o : Set V) = RWRS.compIn G (RWRS.activeSet G ξ (K : Set V)) o := by
   classical
   ext z
-  simp only [activeComp, Finset.coe_filter, Set.mem_setOf_eq]
+  simp only [activeComp, Finset.coe_filter, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨-, h⟩; exact h
   · intro h

@@ -41,7 +41,7 @@ theorem RWRS.Frozen.transientNonstabilization (p : ℝ) (hp0 : 0 < p) (hp3 : p <
   obtain ⟨B, hc⟩ := exists_combCond hα1 hα2
   have hB : 1 ≤ B := le_trans (by norm_num) hc.1
   have hL : ∀ j, 1 ≤ j → 1 ≤ RWRS.combLen B α j := fun j _ => one_le_combLen hc j
-  haveI hinf : Infinite (pipeSites B (RWRS.combLen B α)) := pipeSites_infinite hB
+  have hinf : Infinite (pipeSites B (RWRS.combLen B α)) := pipeSites_infinite hB
   have hGconn : (pipeSub B (RWRS.combLen B α)).Connected := pipeSub_connected hL
   have hq0 : (0 : ℝ) < q := by linarith
   refine ⟨pipeSites B (RWRS.combLen B α), pipeSub B (RWRS.combLen B α),
@@ -77,7 +77,7 @@ theorem RWRS.Frozen.transientNonstabilization (p : ℝ) (hp0 : 0 < p) (hp3 : p <
       have hco : Measurable (fun ξ : pipeSites B (RWRS.combLen B α) → ℝ => ξ v) :=
         measurable_pi_apply _
       exact hco.add_const c
-    have hm2 : Measurable (Set.restrict (pipeSites B (RWRS.combLen B α))
+    have hm2 : Measurable (Set.domRestrict (pipeSites B (RWRS.combLen B α))
         (π := fun _ : List (Fin B) × ℕ => ℝ)) := by
       refine Measurable.of_eval fun v => ?_
       exact measurable_pi_apply (v : List (Fin B) × ℕ)

@@ -148,13 +148,13 @@ omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [DecidableEq
 theorem exitTrunc_le_exitTime (C : Set V) (N : ℕ) (X : ℕ → V) :
     ((exitTrunc C N X : ℕ) : ℕ∞) ≤ LatticeProb.Graph.exitTime C X := by
   by_cases h : X ∈ stayIn C N
-  · rw [exitTrunc, if_pos h]
+  · rw [exitTrunc, ite_eq_left h]
     rw [stayIn_eq_lt_exitTime] at h
     exact le_of_lt h
   · rw [exitTrunc_of_notMem h]
     have hfin : LatticeProb.Graph.exitTime C X ≠ ⊤ := fun hc =>
       h ((LatticeProb.Graph.exitTime_eq_top_iff C X).mp hc N)
-    rw [ENat.coe_toNat hfin]
+    rw [ENat.natCast_toNat hfin]
 
 /-- The odometer at a finite horizon is the value of a rule bounded by the exit
 time of the ball of that radius. -/
@@ -201,7 +201,7 @@ theorem exists_finset_odometer_le_valueExit [Infinite V] (hG : G.Connected)
         exact le_trans h1 (by exact_mod_cast hj)
       have : X j ∈ B := (hBmem (X j)).2 h2
       exact_mod_cast this
-    have htr : exitTrunc (B : Set V) n X = n := by rw [exitTrunc, if_pos hstay]
+    have htr : exitTrunc (B : Set V) n X = n := by rw [exitTrunc, ite_eq_left hstay]
     have : τ' X = τ X := by
       simp only [hτ'def, htr]
       exact min_eq_left (hτn X)
@@ -257,10 +257,10 @@ theorem ofReal_odometer_le_iSup' [Infinite V] (hG : G.Connected) (σ : V → ℝ
       ≤ ⨆ (C : Finset V) (_ : (G.induce (C : Set V)).Connected) (_ : o ∈ C),
           ENNReal.ofReal (∑ v ∈ C, RWRS.killedGreenReal G (C : Set V) o v * (σ v - 1)) := by
   classical
-  letI : MeasurableSpace V := ⊤
-  haveI : MeasurableSingletonClass V := ⟨fun _ => MeasurableSpace.measurableSet_top⟩
-  haveI : Countable V := countable_of_connected hG
-  haveI : DecidableEq V := Classical.decEq V
+  let : MeasurableSpace V := ⊤
+  have : MeasurableSingletonClass V := ⟨fun _ => MeasurableSpace.measurableSet_top⟩
+  have : Countable V := countable_of_connected hG
+  have : DecidableEq V := Classical.decEq V
   have hdeg : ∀ v : V, 0 < G.degree v := by
     intro v
     rw [SimpleGraph.degree_pos_iff_exists_adj]

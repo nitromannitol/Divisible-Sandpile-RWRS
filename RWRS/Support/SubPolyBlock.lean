@@ -108,7 +108,7 @@ theorem meas_block_gt_zetaField_le [IsProbabilityMeasure ρ]
           {ξ : V → ℝ | w < |dyadicInc G (zetaField ρ M m t ξ) m q X|} := by
     intro ξ hξ
     have hmem := block_gt_subset (G := G) m u X k hξ
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq] at hmem ⊢
+    simp only [Set.mem_iUnion, Set.mem_ofPred_eq] at hmem ⊢
     exact hmem
   refine le_trans (measure_mono hsub) ?_
   refine le_trans (measure_biUnion_finset_le _ _) ?_

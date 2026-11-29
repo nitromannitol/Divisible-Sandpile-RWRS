@@ -39,7 +39,7 @@ rooted graph. -/
 theorem map_forgetMarks_markIid (Q : Measure (RWRS.Net 0)) [IsProbabilityMeasure Q]
     (ν : Measure ℝ) [IsProbabilityMeasure ν] :
     (RWRS.markIid Q ν).map RWRS.forgetMarks = Q := by
-  haveI := instIsProbabilityMeasureIidLaw (V := ℕ) ν
+  have := instIsProbabilityMeasureIidLaw (V := ℕ) ν
   rw [markIid_eq_map, Measure.map_map measurable_forgetMarks measurable_markMap,
     show RWRS.forgetMarks ∘ markMap = Prod.fst from funext forgetMarks_markMap,
     Measure.map_fst_prod, measure_univ, one_smul]
@@ -103,9 +103,9 @@ theorem lintegral_forgetMarks_restrict (Q : Measure (RWRS.Net 0)) [IsProbability
 /-- An i.i.d. marked network is a probability measure. -/
 theorem isProbabilityMeasure_markIid (Q : Measure (RWRS.Net 0)) [IsProbabilityMeasure Q]
     (ν : Measure ℝ) [IsProbabilityMeasure ν] : IsProbabilityMeasure (RWRS.markIid Q ν) := by
-  haveI := instIsProbabilityMeasureIidLaw (V := ℕ) ν
+  have := instIsProbabilityMeasureIidLaw (V := ℕ) ν
   rw [markIid_eq_map]
-  exact Measure.isProbabilityMeasure_map measurable_markMap.aemeasurable
+  exact inferInstance
 
 
 /-- The conditional law of an i.i.d. marked network given the rerooting-invariant
@@ -125,7 +125,7 @@ theorem condExp_indicator_markIid
     (fun M => (RWRS.markIid (K (RWRS.forgetMarks M)) ν A).toReal)
       =ᵐ[RWRS.markIid Q ν]
         (RWRS.markIid Q ν)[A.indicator (fun _ => (1 : ℝ)) | RWRS.graphInvariantSigma 1] := by
-  haveI : IsProbabilityMeasure (RWRS.markIid Q ν) := isProbabilityMeasure_markIid Q ν
+  have : IsProbabilityMeasure (RWRS.markIid Q ν) := isProbabilityMeasure_markIid Q ν
   have humeas : Measurable (A.indicator (fun _ => (1 : ℝ≥0∞))) := measurable_const.indicator hA
   have hmavg : Measurable (markAvg ν (A.indicator (fun _ => (1 : ℝ≥0∞)))) :=
     measurable_markAvg ν humeas
@@ -135,14 +135,14 @@ theorem condExp_indicator_markIid
   -- the value of the component at the event
   have hval : ∀ N, RWRS.markIid (K N) ν A = h0 N := by
     intro N
-    haveI := hKprob N
+    have := hKprob N
     have hstep : RWRS.markIid (K N) ν A
         = ∫⁻ M, (A.indicator (fun _ => (1 : ℝ≥0∞))) M ∂(RWRS.markIid (K N) ν) := by
       rw [lintegral_indicator_const hA, one_mul]
     rw [hstep, lintegral_markIid (K N) ν humeas]
   have hle1 : ∀ N, h0 N ≤ 1 := by
     intro N
-    haveI := hKprob N
+    have := hKprob N
     calc h0 N ≤ ∫⁻ _M : RWRS.Net 0, (1 : ℝ≥0∞) ∂(K N) :=
           lintegral_mono fun M => markAvg_indicator_le_one ν A M
       _ = 1 := by rw [lintegral_const, measure_univ, mul_one]

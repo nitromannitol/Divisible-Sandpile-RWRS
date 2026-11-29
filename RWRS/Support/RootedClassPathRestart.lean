@@ -17,10 +17,10 @@ theorem rootedClassTraj_map_drop (n : ℕ) (u : Finset.Iic n → RootedBallClass
       rootedClassPathKernel (u ⟨n, Finset.mem_Iic.mpr le_rfl⟩) := by
   let μ : Measure (ℕ → RootedBallClass) := Kernel.traj rootedClassPathStep n u
   let c := u ⟨n, Finset.mem_Iic.mpr le_rfl⟩
-  haveI : IsProbabilityMeasure μ := inferInstance
-  haveI : IsProbabilityMeasure (μ.map (rootedClassPathDrop n)) :=
-    Measure.isProbabilityMeasure_map (measurable_rootedClassPathDrop n).aemeasurable
-  haveI : IsProbabilityMeasure (rootedClassPathLaw (Measure.dirac c)) :=
+  have : IsProbabilityMeasure μ := inferInstance
+  have : IsProbabilityMeasure (μ.map (rootedClassPathDrop n)) :=
+    inferInstance
+  have : IsProbabilityMeasure (rootedClassPathLaw (Measure.dirac c)) :=
     isProbabilityMeasure_rootedClassPathLaw _
   rw [rootedClassPathKernel_eq_dirac]
   apply rootedClassPathLaw_unique

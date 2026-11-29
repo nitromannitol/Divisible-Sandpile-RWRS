@@ -48,7 +48,7 @@ theorem RWRS.Frozen.convexityReduction
 := by
   have hVF : RWRS.External.VoltageFunction G :=
     RWRS.External.voltageFunction_of_connected hG
-  haveI := hν
+  have := hν
   refine ⟨fun hhyp => ?_, fun hhyp => ?_⟩
   · exact RWRS.Support.convexity_reduction_aux ν hnz hsym
       (fun ξ => RWRS.supStopValue G ξ o)

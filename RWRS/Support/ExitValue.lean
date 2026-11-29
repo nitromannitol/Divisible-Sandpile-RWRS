@@ -124,7 +124,7 @@ theorem netLaplacian_unit_eq (f : V → ℝ) (x : V) :
   classical
   rw [netLaplacian]
   rw [Finset.sum_congr rfl (fun y hy => by
-    rw [unitCond, if_pos ((SimpleGraph.mem_neighborFinset _ _ _).mp hy), one_mul])]
+    rw [unitCond, ite_eq_left ((SimpleGraph.mem_neighborFinset _ _ _).mp hy), one_mul])]
   rw [Finset.sum_sub_distrib, Finset.sum_const, SimpleGraph.card_neighborFinset_eq_degree,
     nsmul_eq_mul]
 

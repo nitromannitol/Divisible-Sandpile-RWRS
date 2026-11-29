@@ -24,11 +24,11 @@ theorem measurable_rootedClassPrefixAppend (n : ℕ) :
   apply Measurable.of_eval
   intro i
   by_cases h : i.1 ≤ n
-  · simpa only [rootedClassPrefixAppend, dif_pos h, Function.comp_def] using
+  · simpa only [rootedClassPrefixAppend, dite_eq_left h, Function.comp_def] using
       (measurable_pi_apply (⟨i.1, Finset.mem_Iic.mpr h⟩ : Finset.Iic n)).comp
         (measurable_fst : Measurable (Prod.fst :
           (Finset.Iic n → RootedBallClass) × RootedBallClass → _))
-  · simpa only [rootedClassPrefixAppend, dif_neg h] using
+  · simpa only [rootedClassPrefixAppend, dite_eq_right h] using
       (measurable_snd : Measurable (Prod.snd :
         (Finset.Iic n → RootedBallClass) × RootedBallClass → _))
 
@@ -37,13 +37,13 @@ theorem rootedClassPrefixAppend_restrict (n : ℕ) (x : ℕ → RootedBallClass)
     rootedClassPrefixAppend n (frestrictLe n x, x (n + 1)) = frestrictLe (n + 1) x := by
   funext i
   by_cases h : i.1 ≤ n
-  · simp only [rootedClassPrefixAppend, dif_pos h, frestrictLe_apply]
+  · simp only [rootedClassPrefixAppend, dite_eq_left h, frestrictLe_apply]
   · have hi : i.1 = n + 1 := by
       have := Finset.mem_Iic.mp i.2
       omega
     change (if h : i.1 ≤ n then x (⟨i.1, Finset.mem_Iic.mpr h⟩ : Finset.Iic n).1
       else x (n + 1)) = x i.1
-    rw [dif_neg h, hi]
+    rw [dite_eq_right h, hi]
 
 /-- Equal prefix laws and equal transition laws give equal next prefix laws. -/
 theorem map_frestrictLe_succ_eq_of_transition
@@ -100,11 +100,11 @@ theorem rootedClassPathLaw_unique
 theorem rootedClassPathLaw_map_shift (ν : Measure RootedBallClass) [IsProbabilityMeasure ν] :
     (rootedClassPathLaw ν).map rootedClassPathShift =
       rootedClassPathLaw (classRerootKernel ∘ₘ ν) := by
-  haveI : IsProbabilityMeasure (rootedClassPathLaw ν) := isProbabilityMeasure_rootedClassPathLaw ν
-  haveI : IsProbabilityMeasure ((rootedClassPathLaw ν).map rootedClassPathShift) :=
-    Measure.isProbabilityMeasure_map measurable_rootedClassPathShift.aemeasurable
-  haveI : IsProbabilityMeasure (classRerootKernel ∘ₘ ν) := by infer_instance
-  haveI : IsProbabilityMeasure (rootedClassPathLaw (classRerootKernel ∘ₘ ν)) :=
+  have : IsProbabilityMeasure (rootedClassPathLaw ν) := isProbabilityMeasure_rootedClassPathLaw ν
+  have : IsProbabilityMeasure ((rootedClassPathLaw ν).map rootedClassPathShift) :=
+    inferInstance
+  have : IsProbabilityMeasure (classRerootKernel ∘ₘ ν) := by infer_instance
+  have : IsProbabilityMeasure (rootedClassPathLaw (classRerootKernel ∘ₘ ν)) :=
     isProbabilityMeasure_rootedClassPathLaw _
   apply rootedClassPathLaw_unique
   · rw [Measure.map_map (measurable_pi_apply 0) measurable_rootedClassPathShift,
@@ -126,7 +126,7 @@ theorem measurePreserving_rootedClassPathShift_goodNetClassLaw (Q : Measure (Net
     [IsProbabilityMeasure Q] (hgood : ∀ᵐ N ∂Q, NetGood N) (hstat : IsStationaryNet Q) :
     MeasurePreserving rootedClassPathShift (rootedClassPathLaw (goodNetClassLaw Q))
       (rootedClassPathLaw (goodNetClassLaw Q)) := by
-  haveI := isProbabilityMeasure_goodNetClassLaw Q hgood
+  have := isProbabilityMeasure_goodNetClassLaw Q hgood
   exact measurePreserving_rootedClassPathShift _
     (classRerootKernel_comp_goodNetClassLaw Q hgood hstat)
 

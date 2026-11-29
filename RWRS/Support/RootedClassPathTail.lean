@@ -22,7 +22,7 @@ theorem measurableSet_rootedClassPathTailEvent {D : Set RootedBallClass}
   have heq : rootedClassPathTailEvent D =
       ⋃ n : ℕ, ⋂ m : {m : ℕ // n ≤ m}, (fun x : ℕ → RootedBallClass => x m.1) ⁻¹' D := by
     ext x
-    simp only [rootedClassPathTailEvent, Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_iInter,
+    simp only [rootedClassPathTailEvent, Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_iInter,
       Set.mem_preimage, Subtype.forall]
   rw [heq]
   exact MeasurableSet.iUnion fun n => MeasurableSet.iInter fun m =>

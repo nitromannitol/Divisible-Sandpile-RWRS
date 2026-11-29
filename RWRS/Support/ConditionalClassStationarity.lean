@@ -83,7 +83,7 @@ theorem ae_conditional_goodNetClassLaw_stationary (Q : Measure (Net 0))
     exact classRerootKernel_comp_restrict _ hclass hD
   have hker : ∀ᵐ M ∂Q.trim invariantSigma_zero_le,
       classRerootKernel ∘ₘ conditionalClassKernel N₀ Q M = conditionalClassKernel N₀ Q M := by
-    letI : MeasurableSpace (Net 0) := invariantSigma 0
+    let : MeasurableSpace (Net 0) := invariantSigma 0
     exact ae_kernel_stationary_of_restrict (Q.trim invariantSigma_zero_le)
       (conditionalClassKernel N₀ Q) classRerootKernel hmixed
   have hker' := ae_of_ae_trim invariantSigma_zero_le hker

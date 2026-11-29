@@ -132,17 +132,17 @@ theorem killedHeat_mono {C D : Set V} (hCD : C ⊆ D) :
       intro x y
       by_cases hx : x ∈ C
       · rw [LatticeProb.Network.killedHeat_zero, LatticeProb.Network.killedHeat_zero,
-          if_pos hx, if_pos (hCD hx)]
-      · rw [LatticeProb.Network.killedHeat_zero, if_neg hx]
+          ite_eq_left hx, ite_eq_left (hCD hx)]
+      · rw [LatticeProb.Network.killedHeat_zero, ite_eq_right hx]
         exact LatticeProb.Network.killedHeat_nonneg D 0 x y
   | succ k ih =>
       intro x y
       by_cases hx : x ∈ C
       · rw [LatticeProb.Network.killedHeat_succ, LatticeProb.Network.killedHeat_succ,
-          if_pos hx, if_pos (hCD hx)]
+          ite_eq_left hx, ite_eq_left (hCD hx)]
         exact div_le_div_of_nonneg_right
           (Finset.sum_le_sum fun z _ => ih z y) (Nat.cast_nonneg _)
-      · rw [LatticeProb.Network.killedHeat_succ, if_neg hx]
+      · rw [LatticeProb.Network.killedHeat_succ, ite_eq_right hx]
         exact LatticeProb.Network.killedHeat_nonneg D (k + 1) x y
 
 /-- The real killed Green's function inherits the monotonicity of `killedHeat`: enlarging

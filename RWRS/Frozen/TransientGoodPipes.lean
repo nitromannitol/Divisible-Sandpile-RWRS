@@ -27,8 +27,8 @@ theorem RWRS.Frozen.transientGoodPipes (B : ℕ) (α q K : ℝ) (hcond : RWRS.Co
 -- FROZEN-STATEMENT-END
 := by
   classical
-  haveI := hν
-  haveI : IsProbabilityMeasure (RWRS.iidLaw (List (Fin B) × ℕ) ν) := by
+  have := hν
+  have : IsProbabilityMeasure (RWRS.iidLaw (List (Fin B) × ℕ) ν) := by
     rw [RWRS.iidLaw]; infer_instance
   -- `q < 3` is what fixes the moment of the marginal in `thm:transient-nonstab`;
   -- the good-pipe estimate itself uses only `1 < q` and `α(q-1) < 1`.
@@ -74,7 +74,7 @@ theorem RWRS.Frozen.transientGoodPipes (B : ℕ) (α q K : ℝ) (hcond : RWRS.Co
   obtain ⟨N, hN⟩ := hY
   refine ⟨N + 1, fun m hm => ?_⟩
   have hmem := hN (m - 1) (by omega)
-  simp only [hbaddef, hSdef, Set.mem_setOf_eq, not_forall, not_lt, exists_prop] at hmem
+  simp only [hbaddef, hSdef, Set.mem_ofPred_eq, not_forall, not_lt, exists_prop] at hmem
   rw [show m - 1 + 1 = m by omega] at hmem
   obtain ⟨v, hv, hle⟩ := hmem
   obtain ⟨hlen, h1, h2⟩ := RWRS.Support.firstHalf_of_mem hv

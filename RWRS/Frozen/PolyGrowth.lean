@@ -53,7 +53,7 @@ theorem RWRS.Frozen.polyGrowth [Infinite V] [MeasurableSpace V] [MeasurableSingl
     ∀ᵐ ξ ∂(RWRS.iidLaw V ν), RWRS.supStopValue G ξ o ≠ ⊤
 -- FROZEN-STATEMENT-END
 := by
-  haveI := hν
-  haveI : Countable V := RWRS.Support.countable_of_connected hG
+  have := hν
+  have : Countable V := RWRS.Support.countable_of_connected hG
   exact RWRS.Support.ae_supStopValue_ne_top_poly hG d hd hdf o hH1 hds0 hds2 hH2 hdw hCd hcd
     hH3 ν hmean hp hmom

@@ -119,7 +119,7 @@ theorem odometerLimit_pipe_top (hc : CombCond B α) (b : ℝ) (hb : 0 ≤ b)
         (pipeRootSub B (combLen B α)) = ⊤ := by
   have hB : 1 ≤ B := le_trans (by norm_num) hc.1
   have hL : ∀ j, 1 ≤ j → 1 ≤ combLen B α j := fun j _ => one_le_combLen hc j
-  haveI : Infinite (pipeSites B (combLen B α)) := pipeSites_infinite hB
+  have : Infinite (pipeSites B (combLen B α)) := pipeSites_infinite hB
   have hG : (pipeSub B (combLen B α)).Connected := pipeSub_connected hL
   -- at every large level the comb contributes at least `λⁿ/4`
   have hstep : ∀ᶠ n : ℕ in atTop,

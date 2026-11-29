@@ -64,7 +64,7 @@ theorem RWRS.Frozen.critical
 := by
   have hVF : RWRS.External.VoltageFunction G :=
     RWRS.External.voltageFunction_of_connected hG
-  haveI : Countable V := RWRS.Support.countable_of_connected hG
+  have : Countable V := RWRS.Support.countable_of_connected hG
   have hES : RWRS.External.EfronStein V := RWRS.Support.efronStein V
   constructor
   · intro o n _

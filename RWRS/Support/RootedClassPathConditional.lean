@@ -23,11 +23,11 @@ theorem setIntegral_rootedClassPathLaw_traj (ν : Measure RootedBallClass)
   let P := rootedClassPathLaw ν
   let μ := P.map (frestrictLe n)
   let K := Kernel.traj (X := fun _ => RootedBallClass) rootedClassPathStep n
-  haveI : IsProbabilityMeasure P := isProbabilityMeasure_rootedClassPathLaw ν
-  haveI : IsProbabilityMeasure μ := Measure.isProbabilityMeasure_map (measurable_frestrictLe n).aemeasurable
+  have : IsProbabilityMeasure P := isProbabilityMeasure_rootedClassPathLaw ν
+  have : IsProbabilityMeasure μ := inferInstance
   have hJ : μ ⊗ₘ K = P.map (fun x => (frestrictLe n x, x)) :=
     rootedClassPathLaw_prefix_compProd_traj ν n
-  haveI : IsProbabilityMeasure (μ ⊗ₘ K) := inferInstance
+  have : IsProbabilityMeasure (μ ⊗ₘ K) := inferInstance
   have hL₂ : Measurable (fun p : (Finset.Iic n → RootedBallClass) × (ℕ → RootedBallClass) => L p.2) :=
     hL.comp measurable_snd
   have hi : Integrable (fun p : (Finset.Iic n → RootedBallClass) × (ℕ → RootedBallClass) => L p.2)
@@ -52,14 +52,14 @@ theorem condExp_rootedClassPathLaw_traj (ν : Measure RootedBallClass)
   let μ := P.map (frestrictLe n)
   let K := Kernel.traj (X := fun _ => RootedBallClass) rootedClassPathStep n
   let G : (Finset.Iic n → RootedBallClass) → ℝ := fun u => ∫ x, L x ∂K u
-  haveI : IsProbabilityMeasure P := isProbabilityMeasure_rootedClassPathLaw ν
-  haveI : IsProbabilityMeasure μ := Measure.isProbabilityMeasure_map (measurable_frestrictLe n).aemeasurable
+  have : IsProbabilityMeasure P := isProbabilityMeasure_rootedClassPathLaw ν
+  have : IsProbabilityMeasure μ := inferInstance
   have hi : Integrable L P := Integrable.of_bound hL.aestronglyMeasurable C
     (Filter.Eventually.of_forall fun x => by simpa only [Real.norm_eq_abs] using hbound x)
   have hG : StronglyMeasurable G := hL.stronglyMeasurable.integral_kernel
   have hGb : ∀ u, ‖G u‖ ≤ C := by
     intro u
-    haveI : IsProbabilityMeasure (K u) := inferInstance
+    have : IsProbabilityMeasure (K u) := inferInstance
     have h := norm_integral_le_of_norm_le_const (μ := K u) (f := L) (C := C)
       (Filter.Eventually.of_forall fun x => by simpa only [Real.norm_eq_abs] using hbound x)
     simpa only [G, measureReal_def, measure_univ, ENNReal.toReal_one, mul_one] using h

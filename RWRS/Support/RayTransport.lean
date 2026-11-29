@@ -83,18 +83,18 @@ theorem pipeValid_of_adj_true {u v : List (Fin B) × ℕ}
           simp only [RWRS.pipePred] at hpred
           by_cases hw : w = []
           · subst hw; exact hune rfl
-          · rw [if_neg hw] at hpred
+          · rw [ite_eq_right hw] at hpred
             by_cases hL : 2 ≤ L w.length
-            · rw [if_pos hL] at hpred
+            · rw [ite_eq_left hL] at hpred
               exact hw (congrArg Prod.fst hpred).symm
-            · rw [if_neg hL] at hpred
+            · rw [ite_eq_right hL] at hpred
               exact absurd (congrArg Prod.snd hpred) (by simp)
       | i + 1 =>
           simp only [RWRS.pipePred] at hpred
           by_cases hi : i = 0
-          · rw [if_pos hi] at hpred
+          · rw [ite_eq_left hi] at hpred
             exact absurd (congrArg Prod.snd hpred) (by simp)
-          · rw [if_neg hi] at hpred
+          · rw [ite_eq_right hi] at hpred
             have h1 : w = [] := (congrArg Prod.fst hpred).symm
             have h2 : i = 1 := (congrArg Prod.snd hpred).symm
             subst h1
@@ -167,16 +167,16 @@ theorem comb_nbr_mem_gadgetSites (hL2 : ∀ j, 1 ≤ j → 2 ≤ L j) {n : ℕ} 
         simp only [RWRS.pipePred] at hu'
         by_cases hv : v' = []
         · simp [hv]
-        · rw [if_neg hv] at hu'
+        · rw [ite_eq_right hv] at hu'
           have hlen : 1 ≤ v'.length := List.length_pos_iff.mpr hv
-          rw [if_pos (hL2 v'.length hlen)] at hu'
+          rw [ite_eq_left (hL2 v'.length hlen)] at hu'
           have : u.1 = v' := by rw [hu']
           rw [← this]
           exact hu.2.1
     | j + 1 =>
         simp only [RWRS.pipePred] at hu'
         by_cases hj : j = 0
-        · rw [if_pos hj] at hu'
+        · rw [ite_eq_left hj] at hu'
           have hv : v' ≠ [] := by
             intro hc
             subst hc
@@ -195,7 +195,7 @@ theorem comb_nbr_mem_gadgetSites (hL2 : ∀ j, 1 ≤ j → 2 ≤ L j) {n : ℕ} 
           simp only [hdl] at hlt
           simp only []
           omega
-        · rw [if_neg hj] at hu'
+        · rw [ite_eq_right hj] at hu'
           have : u.1 = v' := by rw [hu']
           rw [← this]
           exact hu.2.1
@@ -302,7 +302,7 @@ theorem sum_transport {k : ℕ} {u : List (Fin B) × ℕ} (hu : u ∈ RWRS.gadge
     Finset.sum_image (fun a _ b _ h => Subtype.ext h),
     Finset.sum_image (fun a _ b _ h => rayEmb_injective k h)]
   refine Finset.sum_congr rfl fun z _ => ?_
-  rw [dif_pos z.2]
+  rw [dite_eq_left z.2]
 
 /-- **The voltage of `C_k` restricted to the comb is the comb's own voltage.**
 The transported function solves the comb's boundary value problem: away from the
@@ -339,7 +339,7 @@ theorem ray_eq_combVoltage (hB : 2 ≤ B) (hL2 : ∀ j, 1 ≤ j → 2 ≤ L j) (
       exact_mod_cast hu
     rw [hfdef]
     by_cases hg' : u ∈ RWRS.gadgetSites B L (m k)
-    · simp only [dif_pos hg']
+    · simp only [dite_eq_left hg']
       refine recVolt_eq_zero hL hs k w ?_
       rw [rayEmb_of_ne (hne_root u hg' hu')]
       rw [recSet, Finset.mem_union]
@@ -354,7 +354,7 @@ theorem ray_eq_combVoltage (hB : 2 ≤ B) (hL2 : ∀ j, 1 ≤ j → 2 ≤ L j) (
         have := rayEmb_injective (s := s) k hzeq
         rw [this] at hz
         exact hu' hz
-    · simp only [dif_neg hg']
+    · simp only [dite_eq_right hg']
   -- the transported function is harmonic away from the root
   have hlap : ∀ u ∈ combFinset B L (m k) w,
       RWRS.laplacian (RWRS.pipeGraph B L true) f u
@@ -366,7 +366,7 @@ theorem ray_eq_combVoltage (hB : 2 ≤ B) (hL2 : ∀ j, 1 ≤ j → 2 ≤ L j) (
     have hug : u ∈ RWRS.gadgetSites B L (m k) := combSet_subset_gadgetSites (m k) w huS
     have hall : ∀ y, (RWRS.pipeGraph B L false).Adj u y →
         y ∈ RWRS.gadgetSites B L (m k) := fun y hy => comb_nbr_mem_gadgetSites hL2 huS hy
-    have hfu : f u = g (rayEmb B L m s k ⟨u, hug⟩) := by rw [hfdef]; simp only [dif_pos hug]
+    have hfu : f u = g (rayEmb B L m s k ⟨u, hug⟩) := by rw [hfdef]; simp only [dite_eq_left hug]
     have hterm : ∀ y ∈ (RWRS.pipeGraph B L false).neighborFinset u,
         f y - f u
           = (if h : y ∈ RWRS.gadgetSites B L (m k) then
@@ -374,7 +374,7 @@ theorem ray_eq_combVoltage (hB : 2 ≤ B) (hL2 : ∀ j, 1 ≤ j → 2 ≤ L j) (
       intro y hy
       have hyg : y ∈ RWRS.gadgetSites B L (m k) :=
         hall y ((SimpleGraph.mem_neighborFinset _ _ _).1 hy)
-      simp only [dif_pos hyg, hfdef]
+      simp only [dite_eq_left hyg, hfdef]
     have hsum : ∑ y ∈ (RWRS.pipeGraph B L false).neighborFinset u, (f y - f u)
         = ∑ x ∈ ((RWRS.gadgetGraph B L (m k)).neighborFinset
             (⟨u, hug⟩ : RWRS.gadgetSites B L (m k))).image (rayEmb B L m s k),
@@ -384,14 +384,14 @@ theorem ray_eq_combVoltage (hB : 2 ≤ B) (hL2 : ∀ j, 1 ≤ j → 2 ≤ L j) (
     by_cases huroot : u = RWRS.pipeRoot B
     · -- the root of the comb
       subst huroot
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       have hrootg : (⟨RWRS.pipeRoot B, hug⟩ : RWRS.gadgetSites B L (m k))
           = RWRS.gadgetRoot B L (m k) := rfl
       have hfr : f (RWRS.pipeRoot B) = g (rayPt B L m (s k)) := by
         rw [hfu, hrootg, rayEmb_root]
       have hextra : f (pipeExtra B) = 0 := by
         rw [hfdef]
-        refine dif_neg fun hc => not_pipeValid_pipeExtra (L := L) hc.1
+        refine dite_eq_right fun hc => not_pipeValid_pipeExtra (L := L) hc.1
       -- the ray graph is harmonic at the attachment vertex
       have hharm : RWRS.laplacian (rayGraph B L m s) g (rayPt B L m (s k)) = 0 :=
         harmonic_killedGreenReal_of_escape (recSet B L m s hs k w) (ray_escape hL _)
@@ -426,7 +426,7 @@ theorem ray_eq_combVoltage (hB : 2 ≤ B) (hL2 : ∀ j, 1 ≤ j → 2 ≤ L j) (
       rw [hgadget]
       ring
     · -- away from the root
-      rw [if_neg huroot]
+      rw [ite_eq_right huroot]
       have hunotroot : (⟨u, hug⟩ : RWRS.gadgetSites B L (m k))
           ≠ RWRS.gadgetRoot B L (m k) := fun hc => huroot (congrArg Subtype.val hc)
       have hharm : RWRS.laplacian (rayGraph B L m s) g (rayEmb B L m s k ⟨u, hug⟩) = 0 := by
@@ -447,7 +447,7 @@ theorem ray_eq_combVoltage (hB : 2 ≤ B) (hL2 : ∀ j, 1 ≤ j → 2 ≤ L j) (
     (comb_root_mem (L := L) (w := w) hmk) f hlap hout (v : List (Fin B) × ℕ)
   rw [coe_combFinset] at hkey
   rw [hfdef] at hkey
-  simp only [dif_pos v.2] at hkey
+  simp only [dite_eq_left v.2] at hkey
   rw [RWRS.combVoltage, ← hkey]
 
 end

@@ -40,7 +40,7 @@ theorem measurable_netBallType {m : ℕ} (r : ℕ) :
       ⋃ c : RootedFiniteGraph,
         {N : Net m | rootedFiniteGraphCode c = k ∧ NetBallMatches N r c} := by
     ext N
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion, HasNetBallCode]
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion, HasNetBallCode]
   rw [heq]
   refine MeasurableSet.iUnion fun c => ?_
   by_cases h : rootedFiniteGraphCode c = k

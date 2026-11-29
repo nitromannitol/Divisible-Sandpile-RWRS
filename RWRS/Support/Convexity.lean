@@ -99,7 +99,7 @@ theorem measurableSet_supStopValue_top [Infinite V] (hG : G.Connected) (o : V) :
       = (fun ξ : V → ℝ => (fun u => ξ u + 1)) ⁻¹'
         {σ : V → ℝ | odometerLimit G σ o = ⊤} := by
     ext ξ
-    simp only [Set.mem_preimage, Set.mem_setOf_eq, supStopValue_eq_odometerLimit hG]
+    simp only [Set.mem_preimage, Set.mem_ofPred_eq, supStopValue_eq_odometerLimit hG]
   rw [heq]
   exact measurable_shift ((measurable_odometerLimit o) (measurableSet_singleton ⊤))
 
@@ -142,7 +142,7 @@ theorem measure_supStopValue_top_zero_or_one [Infinite V]
   refine LatticeProb.measure_zero_or_one_of_exchangeable ν
     (measurableSet_supStopValue_top hG o) fun π hπ => ?_
   ext ξ
-  simp only [Set.mem_preimage, Set.mem_setOf_eq]
+  simp only [Set.mem_preimage, Set.mem_ofPred_eq]
   have h := supStopValue_perm_iff hVF hG (fun u => ξ u + 1) π hπ o
   rw [excess_add_one (fun v => ξ (π v)), excess_add_one ξ] at h
   exact h
@@ -206,7 +206,7 @@ theorem map_flipAt (ν : Measure ℝ) (hsym : IsSymmetric ν) (M : ℝ) :
     by_cases h : |z| ≤ M
     · have hz : z ∈ S := h
       simp only [Set.mem_preimage, Set.mem_union, Set.mem_inter_iff, Set.mem_compl_iff,
-        flipAt, if_pos h]
+        flipAt, ite_eq_left h]
       constructor
       · intro hz'; exact Or.inl ⟨hz', hz⟩
       · rintro (⟨hz', _⟩ | ⟨_, hns⟩)
@@ -214,7 +214,7 @@ theorem map_flipAt (ν : Measure ℝ) (hsym : IsSymmetric ν) (M : ℝ) :
         · exact absurd ((hSneg z).2 hz) hns
     · have hz : z ∉ S := h
       simp only [Set.mem_preimage, Set.mem_union, Set.mem_inter_iff, Set.mem_compl_iff,
-        flipAt, if_neg h]
+        flipAt, ite_eq_right h]
       constructor
       · intro hz'; exact Or.inr ⟨hz', fun hc => hz ((hSneg z).1 hc)⟩
       · rintro (⟨_, hs⟩ | ⟨hz', _⟩)
@@ -288,16 +288,16 @@ theorem posPart_map_trunc_ne_top (ν : Measure ℝ) [IsProbabilityMeasure ν] {M
         filter_upwards [ae_abs_le_map_trunc ν hM] with z hz
         exact ENNReal.ofReal_le_ofReal (le_trans (le_abs_self z) hz)
     _ ≤ ENNReal.ofReal M := by
-        haveI : IsProbabilityMeasure (ν.map (trunc M)) :=
-          Measure.isProbabilityMeasure_map (measurable_trunc M).aemeasurable
+        have : IsProbabilityMeasure (ν.map (trunc M)) :=
+          inferInstance
         rw [lintegral_const, measure_univ, mul_one]
 
 /-- The variance of the truncated pushforward measure is finite, since `id` is
 square-integrable on the a.e.-bounded support given by `ae_abs_le_map_trunc`. -/
 theorem evar_map_trunc_lt_top (ν : Measure ℝ) [IsProbabilityMeasure ν] {M : ℝ}
     (hM : 0 ≤ M) : evar (ν.map (trunc M)) < ⊤ := by
-  haveI : IsProbabilityMeasure (ν.map (trunc M)) :=
-    Measure.isProbabilityMeasure_map (measurable_trunc M).aemeasurable
+  have : IsProbabilityMeasure (ν.map (trunc M)) :=
+    inferInstance
   refine ProbabilityTheory.evariance_lt_top (μ := ν.map (trunc M)) (X := id) ?_
   refine (memLp_two_iff_integrable_sq aestronglyMeasurable_id).2 ?_
   refine Integrable.mono' (integrable_const (M ^ 2))
@@ -362,7 +362,7 @@ theorem exists_trunc_level (ν : Measure ℝ) [IsProbabilityMeasure ν]
     obtain ⟨k, hk⟩ := exists_nat_ge |z|
     refine Set.mem_iUnion.2 ⟨k, ?_⟩
     have hle : |z| ≤ (k : ℝ) + 1 := by linarith
-    simp only [Set.mem_setOf_eq, trunc, if_pos hle]
+    simp only [Set.mem_ofPred_eq, trunc, ite_eq_left hle]
     exact hz
   refine measure_mono_null hsub ?_
   refine measure_iUnion_null fun k => ?_
@@ -385,8 +385,8 @@ surviving mass. -/
 theorem evar_map_trunc_pos (ν : Measure ℝ) [IsProbabilityMeasure ν] (hsym : IsSymmetric ν)
     {M : ℝ} (hM : 0 ≤ M) (hpos : 0 < ν {z : ℝ | trunc M z ≠ 0}) :
     0 < evar (ν.map (trunc M)) := by
-  haveI : IsProbabilityMeasure (ν.map (trunc M)) :=
-    Measure.isProbabilityMeasure_map (measurable_trunc M).aemeasurable
+  have : IsProbabilityMeasure (ν.map (trunc M)) :=
+    inferInstance
   have hmean : extMean (ν.map (trunc M)) = 0 :=
     extMean_eq_zero_of_symmetric (isSymmetric_map_trunc ν hsym M)
       (posPart_map_trunc_ne_top ν hM)
@@ -432,8 +432,8 @@ theorem convexity_reduction_aux (ν : Measure ℝ) [IsProbabilityMeasure ν]
   classical
   obtain ⟨M, hM, hMpos⟩ := exists_trunc_level ν hnz
   set ρ : Measure ℝ := ν.map (trunc M) with hρ
-  haveI : IsProbabilityMeasure ρ :=
-    Measure.isProbabilityMeasure_map (measurable_trunc M).aemeasurable
+  have : IsProbabilityMeasure ρ :=
+    inferInstance
   have hmeanρ : extMean ρ = 0 :=
     extMean_eq_zero_of_symmetric (isSymmetric_map_trunc ν hsym M)
       (posPart_map_trunc_ne_top ν hM.le)

@@ -21,8 +21,8 @@ def RootedBallIso {m : ℕ} (N N' : Net m) (r : ℕ) :=
 theorem finite_rootedBallIso {m : ℕ} (N N' : Net m) (r : ℕ) :
     Finite (RootedBallIso N N' r) := by
   classical
-  letI : Fintype (netBallSet N r) := (finite_netBallSet N r).fintype
-  letI : Fintype (netBallSet N' r) := (finite_netBallSet N' r).fintype
+  let : Fintype (netBallSet N r) := (finite_netBallSet N r).fintype
+  let : Fintype (netBallSet N' r) := (finite_netBallSet N' r).fintype
   unfold RootedBallIso
   infer_instance
 

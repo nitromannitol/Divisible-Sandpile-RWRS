@@ -77,12 +77,13 @@ theorem measurable_dyadicY_zetaField_left (ρ : Measure ℝ) (M m : ℝ) (t : V 
     (measurable_id.prodMk (measurable_const (a := X)))
   simpa [Function.comp_def] using h
 
+omit [MeasurableSingletonClass V] in
 /-- The joint integral is the walk average of the scenery average. -/
 theorem lintegral_jointLaw_swap (ρ : Measure ℝ) [IsProbabilityMeasure ρ] (o : V)
     {F : (V → ℝ) × (ℕ → V) → ℝ≥0∞} (hF : Measurable F) :
     (∫⁻ z, F z ∂(RWRS.jointLaw G ρ o))
       = ∫⁻ X, (∫⁻ ξ, F (ξ, X) ∂(RWRS.iidLaw V ρ)) ∂(RWRS.walkLaw G o) := by
-  haveI : IsProbabilityMeasure (RWRS.walkLaw G o) := by rw [walkLaw_eq_lib]; infer_instance
+  have : IsProbabilityMeasure (RWRS.walkLaw G o) := by rw [walkLaw_eq_lib]; infer_instance
   rw [RWRS.jointLaw]
   exact MeasureTheory.lintegral_prod_symm _ hF.aemeasurable
 
@@ -102,8 +103,8 @@ theorem lintegral_dyadicY_zetaField_le [IsProbabilityMeasure ρ] (hdeg : ∀ v :
         ∂(RWRS.jointLaw G ρ o))
       ≤ ENNReal.ofReal (Bg * pb)
         + ENNReal.ofReal Bb * RWRS.walkLaw G o (polyGood G o α δ k R)ᶜ := by
-  haveI : IsProbabilityMeasure (RWRS.walkLaw G o) := by rw [walkLaw_eq_lib]; infer_instance
-  haveI : IsProbabilityMeasure (RWRS.iidLaw V ρ) := instIsProbabilityMeasureIid ρ
+  have : IsProbabilityMeasure (RWRS.walkLaw G o) := by rw [walkLaw_eq_lib]; infer_instance
+  have : IsProbabilityMeasure (RWRS.iidLaw V ρ) := instIsProbabilityMeasureIid ρ
   have hmeas := measurable_dyadicY_zetaField (G := G) ρ M m t d k
   rw [lintegral_jointLaw_swap ρ o hmeas.ennreal_ofReal]
   have hstep : ∀ᵐ X ∂(RWRS.walkLaw G o),

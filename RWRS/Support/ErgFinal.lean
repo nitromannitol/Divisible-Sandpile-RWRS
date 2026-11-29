@@ -445,7 +445,7 @@ theorem tendsto_nearIter {N : RWRS.Net 0} (hN : RWRS.NetGood N)
   · simp [nearInd, h]
   · have hv : v ∈ RWRS.closedBall (RWRS.netGraph N) (RWRS.netRoot N) (2 * r) :=
       mem_closedBall_of_not_disjoint_netBallX hN v r h
-    rw [if_pos (show RWRS.netRoot (RWRS.netReroot N v)
+    rw [ite_eq_left (show RWRS.netRoot (RWRS.netReroot N v)
       ∈ RWRS.closedBall (RWRS.netGraph N) (RWRS.netRoot N) (2 * r) from hv)]
     simp [nearInd, h]
 
@@ -514,7 +514,7 @@ theorem nearIter_le_nearBound {N : RWRS.Net 0} (hN : RWRS.NetGood N) (r n : ℕ)
           (Finset.single_le_sum
             (f := fun w => if RWRS.netRoot (RWRS.netReroot N v) = w then (1 : ℝ≥0∞) else 0)
             (fun w _ => bot_le) hvF)
-        rw [show RWRS.netRoot (RWRS.netReroot N v) = v from rfl, if_pos rfl]
+        rw [show RWRS.netRoot (RWRS.netReroot N v) = v from rfl, ite_eq_left rfl]
       simpa [nearInd, h] using hone
   refine le_trans hle ?_
   rw [rerootIter_finsetSum F n (fun w M => if RWRS.netRoot M = w then (1 : ℝ≥0∞) else 0) N]
@@ -523,7 +523,7 @@ theorem nearIter_le_nearBound {N : RWRS.Net 0} (hN : RWRS.NetGood N) (r n : ℕ)
       = ∑ w ∈ F, if w ∈ netBallSet N (2 * r) then
           (rerootAvg^[n] fun M : RWRS.Net 0 =>
             if RWRS.netRoot M = w then (1 : ℝ≥0∞) else 0) N else 0 :=
-        Finset.sum_congr rfl fun w hw => (if_pos ((hmemF w).1 hw)).symm
+        Finset.sum_congr rfl fun w hw => (ite_eq_left ((hmemF w).1 hw)).symm
     _ ≤ nearBound r n N := ENNReal.sum_le_tsum F
 
 open scoped Classical in
@@ -540,9 +540,9 @@ theorem tendsto_nearBound {N : RWRS.Net 0} (hN : RWRS.NetGood N)
       = fun n : ℕ => ∑ v ∈ F, ENNReal.ofReal
           (RWRS.heat (RWRS.netGraph N) n (RWRS.netRoot N) v) := by
     funext n
-    rw [nearBound, tsum_eq_sum (s := F) (fun v hv => if_neg (fun hc => hv ((hmemF v).2 hc)))]
+    rw [nearBound, tsum_eq_sum (s := F) (fun v hv => ite_eq_right (fun hc => hv ((hmemF v).2 hc)))]
     refine Finset.sum_congr rfl fun v hv => ?_
-    rw [if_pos ((hmemF v).1 hv), rerootIter_rootIndicator v n N hN]
+    rw [ite_eq_left ((hmemF v).1 hv), rerootIter_rootIndicator v n N hN]
   rw [heq]
   have h0 : ∀ v ∈ F, Filter.Tendsto
       (fun n : ℕ => ENNReal.ofReal (RWRS.heat (RWRS.netGraph N) n (RWRS.netRoot N) v))
@@ -564,8 +564,8 @@ theorem nearBound_le_one {N : RWRS.Net 0} (hN : RWRS.NetGood N) (r n : ℕ) :
       = (rerootAvg^[n] fun M : RWRS.Net 0 =>
           ∑ w ∈ F, if RWRS.netRoot M = w then (1 : ℝ≥0∞) else 0) N := by
     rw [rerootIter_finsetSum F n (fun w M => if RWRS.netRoot M = w then (1 : ℝ≥0∞) else 0) N,
-      nearBound, tsum_eq_sum (s := F) (fun v hv => if_neg (fun hc => hv ((hmemF v).2 hc)))]
-    exact Finset.sum_congr rfl fun w hw => if_pos ((hmemF w).1 hw)
+      nearBound, tsum_eq_sum (s := F) (fun v hv => ite_eq_right (fun hc => hv ((hmemF v).2 hc)))]
+    exact Finset.sum_congr rfl fun w hw => ite_eq_left ((hmemF w).1 hw)
   rw [heq]
   refine le_trans (rerootIter_mono n (h' := fun _ => (1 : ℝ≥0∞)) (fun M => ?_) N)
     (le_of_eq (rerootIter_const 1 n N hN))
@@ -616,7 +616,7 @@ theorem markAvg_mul_self
     (hCae : ∀ᵐ N ∂Q, markAvg ν (A.indicator (fun _ => (1 : ℝ≥0∞))) N = C) :
     C = C * C := by
   classical
-  haveI : IsProbabilityMeasure (RWRS.iidLaw ℕ ν) := instIsProbabilityMeasureIidLaw ν
+  have : IsProbabilityMeasure (RWRS.iidLaw ℕ ν) := instIsProbabilityMeasureIidLaw ν
   set u : RWRS.Net 1 → ℝ≥0∞ := A.indicator (fun _ => (1 : ℝ≥0∞)) with hu
   have humeas : Measurable u := measurable_const.indicator hA
   have hu1 : ∀ M, u M ≤ 1 := fun M =>

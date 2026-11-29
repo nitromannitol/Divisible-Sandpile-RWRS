@@ -44,10 +44,10 @@ theorem ae_uncTime_succ_of_fixed (hG : G.Connected)
     intro hex
     obtain ⟨h1, h2⟩ := uncTime_succ_of_ex G r C X i hTne hex
     rw [h1] at htop
-    exact absurd htop (ENat.coe_ne_top _)
+    exact absurd htop (ENat.natCast_ne_top _)
   have htop' : uncTime G r C X (i + 1) = ⊤ := (uncTime_succ_of_nex G r C X i hno).1
   have hTcoe : (((uncTime G r C X i).toNat : ℕ) : ℕ∞) = uncTime G r C X i :=
-    ENat.coe_toNat hTne
+    ENat.natCast_toNat hTne
   have hmem : ∀ k : ℕ, LatticeProb.Graph.shiftPath (uncTime G r C X i).toNat X k ∈ (D : Set V) := by
     intro k
     have h2 : ¬ Admissible G r (uncUsed G r C X i) (X ((uncTime G r C X i).toNat + k)) := by
@@ -95,13 +95,13 @@ theorem ae_uncTime_ne_top (hG : G.Connected)
       have h1 : (LatticeProb.Graph.walkLaw G o) {X : ℕ → V | uncTime G r C X i = ⊤} = 0 := by
         refine le_antisymm ((measure_mono ?_).trans (le_of_eq (ae_iff.1 ih))) (by positivity)
         intro X hX
-        simp only [Set.mem_setOf_eq, not_not]
+        simp only [Set.mem_ofPred_eq, not_not]
         exact hX
       have h2 : (LatticeProb.Graph.walkLaw G o)
           {X : ℕ → V | uncUsed G r C X i = F ∧ uncTime G r C X (i + 1) = ⊤} = 0 := by
         refine le_antisymm ((measure_mono ?_).trans (le_of_eq (ae_iff.1 hF))) (by positivity)
         rintro X ⟨h1, h2⟩
-        simp only [Set.mem_setOf_eq, Classical.not_imp]
+        simp only [Set.mem_ofPred_eq, Classical.not_imp]
         exact ⟨h1, not_not.2 h2⟩
       rw [h1, h2]
       norm_num

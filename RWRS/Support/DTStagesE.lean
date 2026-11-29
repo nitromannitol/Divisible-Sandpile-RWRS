@@ -86,7 +86,7 @@ theorem sInf_cast_eq_top (Q : ℕ → Prop) :
     have hle : sInf {k : ℕ∞ | ∃ n : ℕ, k = (n : ℕ∞) ∧ Q n} ≤ (n : ℕ∞) :=
       sInf_le ⟨n, rfl, hn⟩
     rw [h] at hle
-    exact absurd (top_le_iff.1 hle) (ENat.coe_ne_top n)
+    exact absurd (top_le_iff.1 hle) (ENat.natCast_ne_top n)
   · intro h
     have hempty : {k : ℕ∞ | ∃ n : ℕ, k = (n : ℕ∞) ∧ Q n} = ∅ :=
       Set.eq_empty_iff_forall_notMem.2 (by rintro k ⟨n, rfl, hn⟩; exact h n hn)
@@ -116,7 +116,7 @@ theorem exists_mem_of_sInf_cast_le (Q : ℕ → Prop) {k : ℕ}
   have htop : sInf {m : ℕ∞ | ∃ n : ℕ, m = (n : ℕ∞) ∧ Q n} = ⊤ :=
     (sInf_cast_eq_top Q).2 hempty
   rw [htop] at h
-  exact absurd (top_le_iff.1 h) (ENat.coe_ne_top k)
+  exact absurd (top_le_iff.1 h) (ENat.natCast_ne_top k)
 
 /-- **Prefix determinacy of the stage sequence.**  If two trajectories `X, Y` agree up to
 time `k`, then `stageE i` agrees for both trajectories at every stage `i` whose time is
@@ -139,7 +139,7 @@ theorem stageE_prefix (r : ℕ) (C : V → Finset V) {X Y : ℕ → V} {k : ℕ}
       have hagree : ∀ m : ℕ, m ≤ k →
           (m ∈ stageNext G r C X i ↔ m ∈ stageNext G r C Y i) := by
         intro m hm
-        simp only [stageNext, Set.mem_setOf_eq, hT, hF]
+        simp only [stageNext, Set.mem_ofPred_eq, hT, hF]
         rw [h m hm]
       -- both next times are ≤ k, so both sInfs are casts of ℕ-sInfs of nonempty sets
       -- the next-time predicate, as a function of the trajectory
@@ -189,7 +189,7 @@ theorem stageE_prefix (r : ℕ) (C : V → Finset V) {X Y : ℕ → V} {k : ℕ}
       have hcentre : X (stageTime G r C X (i + 1)).toNat
           = Y (stageTime G r C Y (i + 1)).toNat := by
         have htoNat : ∀ S : Set ℕ, (((sInf S : ℕ) : ℕ∞).toNat) = sInf S := fun S => by
-          exact_mod_cast ENat.coe_toNat (ENat.coe_ne_top (sInf S))
+          exact_mod_cast ENat.natCast_toNat (ENat.natCast_ne_top (sInf S))
         rw [hcastX, hcastY, htoNat, heq, htoNat]
         exact h _ hYk
       -- conclude
@@ -227,7 +227,7 @@ theorem isWalkStoppingE_stageTime (r : ℕ) (C : V → Finset V) :
       have hagree : ∀ m : ℕ, m ≤ k →
           (m ∈ stageNext G r C X i ↔ m ∈ stageNext G r C Y i) := by
         intro m hm
-        simp only [stageNext, Set.mem_setOf_eq, hT, hF]
+        simp only [stageNext, Set.mem_ofPred_eq, hT, hF]
         rw [hXY m hm]
       have hneX : ∃ n₀ : ℕ, n₀ ∈ stageNext G r C X i := by
         have h1 := hkX

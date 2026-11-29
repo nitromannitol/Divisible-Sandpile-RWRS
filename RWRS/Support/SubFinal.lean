@@ -119,8 +119,8 @@ theorem lintegral_supPayoff_rpow_ne_top [Infinite V] [MeasurableSpace V]
     nlinarith [hnnθ]
   obtain ⟨M, hM0, habs, m, hmext, hmneg⟩ := exists_lowTrunc ν hple hmom hmean
   set ρ : Measure ℝ := ν.map (lowTrunc M) with hρdef
-  haveI : IsProbabilityMeasure ρ :=
-    Measure.isProbabilityMeasure_map (measurable_lowTrunc M).aemeasurable
+  have : IsProbabilityMeasure ρ :=
+    inferInstance
   have hpp : RWRS.posPart ρ ≠ ⊤ := by
     rw [hρdef, posPart_map_lowTrunc ν hM0]
     exact posPart_ne_top_of_posMoment ν hple hmom
@@ -152,8 +152,8 @@ theorem ae_supStopValue_ne_top [Infinite V] [MeasurableSpace V]
     (hgt : 1 < (p - 1) * min (d_s / 2) 1) (x : V) :
     ∀ᵐ ξ ∂(RWRS.iidLaw V ν), RWRS.supStopValue G ξ x ≠ ⊤ := by
   classical
-  haveI : IsProbabilityMeasure (RWRS.walkLaw G x) := by rw [walkLaw_eq_lib]; infer_instance
-  haveI : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
+  have : IsProbabilityMeasure (RWRS.walkLaw G x) := by rw [walkLaw_eq_lib]; infer_instance
+  have : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
   have h1 := lintegral_supPayoff_rpow_ne_top (G := G) hG d hbd hds hsp ν hmean
     hp hmom (q := 1) le_rfl hgt
   have h2 : (∫⁻ z, RWRS.supPayoff G z.1 z.2 ∂(RWRS.jointLaw G ν x)) ≠ ⊤ := by

@@ -32,10 +32,10 @@ theorem RWRS.Frozen.doublyTransient [Infinite V] (hG : G.Connected)
 -- FROZEN-STATEMENT-END
 := by
   classical
-  letI : MeasurableSpace V := ⊤
-  haveI : MeasurableSingletonClass V := ⟨fun _ => trivial⟩
-  haveI : Countable V := RWRS.Support.countable_of_connected hG
-  haveI := hν
+  let : MeasurableSpace V := ⊤
+  have : MeasurableSingletonClass V := ⟨fun _ => trivial⟩
+  have : Countable V := RWRS.Support.countable_of_connected hG
+  have := hν
   intro o
   exact RWRS.Support.ae_supStopValue_top_of_lintegral_top hG hν hmean hsq o (hdt o)
     (RWRS.Support.lintegral_supStopValue_eq_top hG hdt htrap ν hmean hvar hsq o)

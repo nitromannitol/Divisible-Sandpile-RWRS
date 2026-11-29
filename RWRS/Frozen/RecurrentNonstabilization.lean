@@ -63,9 +63,9 @@ theorem RWRS.Frozen.recurrentNonstabilization (p d_f : ℝ) (hp0 : 0 < p) (hp3 :
   have hB2 : 2 ≤ B := hc.1
   have hL2 : ∀ j, 1 ≤ j → 2 ≤ L j := fun j hj => RWRS.Support.two_le_combLen hc hj
   have hL : ∀ j, 1 ≤ j → 1 ≤ L j := RWRS.Support.one_le_of_two_le hL2
-  letI hlf : (RWRS.Support.rayGraph B L m s).LocallyFinite :=
+  let hlf : (RWRS.Support.rayGraph B L m s).LocallyFinite :=
     RWRS.Support.rayLocallyFinite (B := B) (L := L) (m := m) hsS
-  haveI : Infinite (RWRS.Support.RayV B L m) := RWRS.Support.infinite_rayV
+  have : Infinite (RWRS.Support.RayV B L m) := RWRS.Support.infinite_rayV
   have hG : (RWRS.Support.rayGraph B L m s).Connected := RWRS.Support.rayGraph_connected hL
   obtain ⟨⟨C_G, hCGpos, hup⟩, ⟨cg, hcgpos, hlowvol⟩⟩ :=
     RWRS.Support.volumeGrowth_rayGraph hc hdfα hρpos hρlt hsdef hsep hvol

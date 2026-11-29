@@ -118,14 +118,14 @@ omit inst in
 theorem ray_escape (hL : ∀ j, 1 ≤ j → 1 ≤ L j) (C : Finset (RayV B L m))
     (x : RayV B L m) :
     ∃ (q : RayV B L m) (_ : (rayGraph B L m s).Walk x q), q ∉ (C : Set (RayV B L m)) := by
-  haveI : Infinite (RayV B L m) := infinite_rayV
+  have : Infinite (RayV B L m) := infinite_rayV
   exact escape_of_finite (rayGraph_connected hL) C x
 
 /-- Every vertex of the ray graph has a neighbour. -/
 theorem ray_degree_pos (hL : ∀ j, 1 ≤ j → 1 ≤ L j) (x : RayV B L m) :
     0 < (rayGraph B L m s).degree x := by
-  haveI : Infinite (RayV B L m) := infinite_rayV
-  haveI : Nontrivial (RayV B L m) := Infinite.instNontrivial _
+  have : Infinite (RayV B L m) := infinite_rayV
+  have : Nontrivial (RayV B L m) := Infinite.instNontrivial _
   exact degree_pos_of_connected (rayGraph_connected hL) x
 
 /-- The voltage `killedGreenReal` on `C_k`, sourced at the ray origin, is nonnegative

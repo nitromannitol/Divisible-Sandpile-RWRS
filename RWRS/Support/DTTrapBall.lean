@@ -66,7 +66,7 @@ theorem heat_eq_zero_of_notMem_closedBall :
       have hxv : x ≠ v := by
         intro h
         exact hv (by simp [RWRS.closedBall, ← h])
-      simp only [RWRS.heat, if_neg hxv]
+      simp only [RWRS.heat, ite_eq_right hxv]
   | succ k ih =>
       intro x v hv
       have hz : ∀ z ∈ G.neighborFinset x, RWRS.heat G k z v = 0 := by
@@ -90,8 +90,8 @@ theorem sum_heat_eq_one (hdeg : ∀ v : V, 0 < G.degree v) :
         have : x ∈ RWRS.closedBall G x 0 := by simp [RWRS.closedBall]
         exact_mod_cast hS this
       simp only [RWRS.heat]
-      rw [Finset.sum_eq_single x (fun b _ hb => if_neg (Ne.symm hb)) (fun h => absurd hxS h),
-        if_pos rfl]
+      rw [Finset.sum_eq_single x (fun b _ hb => ite_eq_right (Ne.symm hb)) (fun h => absurd hxS h),
+        ite_eq_left rfl]
   | succ k ih =>
       intro x S hS
       have h1 : ∀ w : V, RWRS.heat G (k + 1) x w
@@ -255,7 +255,7 @@ theorem connected_induce_closedBall (y : V) (R : ℕ) :
     have ha := key R le_rfl a.1 a.2 a.2
     have hb := key R le_rfl b.1 b.2 b.2
     exact ha.trans hb.symm
-  haveI : Nonempty ↥(RWRS.closedBall G y R) := ⟨⟨y, hy⟩⟩
+  have : Nonempty ↥(RWRS.closedBall G y R) := ⟨⟨y, hy⟩⟩
   exact ⟨hpre⟩
 
 /-- The `Finset` ball `ballFinset` coerces to the same set as the metric ball

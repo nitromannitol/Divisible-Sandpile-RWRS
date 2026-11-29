@@ -44,7 +44,7 @@ theorem ae_tendsto_rootedClassPathAverageLimit (ν : Measure RootedBallClass)
     ∀ᵐ x ∂rootedClassPathLaw ν,
       Tendsto (fun n => LatticeProb.bAvg rootedClassPathShift (rootedClassPathObservable f) n x)
         atTop (𝓝 (rootedClassPathAverageLimit f x)) := by
-  haveI := isProbabilityMeasure_rootedClassPathLaw ν
+  have := isProbabilityMeasure_rootedClassPathLaw ν
   have hobs : Measurable (rootedClassPathObservable f) := hf.comp (measurable_pi_apply 0)
   have hi : Integrable (rootedClassPathObservable f) (rootedClassPathLaw ν) := by
     apply Integrable.of_bound hobs.aestronglyMeasurable C

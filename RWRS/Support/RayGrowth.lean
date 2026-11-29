@@ -30,7 +30,7 @@ theorem toNat_encard_pos (o : V) (R : ℕ) (hfin : (RWRS.closedBall G o R).Finit
   have hne : (RWRS.closedBall G o R).encard ≠ ⊤ := hfin.encard_lt_top.ne
   have h1 := one_le_encard_closedBall (G := G) o R
   have : ((RWRS.closedBall G o R).encard.toNat : ℕ∞) = (RWRS.closedBall G o R).encard :=
-    ENat.coe_toNat hne
+    ENat.natCast_toNat hne
   rw [← this] at h1
   exact_mod_cast h1
 
@@ -39,7 +39,7 @@ inequality `(s.encard.toNat : ℝ) ≤ x`. -/
 theorem toNat_encard_le_of_le {s : Set V} (hfin : s.Finite) {x : ℝ} (hx : 0 ≤ x)
     (h : s.encard ≤ ENNReal.ofReal x) : (s.encard.toNat : ℝ) ≤ x := by
   have hne : s.encard ≠ ⊤ := hfin.encard_lt_top.ne
-  have hcoe : ((s.encard.toNat : ℕ) : ℕ∞) = s.encard := ENat.coe_toNat hne
+  have hcoe : ((s.encard.toNat : ℕ) : ℕ∞) = s.encard := ENat.natCast_toNat hne
   have h2 : ((s.encard.toNat : ℕ) : ℝ≥0∞) ≤ ENNReal.ofReal x := by
     refine le_trans (le_of_eq ?_) h
     rw [← hcoe]
@@ -52,7 +52,7 @@ inequality `x ≤ (s.encard.toNat : ℝ)`. -/
 theorem le_toNat_encard_of_le {s : Set V} (hfin : s.Finite) {x : ℝ}
     (h : ENNReal.ofReal x ≤ s.encard) : x ≤ (s.encard.toNat : ℝ) := by
   have hne : s.encard ≠ ⊤ := hfin.encard_lt_top.ne
-  have hcoe : ((s.encard.toNat : ℕ) : ℕ∞) = s.encard := ENat.coe_toNat hne
+  have hcoe : ((s.encard.toNat : ℕ) : ℕ∞) = s.encard := ENat.natCast_toNat hne
   have h2 : ENNReal.ofReal x ≤ ((s.encard.toNat : ℕ) : ℝ≥0∞) := by
     rw [← hcoe] at h
     simpa using h

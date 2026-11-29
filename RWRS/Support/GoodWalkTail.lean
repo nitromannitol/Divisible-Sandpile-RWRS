@@ -71,7 +71,7 @@ theorem lintegral_localTime_rpow [Infinite V] (hG : G.Connected)
     rw [walkExp_eq_lib, walkLaw_eq_lib]
     exact LatticeProb.Graph.walkExp_eq_integral hdeg n x _ hmeas _ hbdd
       (dependsUpTo_localTime n v r)
-  haveI : IsProbabilityMeasure (RWRS.walkLaw G x) := by
+  have : IsProbabilityMeasure (RWRS.walkLaw G x) := by
     rw [walkLaw_eq_lib]; infer_instance
   have hint : Integrable (fun X : ℕ → V => ((RWRS.localTime n v X : ℕ) : ℝ) ^ r)
       (RWRS.walkLaw G x) :=
@@ -116,7 +116,7 @@ theorem le_localTimeSum_of_notMem {α δ : ℝ} {k : ℕ} {r : ℝ} (hr : 0 ≤ 
     {X : ℕ → V} (hX : X ∉ RWRS.goodWalk (V := V) α δ k) :
     ENNReal.ofReal (((2 : ℝ) ^ (k + 1)) ^ (r * (α + δ)))
       ≤ localTimeSum (2 ^ (k + 1)) r X := by
-  rw [RWRS.goodWalk, Set.mem_setOf_eq] at hX
+  rw [RWRS.goodWalk, Set.mem_ofPred_eq] at hX
   push Not at hX
   obtain ⟨v, hv⟩ := hX
   refine le_trans ?_ (ENNReal.le_tsum v)

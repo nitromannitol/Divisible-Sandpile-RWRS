@@ -86,25 +86,25 @@ theorem ae_eq_const_of_isErgodicNet {m : ℕ} {P : Measure (RWRS.Net m)}
     intro t
     refine herg (S t) ⟨hSmeas t, ?_, ?_⟩
     · intro N N' h
-      simp only [hSdef, Set.mem_setOf_eq, hiso N N' h]
+      simp only [hSdef, Set.mem_ofPred_eq, hiso N N' h]
     · intro N y hadj
-      simp only [hSdef, Set.mem_setOf_eq, hre N y hadj]
+      simp only [hSdef, Set.mem_ofPred_eq, hre N y hadj]
   set T : Set ℝ := {t : ℝ | P (S t) = 1} with hTdef
   have h1T : (1:ℝ) ∈ T := by
     have hu : S 1 = Set.univ := by
       ext N
-      simp only [hSdef, Set.mem_setOf_eq, Set.mem_univ, iff_true]
+      simp only [hSdef, Set.mem_ofPred_eq, Set.mem_univ, iff_true]
       exact hq1 N
-    simp only [hTdef, Set.mem_setOf_eq, hu, measure_univ]
+    simp only [hTdef, Set.mem_ofPred_eq, hu, measure_univ]
   have hTlb : ∀ t ∈ T, (0:ℝ) ≤ t := by
     intro t ht
     by_contra hlt
     push Not at hlt
     have he : S t = ∅ := by
       ext N
-      simp only [hSdef, Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+      simp only [hSdef, Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
       exact not_le.2 (lt_of_lt_of_le hlt (hq0 N))
-    rw [hTdef, Set.mem_setOf_eq, he, measure_empty] at ht
+    rw [hTdef, Set.mem_ofPred_eq, he, measure_empty] at ht
     exact zero_ne_one ht
   have hTbdd : BddBelow T := ⟨0, hTlb⟩
   set c : ℝ := sInf T with hcdef
@@ -113,7 +113,7 @@ theorem ae_eq_const_of_isErgodicNet {m : ℕ} {P : Measure (RWRS.Net m)}
   have hSc : P (S c) = 1 := by
     have hinter : S c = ⋂ n : ℕ, S (c + 1 / ((n : ℝ) + 1)) := by
       ext N
-      simp only [hSdef, Set.mem_setOf_eq, Set.mem_iInter]
+      simp only [hSdef, Set.mem_ofPred_eq, Set.mem_iInter]
       constructor
       · intro h n
         have : (0:ℝ) < 1 / ((n : ℝ) + 1) := by positivity
@@ -142,7 +142,7 @@ theorem ae_eq_const_of_isErgodicNet {m : ℕ} {P : Measure (RWRS.Net m)}
   have hlow : P {N : RWRS.Net m | q N < c} = 0 := by
     have hunion : {N : RWRS.Net m | q N < c} = ⋃ n : ℕ, S (c - 1 / ((n : ℝ) + 1)) := by
       ext N
-      simp only [hSdef, Set.mem_setOf_eq, Set.mem_iUnion]
+      simp only [hSdef, Set.mem_ofPred_eq, Set.mem_iUnion]
       constructor
       · intro h
         obtain ⟨n, hn⟩ := exists_nat_one_div_lt (by linarith : (0:ℝ) < c - q N)
@@ -182,7 +182,7 @@ total mass of the i.i.d. mark law. -/
 theorem markAvg_indicator_le_one (ν : Measure ℝ) [IsProbabilityMeasure ν]
     (A : Set (RWRS.Net 1)) (N : RWRS.Net 0) :
     markAvg ν (A.indicator (fun _ => (1 : ℝ≥0∞))) N ≤ 1 := by
-  haveI : IsProbabilityMeasure (RWRS.iidLaw ℕ ν) := instIsProbabilityMeasureIidLaw ν
+  have : IsProbabilityMeasure (RWRS.iidLaw ℕ ν) := instIsProbabilityMeasureIidLaw ν
   have h1 : markAvg ν (A.indicator (fun _ => (1 : ℝ≥0∞))) N
       ≤ ∫⁻ _ξ : ℕ → ℝ, (1 : ℝ≥0∞) ∂(RWRS.iidLaw ℕ ν) := by
     refine lintegral_mono fun ξ => ?_
@@ -250,9 +250,9 @@ theorem exists_markProb_ae_eq (Q : Measure (RWRS.Net 0)) [IsProbabilityMeasure Q
     (hre : RWRS.RerootInvariant A) :
     ∃ c : ℝ, 0 ≤ c ∧ c ≤ 1 ∧ (∀ᵐ N ∂Q, markProb ν A N = c) ∧
       RWRS.markIid Q ν A = ENNReal.ofReal c := by
-  haveI : IsProbabilityMeasure (RWRS.markIid Q ν) := by
+  have : IsProbabilityMeasure (RWRS.markIid Q ν) := by
     rw [markIid_eq_map]
-    exact Measure.isProbabilityMeasure_map measurable_markMap.aemeasurable
+    exact inferInstance
   obtain ⟨c, hc0, hc1, hae⟩ := ae_eq_const_of_isErgodicNet herg
     (measurable_markProb ν hA) (markProb_nonneg ν A) (markProb_le_one ν A)
     (markProb_invariant ν hA hiso) (fun N y hadj => markProb_reroot ν hre N y hadj)

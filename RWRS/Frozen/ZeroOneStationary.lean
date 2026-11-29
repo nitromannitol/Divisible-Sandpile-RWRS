@@ -50,8 +50,8 @@ theorem RWRS.Frozen.zeroOneStationary
           (fun _ => (1 : ℝ)) | RWRS.graphInvariantSigma 1] N = 1
 -- FROZEN-STATEMENT-END
 := by
-  haveI := hQ
-  haveI := hν
+  have := hQ
+  have := hν
   set A := {M : RWRS.Net 1 | RWRS.Stabilizes (RWRS.netGraph M) (RWRS.netConfig M)} with hAdef
   have hAmeas : MeasurableSet A := RWRS.Support.measurableSet_stabilizesNet
   have hAsig : (RWRS.invariantSigma 1).MeasurableSet' A :=

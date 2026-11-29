@@ -34,10 +34,10 @@ theorem walkEvent2_inter_exit_subset_walkGood (r : ℕ) (C : V → Finset V) (�
     exact absurd hlt (by simp)
   have hstay : ∀ j ≤ (uncTime G r C X ℓ).toNat, X j ∈ K := by
     have hcoe : ((uncTime G r C X ℓ).toNat : ℕ∞) = uncTime G r C X ℓ :=
-      ENat.coe_toNat hne
+      ENat.natCast_toNat hne
     have : X ∈ LatticeProb.Graph.stayIn (K : Set V) ((uncTime G r C X ℓ).toNat) := by
       rw [LatticeProb.Graph.stayIn_eq_lt_exitTime]
-      rw [Set.mem_setOf_eq, hcoe]
+      rw [Set.mem_ofPred_eq, hcoe]
       exact hlt
     exact this
   have hexitle : LatticeProb.Graph.exitTime (K : Set V) X ≤ (n : ℕ∞) := by

@@ -36,9 +36,9 @@ theorem RWRS.Frozen.explosion [Infinite V] [MeasurableSpace V]
 -- FROZEN-STATEMENT-END
 := by
   classical
-  haveI := hν
-  haveI : Countable V := RWRS.Support.countable_of_connected hG
-  haveI : IsProbabilityMeasure (ν.map (fun z : ℝ => z - 1)) :=
+  have := hν
+  have : Countable V := RWRS.Support.countable_of_connected hG
+  have : IsProbabilityMeasure (ν.map (fun z : ℝ => z - 1)) :=
     RWRS.Support.isProbabilityMeasure_map_sub_one
   have hdeg : ∀ v : V, 0 < G.degree v := fun v => RWRS.Support.degree_pos hG v
   have hd0 : 0 < d := lt_of_lt_of_le (hdeg (Classical.arbitrary V)) (hd _)

@@ -84,7 +84,7 @@ theorem exists_invariant_class_of_shift_invariant_path (ν : Measure RootedBallC
       ∀ᵐ x ∂rootedClassPathLaw ν, L x = g (x 0) := by
   let P := rootedClassPathLaw ν
   let H := rootedClassPathMean L
-  haveI : IsProbabilityMeasure P := isProbabilityMeasure_rootedClassPathLaw ν
+  have : IsProbabilityMeasure P := isProbabilityMeasure_rootedClassPathLaw ν
   have hi : Integrable L P := Integrable.of_bound hL.aestronglyMeasurable C
     (Eventually.of_forall fun x => by simpa only [Real.norm_eq_abs] using hbound x)
   obtain ⟨g, hg, heq⟩ := exists_invariant_version_pathMean ν hstat hL hC hbound hshift

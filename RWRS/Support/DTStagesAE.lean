@@ -59,7 +59,7 @@ theorem ae_stageTime_succ_of_fixed [Infinite V] (hG : G.Connected)
     (sInf_cast_eq_top (fun n => stageTime G r C X i ≤ (n : ℕ∞)
       ∧ Admissible G r (stageUsed G r C X i) (X n))).1 htop
   have hTcoe : (((stageTime G r C X i).toNat : ℕ) : ℕ∞) = stageTime G r C X i :=
-    ENat.coe_toNat hTne
+    ENat.natCast_toNat hTne
   have hmem : ∀ k : ℕ, LatticeProb.Graph.shiftPath (stageTime G r C X i).toNat X k ∈ (D : Set V) :=
       by
     intro k
@@ -106,13 +106,13 @@ theorem ae_stageTime_ne_top [Infinite V] (hG : G.Connected)
       have h1 : (LatticeProb.Graph.walkLaw G o) {X : ℕ → V | stageTime G r C X i = ⊤} = 0 := by
         refine le_antisymm ((measure_mono ?_).trans (le_of_eq (ae_iff.1 ih))) (by positivity)
         intro X hX
-        simp only [Set.mem_setOf_eq, not_not]
+        simp only [Set.mem_ofPred_eq, not_not]
         exact hX
       have h2 : (LatticeProb.Graph.walkLaw G o)
           {X : ℕ → V | stageUsed G r C X i = F ∧ stageTime G r C X (i + 1) = ⊤} = 0 := by
         refine le_antisymm ((measure_mono ?_).trans (le_of_eq (ae_iff.1 hF))) (by positivity)
         rintro X ⟨h1, h2⟩
-        simp only [Set.mem_setOf_eq, Classical.not_imp]
+        simp only [Set.mem_ofPred_eq, Classical.not_imp]
         exact ⟨h1, not_not.2 h2⟩
       rw [h1, h2]
       norm_num

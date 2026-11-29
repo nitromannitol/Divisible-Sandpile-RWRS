@@ -95,7 +95,7 @@ theorem meas_fluctOn_ge [IsProbabilityMeasure ν] {p Cp : ℝ}
   have hset : {ξ : V → ℝ | t ≤ |fluctOn G ξ m a b X|}
       = {ξ : V → ℝ | t ≤ |∑ v ∈ walkSites a b X, incWeight G a b X v * (ξ v - m)|} := by
     ext ξ
-    simp only [Set.mem_setOf_eq, fluctOn_eq_sum_sites]
+    simp only [Set.mem_ofPred_eq, fluctOn_eq_sum_sites]
   have hw : ∀ v ∈ walkSites a b X,
       |incWeight G a b X v| ^ p * (RWRS.centeredMoment ν m p).toReal
         = incWeight G a b X v ^ p * (RWRS.centeredMoment ν m p).toReal := by
@@ -117,16 +117,16 @@ theorem localTimeOn_eq_localTime (a b : ℕ) (v : V) (X : ℕ → V) :
   unfold localTimeOn RWRS.localTime
   refine Finset.card_nbij' (fun j => j - a) (fun i => a + i) ?_ ?_ ?_ ?_
   · intro j hj
-    simp only [Finset.coe_filter, Set.mem_setOf_eq, Finset.mem_Ico, Finset.mem_range] at hj ⊢
+    simp only [Finset.coe_filter, Set.mem_ofPred_eq, Finset.mem_Ico, Finset.mem_range] at hj ⊢
     obtain ⟨⟨h1, h2⟩, h3⟩ := hj
     refine ⟨by omega, ?_⟩
     rw [show a + (j - a) = j by omega]
     exact h3
   · intro i hi
-    simp only [Finset.coe_filter, Set.mem_setOf_eq, Finset.mem_Ico, Finset.mem_range] at hi ⊢
+    simp only [Finset.coe_filter, Set.mem_ofPred_eq, Finset.mem_Ico, Finset.mem_range] at hi ⊢
     exact ⟨⟨by omega, by omega⟩, hi.2⟩
   · intro j hj
-    simp only [Finset.coe_filter, Set.mem_setOf_eq, Finset.mem_Ico] at hj
+    simp only [Finset.coe_filter, Set.mem_ofPred_eq, Finset.mem_Ico] at hj
     show a + (j - a) = j
     omega
   · intro i _

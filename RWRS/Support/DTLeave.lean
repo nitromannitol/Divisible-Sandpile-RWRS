@@ -57,7 +57,7 @@ theorem exists_N_stayIn_le (hdeg : ∀ v : V, 0 < G.degree v) (K : Finset V)
   have hinter : (⋂ n : ℕ, LatticeProb.Graph.stayIn (K : Set V) n)
       = {X : ℕ → V | LatticeProb.Graph.exitTime (K : Set V) X = ⊤} := by
     ext X
-    rw [Set.mem_iInter, Set.mem_setOf_eq, LatticeProb.Graph.exitTime_eq_top_iff]
+    rw [Set.mem_iInter, Set.mem_ofPred_eq, LatticeProb.Graph.exitTime_eq_top_iff]
   have hnull : (LatticeProb.Graph.walkLaw G o)
       {X : ℕ → V | LatticeProb.Graph.exitTime (K : Set V) X = ⊤} = 0 := by
     have hae := LatticeProb.Graph.ae_exitTime_ne_top hdeg K hesc o

@@ -87,7 +87,7 @@ theorem ofReal_value_le_supStopValue [Infinite V] (hG : G.Connected) (ξ : V →
 theorem integrable_value [Infinite V] (hG : G.Connected) (hν : IsProbabilityMeasure ν)
     (h0 : extMean ν = 0) (hsq : evar ν < ⊤) (n : ℕ) (o : V) :
     Integrable (fun ξ : V → ℝ => value G ξ n o) (iidLaw V ν) := by
-  haveI : Countable V := countable_of_connected hG
+  have : Countable V := countable_of_connected hG
   exact (memLp_value (efronStein V) hG hν h0 hsq n o).integrable one_le_two
 
 /-- Converts the lower integral of `ENNReal.ofReal (value G ξ n o)` into `ENNReal.ofReal` of
@@ -141,7 +141,7 @@ theorem variance_value_le_greenSq [Infinite V] (hG : G.Connected)
     (o : V) (hgs : greenSq G o ≠ ⊤) (n : ℕ) :
     variance (fun ξ : V → ℝ => value G ξ n o) (iidLaw V ν)
       ≤ (evar ν * greenSq G o).toReal := by
-  haveI : Countable V := countable_of_connected hG
+  have : Countable V := countable_of_connected hG
   have h := evariance_value_le (efronStein V) hG hν h0 hsq n o
   rw [ProbabilityTheory.variance]
   exact ENNReal.toReal_mono (ENNReal.mul_ne_top hsq.ne hgs)
@@ -158,8 +158,8 @@ theorem measure_ge_level_eq_one [Infinite V] (hG : G.Connected)
     (hgs : greenSq G o ≠ ⊤)
     (hann : (∫⁻ ξ, supStopValue G ξ o ∂(iidLaw V ν)) = ⊤) (T : ℝ) :
     iidLaw V ν {ξ : V → ℝ | ENNReal.ofReal T ≤ supStopValue G ξ o} = 1 := by
-  haveI := hν
-  haveI : Countable V := countable_of_connected hG
+  have := hν
+  have : Countable V := countable_of_connected hG
   set μ : Measure (V → ℝ) := iidLaw V ν with hμ
   set m : ℕ → ℝ := fun n => ∫ ξ, value G ξ n o ∂μ with hm
   set V₀ : ℝ := (evar ν * greenSq G o).toReal with hV0
@@ -173,14 +173,14 @@ theorem measure_ge_level_eq_one [Infinite V] (hG : G.Connected)
     intro n hpos hT
     have hsub : Aᶜ ⊆ {ξ : V → ℝ | m n / 2 ≤ |value G ξ n o - m n|} := by
       intro ξ hξ
-      simp only [hA, Set.mem_compl_iff, Set.mem_setOf_eq, not_le] at hξ
+      simp only [hA, Set.mem_compl_iff, Set.mem_ofPred_eq, not_le] at hξ
       have h1 : ENNReal.ofReal (value G ξ n o) < ENNReal.ofReal T :=
         lt_of_le_of_lt (ofReal_value_le_supStopValue hG ξ n o) hξ
       have h2 : value G ξ n o < T := by
         rcases lt_or_ge (value G ξ n o) T with h | h
         · exact h
         · exact absurd (ENNReal.ofReal_le_ofReal h) (not_le.2 h1)
-      simp only [Set.mem_setOf_eq]
+      simp only [Set.mem_ofPred_eq]
       rw [abs_sub_comm, abs_of_nonneg (by linarith)]
       linarith
     refine (measure_mono hsub).trans ?_
@@ -215,7 +215,7 @@ theorem ae_supStopValue_top_of_lintegral_top [Infinite V] (hG : G.Connected)
     (hgs : greenSq G o ≠ ⊤)
     (hann : (∫⁻ ξ, supStopValue G ξ o ∂(iidLaw V ν)) = ⊤) :
     ∀ᵐ ξ ∂(iidLaw V ν), supStopValue G ξ o = ⊤ := by
-  haveI := hν
+  have := hν
   set μ : Measure (V → ℝ) := iidLaw V ν with hμ
   have hAm : ∀ k : ℕ, MeasurableSet {ξ : V → ℝ | ENNReal.ofReal (k : ℝ) ≤ supStopValue G ξ o} :=
     fun k => measurableSet_le measurable_const (measurable_supStopValue hG o)
@@ -227,10 +227,10 @@ theorem ae_supStopValue_top_of_lintegral_top [Infinite V] (hG : G.Connected)
   rw [ae_iff]
   refine measure_mono_null ?_ (measure_iUnion_null hnull)
   intro ξ hξ
-  simp only [Set.mem_setOf_eq] at hξ
+  simp only [Set.mem_ofPred_eq] at hξ
   obtain ⟨k, hk⟩ := ENNReal.exists_nat_gt hξ
   refine Set.mem_iUnion.2 ⟨k, ?_⟩
-  simp only [Set.mem_compl_iff, Set.mem_setOf_eq, not_le]
+  simp only [Set.mem_compl_iff, Set.mem_ofPred_eq, not_le]
   rwa [ENNReal.ofReal_natCast]
 
 end RWRS.Support

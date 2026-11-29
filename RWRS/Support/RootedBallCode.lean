@@ -31,7 +31,7 @@ theorem measurableSet_netBallMatches {m : ℕ} (r : ℕ) (c : RootedFiniteGraph)
         (∀ v : ℕ, v ∈ netBallSet N r ↔ ∃ i, e i = v) ∧
         (∀ i j, (netGraph N).Adj (e i) (e j) ↔ c.2.2 i j = true)} := by
     ext N
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion, NetBallMatches]
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion, NetBallMatches]
   rw [heq]
   refine MeasurableSet.iUnion fun e => ?_
   by_cases hinj : Function.Injective e
@@ -39,27 +39,27 @@ theorem measurableSet_netBallMatches {m : ℕ} (r : ℕ) (c : RootedFiniteGraph)
       exact measurable_netRoot (measurableSet_singleton _)
     have hv : MeasurableSet {N : Net m |
         ∀ v : ℕ, v ∈ netBallSet N r ↔ ∃ i, e i = v} := by
-      simp only [Set.setOf_forall]
+      simp only [Set.ofPred_forall]
       refine MeasurableSet.iInter fun v => ?_
       by_cases h : ∃ i, e i = v
       · simpa only [h, iff_true] using (measurableSet_mem_netBallSet (m := m) v r)
-      · simpa [h, Set.compl_setOf] using (measurableSet_mem_netBallSet (m := m) v r).compl
+      · simpa [h, Set.compl_ofPred] using (measurableSet_mem_netBallSet (m := m) v r).compl
     have ha : MeasurableSet {N : Net m |
         ∀ i j, (netGraph N).Adj (e i) (e j) ↔ c.2.2 i j = true} := by
-      simp only [Set.setOf_forall]
+      simp only [Set.ofPred_forall]
       refine MeasurableSet.iInter fun i => MeasurableSet.iInter fun j => ?_
       by_cases h : c.2.2 i j = true
       · simpa only [h, iff_true] using (measurableSet_adj (m := m) (e i) (e j))
-      · simpa [h, Set.compl_setOf] using (measurableSet_adj (m := m) (e i) (e j)).compl
-    simpa only [hinj, true_and, Set.setOf_and] using hr.inter (hv.inter ha)
-  · simp only [hinj, false_and, Set.setOf_false]
+      · simpa [h, Set.compl_ofPred] using (measurableSet_adj (m := m) (e i) (e j)).compl
+    simpa only [hinj, true_and, Set.ofPred_and] using hr.inter (hv.inter ha)
+  · simp only [hinj, false_and, Set.ofPred_false]
     exact MeasurableSet.empty
 
 /-- Every rooted network ball admits a finite rooted graph code. -/
 theorem exists_netBallMatches {m : ℕ} (N : Net m) (r : ℕ) :
     ∃ c : RootedFiniteGraph, NetBallMatches N r c := by
   classical
-  letI : Fintype (netBallSet N r) := (finite_netBallSet N r).fintype
+  let : Fintype (netBallSet N r) := (finite_netBallSet N r).fintype
   obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin (netBallSet N r)
   let f : Fin n → ℕ := fun i => (e.symm i : ℕ)
   have hroot : netRoot N ∈ netBallSet N r :=

@@ -25,7 +25,7 @@ theorem measurable_rootedClassPathMean {L : (ℕ → RootedBallClass) → ℝ} (
 theorem abs_rootedClassPathMean_le {L : (ℕ → RootedBallClass) → ℝ} {C : ℝ}
     (hbound : ∀ x, |L x| ≤ C) (c : RootedBallClass) :
     |rootedClassPathMean L c| ≤ C := by
-  haveI : IsProbabilityMeasure (rootedClassPathKernel c) := inferInstance
+  have : IsProbabilityMeasure (rootedClassPathKernel c) := inferInstance
   have h := norm_integral_le_of_norm_le_const (μ := rootedClassPathKernel c) (f := L) (C := C)
     (Filter.Eventually.of_forall (fun x => by simpa only [Real.norm_eq_abs] using hbound x))
   simpa only [rootedClassPathMean, Real.norm_eq_abs, integral_const, Measure.real, measure_univ, ENNReal.toReal_one,
@@ -36,7 +36,7 @@ theorem rootedClassPathMean_harmonic {L : (ℕ → RootedBallClass) → ℝ}
     (hL : Measurable L) {C : ℝ} (hbound : ∀ x, |L x| ≤ C)
     (hshift : ∀ x, L (rootedClassPathShift x) = L x) (c : RootedBallClass) :
     rootedClassPathMean L c = ∫ d, rootedClassPathMean L d ∂classRerootKernel c := by
-  haveI : IsProbabilityMeasure ((rootedClassPathKernel ∘ₖ classRerootKernel) c) := inferInstance
+  have : IsProbabilityMeasure ((rootedClassPathKernel ∘ₖ classRerootKernel) c) := inferInstance
   have hi : Integrable L ((rootedClassPathKernel ∘ₖ classRerootKernel) c) := by
     apply Integrable.of_bound hL.aestronglyMeasurable C
     exact Filter.Eventually.of_forall fun x => by simpa only [Real.norm_eq_abs] using hbound x

@@ -179,7 +179,7 @@ theorem momentSharpness_aux (hG : G.Connected) (o : V)
     (hmean : (⊥ : EReal) < RWRS.extMean ν)
     (hmom : RWRS.posMoment ν ((d_f + d_w) / (d_w * α)) = ⊤) :
     (∫⁻ σ, RWRS.odometerLimit G σ o ∂(RWRS.iidLaw V ν)) = ⊤ := by
-  haveI : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
+  have : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
   have hdw0 : (0 : ℝ) < d_w := by linarith
   by_cases hpos : RWRS.posPart ν = ⊤
   · exact lintegral_odometerLimit_eq_top_of_posPart hG o hpos

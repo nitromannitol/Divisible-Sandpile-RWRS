@@ -37,14 +37,14 @@ theorem measurable_blockExtend (S : Set V) : Measurable (blockExtend (V := V) S)
 /-- `blockExtend` undoes `S.restrict`: on a coordinate `w ∈ S` it recovers the
 original value `ξ w`. -/
 theorem blockExtend_restrict {S : Set V} (ξ : V → ℝ) {w : V} (hw : w ∈ S) :
-    blockExtend S (S.restrict ξ) w = ξ w := by
+    blockExtend S (S.domRestrict ξ) w = ξ w := by
   classical
-  simp [blockExtend, hw, Set.restrict]
+  simp [blockExtend, hw, Set.domRestrict]
 
 /-- **Disjoint blocks of coordinates of an i.i.d. field are independent.** -/
 theorem indepFun_restrict (ν : Measure ℝ) [IsProbabilityMeasure ν] {S T : Set V}
     (hd : Disjoint S T) :
-    IndepFun (fun ω : V → ℝ => S.restrict ω) (fun ω : V → ℝ => T.restrict ω)
+    IndepFun (fun ω : V → ℝ => S.domRestrict ω) (fun ω : V → ℝ => T.domRestrict ω)
       (RWRS.iidLaw V ν) := by
   classical
   have hdisj : Pairwise (Function.onFun Disjoint (fun b : Bool => if b then S else T)) := by
@@ -62,10 +62,10 @@ theorem integral_mul_of_disjoint (ν : Measure ℝ) [IsProbabilityMeasure ν] {S
     ∫ ξ, f ξ * g ξ ∂(RWRS.iidLaw V ν)
       = (∫ ξ, f ξ ∂(RWRS.iidLaw V ν)) * (∫ ξ, g ξ ∂(RWRS.iidLaw V ν)) := by
   classical
-  have hfeq : f = (f ∘ blockExtend S) ∘ (fun ω : V → ℝ => S.restrict ω) := by
+  have hfeq : f = (f ∘ blockExtend S) ∘ (fun ω : V → ℝ => S.domRestrict ω) := by
     funext ξ
     exact hfS _ _ fun w hw => (blockExtend_restrict ξ hw).symm
-  have hgeq : g = (g ∘ blockExtend T) ∘ (fun ω : V → ℝ => T.restrict ω) := by
+  have hgeq : g = (g ∘ blockExtend T) ∘ (fun ω : V → ℝ => T.domRestrict ω) := by
     funext ξ
     exact hgT _ _ fun w hw => (blockExtend_restrict ξ hw).symm
   have hind : IndepFun f g (RWRS.iidLaw V ν) := by
@@ -97,7 +97,7 @@ theorem measure_inter_of_disjoint (ν : Measure ℝ) [IsProbabilityMeasure ν] {
     (hAS : ∀ ξ η : V → ℝ, (∀ w ∈ S, ξ w = η w) → (ξ ∈ A ↔ η ∈ A))
     (hBT : ∀ ξ η : V → ℝ, (∀ w ∈ T, ξ w = η w) → (ξ ∈ B ↔ η ∈ B)) :
     RWRS.iidLaw V ν (A ∩ B) = RWRS.iidLaw V ν A * RWRS.iidLaw V ν B := by
-  haveI : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
+  have : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
   have hfun : ∀ ξ : V → ℝ,
       (A ∩ B).indicator (fun _ => (1 : ℝ)) ξ
         = A.indicator (fun _ => (1 : ℝ)) ξ * B.indicator (fun _ => (1 : ℝ)) ξ := by
@@ -142,7 +142,7 @@ theorem abs_integral_coord_mul_indicator_le (ν : Measure ℝ) [IsProbabilityMea
     (hBT : ∀ ξ η : V → ℝ, (∀ w ∈ T, ξ w = η w) → (ξ ∈ B ↔ η ∈ B)) :
     |∫ ξ, ξ v * (A ∩ B).indicator (fun _ => (1 : ℝ)) ξ ∂(RWRS.iidLaw V ν)|
       ≤ (∫ z, |z| ∂ν) * (RWRS.iidLaw V ν B).toReal := by
-  haveI : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
+  have : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
   set μ : Measure (V → ℝ) := RWRS.iidLaw V ν with hμ
   have hfun : ∀ ξ : V → ℝ,
       ξ v * (A ∩ B).indicator (fun _ => (1 : ℝ)) ξ
@@ -199,7 +199,7 @@ theorem integral_sum_outside_eq_zero (ν : Measure ℝ) [IsProbabilityMeasure ν
     (hEF : ∀ ξ η : V → ℝ, (∀ u ∈ (F : Set V), ξ u = η u) → (ξ ∈ E ↔ η ∈ E)) :
     ∫ ξ, (∑ v ∈ K \ F, w v * ξ v) * E.indicator (fun _ => (1 : ℝ)) ξ ∂(RWRS.iidLaw V ν) = 0 := by
   classical
-  haveI : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
+  have : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
   have hEmeas : Measurable (E.indicator (fun _ => (1 : ℝ))) := measurable_const.indicator hE
   have hgdep : ∀ ξ η : V → ℝ, (∀ u ∈ (F : Set V), ξ u = η u) →
       E.indicator (fun _ => (1 : ℝ)) ξ = E.indicator (fun _ => (1 : ℝ)) η := by
@@ -248,7 +248,7 @@ theorem integral_sum_block_le (ν : Measure ℝ) [IsProbabilityMeasure ν]
     ∫ ξ, (∑ v ∈ F, w v * ξ v) * (A ∩ B).indicator (fun _ => (1 : ℝ)) ξ ∂(RWRS.iidLaw V ν)
       ≤ (∫ z, |z| ∂ν) * (∑ v ∈ F, w v) * (RWRS.iidLaw V ν B).toReal := by
   classical
-  haveI : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
+  have : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
   set μ : Measure (V → ℝ) := RWRS.iidLaw V ν with hμ
   set c : ℝ := (∫ z, |z| ∂ν) * (μ B).toReal with hc
   have hcnn : 0 ≤ c := by

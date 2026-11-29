@@ -454,8 +454,8 @@ theorem ae_supStopValue_ne_top_poly_of_exit [Infinite V] (hG : G.Connected)
     {p : ℝ} (hp : max (2 * d_f / (d_w * d_s)) 1 < p) (hmom : RWRS.posMoment ν p ≠ ⊤) :
     ∀ᵐ ξ ∂(RWRS.iidLaw V ν), RWRS.supStopValue G ξ o ≠ ⊤ := by
   classical
-  haveI : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
-  haveI : IsProbabilityMeasure (RWRS.walkLaw G o) := by rw [walkLaw_eq_lib]; infer_instance
+  have : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
+  have : IsProbabilityMeasure (RWRS.walkLaw G o) := by rw [walkLaw_eq_lib]; infer_instance
   have hdeg : ∀ v : V, 1 ≤ G.degree v := fun v => degree_pos_of_connected hG v
   have hd0 : 0 < d := lt_of_lt_of_le (hdeg o) (hbd o)
   have hp1 : 1 ≤ p := le_of_lt (lt_of_le_of_lt (le_max_right _ _) hp)
@@ -483,8 +483,8 @@ theorem ae_supStopValue_ne_top_poly_of_exit [Infinite V] (hG : G.Connected)
   set δ : ℝ := (d_s / 2 - β / d_w) / 2 with hδdef
   obtain ⟨M, hM0, habsM, m, hmeq, hm⟩ := exists_lowTrunc ν hp1 hmom hmean
   set ρ : Measure ℝ := ν.map (lowTrunc M) with hρ
-  haveI : IsProbabilityMeasure ρ :=
-    Measure.isProbabilityMeasure_map (measurable_lowTrunc M).aemeasurable
+  have : IsProbabilityMeasure ρ :=
+    inferInstance
   set p2 : ℝ := min p 2 with hp2def
   have hp2a : 1 ≤ p2 := le_min hp1 (by norm_num)
   have hp2b : p2 ≤ 2 := min_le_right _ _
@@ -541,7 +541,7 @@ theorem ae_supStopValue_ne_top_poly_of_exit [Infinite V] (hG : G.Connected)
       have hset : {ξ : V → ℝ | ∀ v : V, ξ v ≤ polyLevel G o M0 β v}
           = ⋂ v : V, {ξ : V → ℝ | ξ v ≤ polyLevel G o M0 β v} := by
         ext ξ
-        simp only [Set.mem_setOf_eq, Set.mem_iInter]
+        simp only [Set.mem_ofPred_eq, Set.mem_iInter]
       rw [hset]
       exact MeasurableSet.iInter fun v =>
         measurableSet_le (measurable_pi_apply v) measurable_const
@@ -555,7 +555,7 @@ theorem ae_supStopValue_ne_top_poly_of_exit [Infinite V] (hG : G.Connected)
           = {ξ : V → ℝ | ∀ v : V, ξ v ≤ polyLevel G o M0 β v}ᶜ
             ∪ {ξ : V → ℝ | (∫⁻ X, RWRS.supPayoff G ξ X ∂(RWRS.walkLaw G o)) ≠ ⊤} := by
         ext ξ
-        simp only [Set.mem_setOf_eq, Set.mem_union, Set.mem_compl_iff]
+        simp only [Set.mem_ofPred_eq, Set.mem_union, Set.mem_compl_iff]
         tauto
       rw [hset]
       exact hlow.compl.union hfinset

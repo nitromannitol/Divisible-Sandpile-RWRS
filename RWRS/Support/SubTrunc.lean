@@ -298,8 +298,8 @@ theorem jointLaw_map_lowTrunc [MeasurableSingletonClass V] [Countable V]
     (ν : Measure ℝ) [IsProbabilityMeasure ν] (M : ℝ) (x : V) :
     RWRS.jointLaw G (ν.map (lowTrunc M)) x
       = (RWRS.jointLaw G ν x).map (Prod.map (fun (ξ : V → ℝ) v => lowTrunc M (ξ v)) id) := by
-  haveI : IsProbabilityMeasure (RWRS.walkLaw G x) := by rw [walkLaw_eq_lib]; infer_instance
-  haveI : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
+  have : IsProbabilityMeasure (RWRS.walkLaw G x) := by rw [walkLaw_eq_lib]; infer_instance
+  have : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
   have hT : Measurable fun (ξ : V → ℝ) v => lowTrunc M (ξ v) :=
     Measurable.of_eval fun v => (measurable_lowTrunc M).comp (measurable_pi_apply v)
   calc RWRS.jointLaw G (ν.map (lowTrunc M)) x

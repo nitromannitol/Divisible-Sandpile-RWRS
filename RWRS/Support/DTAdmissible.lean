@@ -36,11 +36,11 @@ theorem finite_interaction_gt (hdt : RWRS.DoublyTransient G) (F : Finset V) :
   have key : {z : V | 1 < ∑ v ∈ F, RWRS.green G v z}
       ⊆ ⋃ v ∈ (F : Set V), {z : V | ((F.card : ℝ≥0∞))⁻¹ ≤ RWRS.green G v z} := by
     intro z hz
-    simp only [Set.mem_setOf_eq] at hz
+    simp only [Set.mem_ofPred_eq] at hz
     rcases F.eq_empty_or_nonempty with rfl | hne
     · simp at hz
     by_contra hcon
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq, not_exists] at hcon
+    simp only [Set.mem_iUnion, Set.mem_ofPred_eq, not_exists] at hcon
     have hle : ∀ v ∈ F, RWRS.green G v z ≤ ((F.card : ℝ≥0∞))⁻¹ := by
       intro v hv
       exact (by simpa using hcon v hv : RWRS.green G v z < ((F.card : ℝ≥0∞))⁻¹).le

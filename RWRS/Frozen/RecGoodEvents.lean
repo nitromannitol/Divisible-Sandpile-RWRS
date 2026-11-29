@@ -39,8 +39,8 @@ theorem RWRS.Frozen.recGoodEvents (B : ℕ) (α d_f K : ℝ) (hcond : RWRS.CombC
 -- FROZEN-STATEMENT-END
 := by
   classical
-  haveI := hν
-  haveI : IsProbabilityMeasure (RWRS.iidLaw V ν) := by rw [RWRS.iidLaw]; infer_instance
+  have := hν
+  have : IsProbabilityMeasure (RWRS.iidLaw V ν) := by rw [RWRS.iidLaw]; infer_instance
   set c : ℕ → ℝ := fun k => K * (RWRS.combLen B α (m k) : ℝ) with hcdef
   set E : ℕ → Set (V → ℝ) := fun k => {Y : V → ℝ | ∃ v ∈ A k, c k ≤ Y v} with hEdef
   have hdfpos : 0 < d_f := RWRS.Support.df_pos hcond hdf

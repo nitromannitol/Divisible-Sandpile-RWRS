@@ -23,7 +23,7 @@ theorem classRerootKernel_comp_goodNetClassLaw (Q : Measure (Net 0))
 theorem rootedClassPathLaw_map_eq (Q : Measure (Net 0)) [IsProbabilityMeasure Q]
     (hgood : ∀ᵐ N ∂Q, NetGood N) (hstat : IsStationaryNet Q) (n : ℕ) :
     (rootedClassPathLaw (goodNetClassLaw Q)).map (fun x => x n) = goodNetClassLaw Q := by
-  haveI := isProbabilityMeasure_goodNetClassLaw Q hgood
+  have := isProbabilityMeasure_goodNetClassLaw Q hgood
   induction n with
   | zero => exact rootedClassPathLaw_map_zero _
   | succ n ih =>

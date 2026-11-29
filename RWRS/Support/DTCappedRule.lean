@@ -74,7 +74,7 @@ theorem isStopping_trapRuleCapped (r : ℕ) (C : V → Finset V) (ℓ : ℕ) (K 
       (m ∈ ruleSetCapped G r C ℓ K N ε ξ X ↔ m ∈ ruleSetCapped G r C ℓ K N ε ξ Y) := by
     intro m hm
     have hmem : ∀ j ≤ m, X j = Y j := fun j hj => hXY j (le_trans hj hm)
-    simp only [ruleSetCapped, Set.mem_setOf_eq]
+    simp only [ruleSetCapped, Set.mem_ofPred_eq]
     constructor
     · rintro (hEq | ⟨h1, h2 | ⟨i, hi1, hi2, hi3, hi5, hi4⟩⟩)
       · exact Or.inl hEq
@@ -128,14 +128,14 @@ theorem measurableSet_trapRuleCapped_le (r : ℕ) (C : V → Finset V) (ℓ : �
   by_cases hkN : N ≤ k
   · have : {ξ : V → ℝ | trapRuleCapped G r C ℓ K N ε ξ X ≤ k} = Set.univ := by
       ext ξ
-      simp only [Set.mem_setOf_eq, Set.mem_univ, iff_true]
+      simp only [Set.mem_ofPred_eq, Set.mem_univ, iff_true]
       exact le_trans (trapRuleCapped_le r C ℓ K N ε ξ X) hkN
     rw [this]
     exact MeasurableSet.univ
   · have hsplit : {ξ : V → ℝ | trapRuleCapped G r C ℓ K N ε ξ X ≤ k}
         = ⋃ m ∈ Finset.range (k + 1), {ξ : V → ℝ | m ∈ ruleSetCapped G r C ℓ K N ε ξ X} := by
       ext ξ
-      simp only [Set.mem_setOf_eq, Set.mem_iUnion, Finset.mem_range]
+      simp only [Set.mem_ofPred_eq, Set.mem_iUnion, Finset.mem_range]
       constructor
       · intro hle
         have hmem : trapRuleCapped G r C ℓ K N ε ξ X ∈ ruleSetCapped G r C ℓ K N ε ξ X :=
@@ -149,14 +149,14 @@ theorem measurableSet_trapRuleCapped_le (r : ℕ) (C : V → Finset V) (ℓ : �
     by_cases h1 : m = N
     · have : {ξ : V → ℝ | m ∈ ruleSetCapped G r C ℓ K N ε ξ X} = Set.univ := by
         ext ξ
-        simp only [Set.mem_setOf_eq, Set.mem_univ, iff_true]
+        simp only [Set.mem_ofPred_eq, Set.mem_univ, iff_true]
         exact Or.inl h1
       rw [this]
       exact MeasurableSet.univ
     by_cases h2 : m < N ∧ X m ∉ (K : Set V)
     · have : {ξ : V → ℝ | m ∈ ruleSetCapped G r C ℓ K N ε ξ X} = Set.univ := by
         ext ξ
-        simp only [Set.mem_setOf_eq, Set.mem_univ, iff_true]
+        simp only [Set.mem_ofPred_eq, Set.mem_univ, iff_true]
         exact Or.inr ⟨h2.1, Or.inl h2.2⟩
       rw [this]
       exact MeasurableSet.univ
@@ -166,7 +166,7 @@ theorem measurableSet_trapRuleCapped_le (r : ℕ) (C : V → Finset V) (ℓ : �
       have hset : {ξ : V → ℝ | m ∈ ruleSetCapped G r C ℓ K N ε ξ X}
           = trapEvent (C (X m)) ε := by
         ext ξ
-        simp only [Set.mem_setOf_eq, ruleSetCapped]
+        simp only [Set.mem_ofPred_eq, ruleSetCapped]
         constructor
         · rintro (hEq | ⟨hlt, (hX : X m ∉ (K : Set V)) | ⟨i', _, hi1', hi2', hi5', hi3'⟩⟩)
           · exact absurd hEq h1
@@ -178,7 +178,7 @@ theorem measurableSet_trapRuleCapped_le (r : ℕ) (C : V → Finset V) (ℓ : �
       exact measurableSet_trapEvent _ _
     · have : {ξ : V → ℝ | m ∈ ruleSetCapped G r C ℓ K N ε ξ X} = ∅ := by
         ext ξ
-        simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, ruleSetCapped]
+        simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, ruleSetCapped]
         intro hmem
         rcases hmem with hEq | ⟨hlt, (hX : X m ∉ (K : Set V)) | hexi⟩
         · exact h1 hEq
@@ -212,7 +212,7 @@ theorem measurable_payoff_trapRuleCapped (r : ℕ) (C : V → Finset V) (ℓ : �
   have hSetEq : {ξ : V → ℝ | k < trapRuleCapped G r C ℓ K N ε ξ X}
       = {ξ : V → ℝ | trapRuleCapped G r C ℓ K N ε ξ X ≤ k}ᶜ := by
     ext ξ
-    simp only [Set.mem_setOf_eq, Set.mem_compl_iff, not_le]
+    simp only [Set.mem_ofPred_eq, Set.mem_compl_iff, not_le]
   have hS : MeasurableSet {ξ : V → ℝ | k < trapRuleCapped G r C ℓ K N ε ξ X} := by
     rw [hSetEq]
     exact (measurableSet_trapRuleCapped_le r C ℓ K N ε X k).compl
@@ -245,7 +245,7 @@ theorem measurable_trapRuleCapped (r : ℕ) (C : V → Finset V) (ℓ : ℕ) (K 
       have : {ξ : V → ℝ | trapRuleCapped G r C ℓ K N ε ξ X = 0}
           = {ξ : V → ℝ | trapRuleCapped G r C ℓ K N ε ξ X ≤ 0} := by
         ext ξ
-        simp only [Set.mem_setOf_eq]
+        simp only [Set.mem_ofPred_eq]
         constructor
         · intro h; exact Nat.le_zero.mpr h
         · intro h; exact Nat.le_antisymm h (Nat.zero_le _)
@@ -257,7 +257,7 @@ theorem measurable_trapRuleCapped (r : ℕ) (C : V → Finset V) (ℓ : ℕ) (K 
           = {ξ : V → ℝ | trapRuleCapped G r C ℓ K N ε ξ X ≤ n + 1}
               ∩ {ξ : V → ℝ | trapRuleCapped G r C ℓ K N ε ξ X ≤ n}ᶜ := by
         ext ξ
-        simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_compl_iff, not_le]
+        simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_compl_iff, not_le]
         omega
       rw [this]
       exact (measurableSet_trapRuleCapped_le r C ℓ K N ε X (n + 1)).inter
@@ -278,7 +278,7 @@ theorem measurable_trapPotential_trapRuleCapped (r : ℕ) (C : V → Finset V) (
         = ⋃ (n : ℕ), {ξ : V → ℝ | X n = v} ∩
             {ξ : V → ℝ | trapRuleCapped G r C ℓ K N ε ξ X = n} := by
       ext ξ
-      simp only [Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_inter_iff]
+      simp only [Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_inter_iff]
       constructor
       · intro h; exact ⟨trapRuleCapped G r C ℓ K N ε ξ X, h, rfl⟩
       · rintro ⟨n, hn, hτ⟩; exact hτ ▸ hn

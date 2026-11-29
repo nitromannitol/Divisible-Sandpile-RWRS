@@ -139,7 +139,7 @@ theorem extMean_map_sub_one_eq_zero [IsProbabilityMeasure ν] (h : RWRS.extMean 
     have hh := extMean_eq_integral_of_integrable ν hint
     rw [hc] at hh
     exact_mod_cast hh.symm
-  haveI := isProbabilityMeasure_map_sub_one (ν := ν)
+  have := isProbabilityMeasure_map_sub_one (ν := ν)
   rw [extMean_eq_integral_of_integrable _ (integrable_map_sub_one hint),
     integral_map_sub_one hint, hm]
   simp
@@ -156,7 +156,7 @@ theorem negPart_ne_top_of_one_lt (hdet : RWRS.HasExtMean ν) (h : 1 < RWRS.extMe
 /-- **The excess of a law of mean above one has positive mean.** -/
 theorem extMean_map_sub_one_pos [IsProbabilityMeasure ν] (hdet : RWRS.HasExtMean ν)
     (h : 1 < RWRS.extMean ν) : 0 < RWRS.extMean (ν.map (fun z : ℝ => z - 1)) := by
-  haveI := isProbabilityMeasure_map_sub_one (ν := ν)
+  have := isProbabilityMeasure_map_sub_one (ν := ν)
   have hn : RWRS.negPart ν ≠ ⊤ := negPart_ne_top_of_one_lt hdet h
   by_cases hp : RWRS.posPart ν = ⊤
   · have hp' : RWRS.posPart (ν.map (fun z : ℝ => z - 1)) = ⊤ := by
@@ -185,7 +185,7 @@ extended variance, since `evariance` at `z - 1` equals `evariance` at `z`, both
 agreeing with the ordinary shift-invariant `variance`. -/
 theorem evar_map_sub_one [IsProbabilityMeasure ν] (hsq : RWRS.evar ν < ⊤) :
     RWRS.evar (ν.map (fun z : ℝ => z - 1)) = RWRS.evar ν := by
-  haveI := isProbabilityMeasure_map_sub_one (ν := ν)
+  have := isProbabilityMeasure_map_sub_one (ν := ν)
   have hid : RWRS.evar ν = ProbabilityTheory.evariance (fun z : ℝ => z) ν := rfl
   have hid' : RWRS.evar (ν.map (fun z : ℝ => z - 1))
       = ProbabilityTheory.evariance (fun z : ℝ => z) (ν.map (fun z : ℝ => z - 1)) := rfl

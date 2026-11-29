@@ -69,10 +69,10 @@ site with positive probability. -/
 theorem meas_forall_le_pos [Countable V] (ν : Measure ℝ) [IsProbabilityMeasure ν] (t : V → ℝ)
     (h : (∑' v : V, ν (Set.Ioi (t v))) < 1) :
     0 < RWRS.iidLaw V ν {ξ : V → ℝ | ∀ v, ξ v ≤ t v} := by
-  haveI : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
+  have : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
   have hcompl : {ξ : V → ℝ | ∀ v, ξ v ≤ t v}ᶜ = ⋃ v : V, {ξ : V → ℝ | ξ v ∈ Set.Ioi (t v)} := by
     ext ξ
-    simp only [Set.mem_compl_iff, Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_Ioi, not_forall,
+    simp only [Set.mem_compl_iff, Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_Ioi, not_forall,
       not_le]
   have hle : RWRS.iidLaw V ν {ξ : V → ℝ | ∀ v, ξ v ≤ t v}ᶜ ≤ ∑' v : V, ν (Set.Ioi (t v)) := by
     rw [hcompl]
@@ -100,7 +100,7 @@ theorem volumeGrowthUpper_shift (hG : G.Connected) {o : V} {C d_f : ℝ} (hC : 0
   have hreach : G.Reachable v o := hG.preconnected v o
   have hne : G.edist v o ≠ ⊤ := SimpleGraph.edist_ne_top_iff_reachable.2 hreach
   set D : ℕ := (G.edist v o).toNat with hD
-  have hDcast : (D : ℕ∞) = G.edist v o := ENat.coe_toNat hne
+  have hDcast : (D : ℕ∞) = G.edist v o := ENat.natCast_toNat hne
   refine ⟨C * (1 + (D : ℝ)) ^ d_f, by positivity, ?_⟩
   intro r hr
   have hsub : RWRS.closedBall G v r ⊆ RWRS.closedBall G o (r + D) := by
@@ -143,7 +143,7 @@ theorem measure_stabilizes_eq_one_part_one [Infinite V] [MeasurableSpace V]
     (ν : Measure ℝ) [IsProbabilityMeasure ν] (hmean : RWRS.extMean ν < 1)
     {p : ℝ} (hp : 3 < p) (hmom : RWRS.posMoment ν p ≠ ⊤) :
     RWRS.iidLaw V ν {σ : V → ℝ | RWRS.Stabilizes G σ} = 1 := by
-  haveI : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
+  have : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
   have hq2 : (1:ℝ) < (p - 1) / 2 := by
     rw [lt_div_iff₀ (by norm_num : (0:ℝ) < 2)]
     linarith

@@ -79,7 +79,7 @@ theorem meas_weighted_sum_ge_gaussian_le [IsProbabilityMeasure ν] {p c Cp : ℝ
     have hsub : {ξ : V → ℝ | t ≤ |∑ v ∈ S, w v * f (ξ v)|}
         ⊆ {ξ : V → ℝ | ¬ (∑ v ∈ S, w v * f (ξ v) = 0)} := by
       intro ξ hξ h0
-      rw [Set.mem_setOf_eq, h0, abs_zero] at hξ
+      rw [Set.mem_ofPred_eq, h0, abs_zero] at hξ
       exact absurd hξ (not_le.mpr ht)
     have hnull : RWRS.iidLaw V ν {ξ : V → ℝ | t ≤ |∑ v ∈ S, w v * f (ξ v)|} = 0 :=
       measure_mono_null hsub hzero

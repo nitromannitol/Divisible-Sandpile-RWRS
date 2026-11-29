@@ -59,7 +59,7 @@ theorem exists_invariant_version_of_ae_edge_eq (ν : Measure RootedBallClass)
     intro N y
     have hs : goodNetClass N ∈ S ↔ goodNetClass (goodNetReroot N y) ∈ S := hS.2 N y
     by_cases hN : goodNetClass N ∈ S
-    · rw [hg, hg, if_pos hN, if_pos (hs.1 hN)]
+    · rw [hg, hg, ite_eq_left hN, ite_eq_left (hs.1 hN)]
     · have hn (v : ℕ) : goodNetClass (goodNetReroot N v) ∉ S :=
         fun hv => hN ((hS.2 N v).2 hv)
       have hwalk : ∀ {u v : ℕ} (p : (netGraph N.1).Walk u v),
@@ -74,11 +74,11 @@ theorem exists_invariant_version_of_ae_edge_eq (ν : Measure RootedBallClass)
       obtain ⟨p⟩ := N.2.preconnected (netRoot N.1) y
       have h := hwalk p
       rw [goodNetReroot_root] at h
-      rw [hg, hg, if_neg hN, if_neg (fun h => hN (hs.2 h))]
+      rw [hg, hg, ite_eq_right hN, ite_eq_right (fun h => hN (hs.2 h))]
       exact h
   refine ⟨g, measurable_rootedClassInvariantSigma hmeas hre, ?_⟩
   have hae : ∀ᵐ c ∂ν, c ∉ S := measure_eq_zero_iff_ae_notMem.mp hnull
   filter_upwards [hae] with c hc
-  rw [hg, if_neg hc]
+  rw [hg, ite_eq_right hc]
 
 end RWRS.Support

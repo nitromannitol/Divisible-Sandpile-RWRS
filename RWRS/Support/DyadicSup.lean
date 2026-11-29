@@ -34,15 +34,15 @@ theorem iSup_mem_finset_real (s : Finset ℕ) (hs : s.Nonempty) (hc : ∃ n : �
   have hpt : ∀ n : ℕ, (⨆ _ : n ∈ s, g n) = if n ∈ s then g n else 0 := by
     intro n
     by_cases hn : n ∈ s
-    · rw [if_pos hn, ciSup_pos hn]
-    · rw [if_neg hn]
-      haveI : IsEmpty (n ∈ s) := ⟨hn⟩
+    · rw [ite_eq_left hn, ciSup_pos hn]
+    · rw [ite_eq_right hn]
+      have : IsEmpty (n ∈ s) := ⟨hn⟩
       exact Real.iSup_of_isEmpty _
   have hle : ∀ n : ℕ, (if n ∈ s then g n else 0) ≤ max (s.sup' hs g) 0 := by
     intro n
     by_cases hn : n ∈ s
-    · exact (if_pos hn).le.trans ((Finset.le_sup' g hn).trans (le_max_left _ _))
-    · exact (if_neg hn).le.trans (le_max_right _ _)
+    · exact (ite_eq_left hn).le.trans ((Finset.le_sup' g hn).trans (le_max_left _ _))
+    · exact (ite_eq_right hn).le.trans (le_max_right _ _)
   have hbdd : BddAbove (Set.range fun n : ℕ => if n ∈ s then g n else 0) := by
     refine ⟨max (s.sup' hs g) 0, ?_⟩
     rintro y ⟨n, rfl⟩
@@ -52,10 +52,10 @@ theorem iSup_mem_finset_real (s : Finset ℕ) (hs : s.Nonempty) (hc : ∃ n : �
   refine max_le ?_ ?_
   · refine Finset.sup'_le hs g fun n hn => ?_
     have h := le_ciSup hbdd n
-    rwa [if_pos hn] at h
+    rwa [ite_eq_left hn] at h
   · obtain ⟨n, hn⟩ := hc
     have h := le_ciSup hbdd n
-    rwa [if_neg hn] at h
+    rwa [ite_eq_right hn] at h
 
 /-- Raising a supremum to a positive power: it is enough to bound every term. -/
 theorem iSup_rpow_le_of_forall {ι : Sort*} (a : ι → ℝ≥0∞) (R : ℝ≥0∞) {q : ℝ}
@@ -236,6 +236,6 @@ theorem supPayoff_rpow_le [Infinite V] (hG : G.Connected) {d : ℕ} (hd : Bounde
           ENNReal.rpow_le_rpow (ENNReal.ofReal_le_ofReal hle) hq.le
       _ = ENNReal.ofReal (dyadicY G ξ m d (Nat.log 2 n) X ^ q) :=
           ENNReal.ofReal_rpow_of_nonneg hY hq.le
-      _ ≤ ∑' k : ℕ, ENNReal.ofReal (dyadicY G ξ m d k X ^ q) := ENNReal.le_tsum _
+      _ ≤ ∑' k : ℕ, ENNReal.ofReal (dyadicY G ξ m d k X ^ q) := ENNReal.le_tsum (f := fun k : ℕ => ENNReal.ofReal (dyadicY G ξ m d k X ^ q)) _
 
 end RWRS.Support

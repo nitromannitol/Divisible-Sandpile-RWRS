@@ -118,7 +118,7 @@ theorem integral_currentBlock_le (ν : Measure ℝ) [IsProbabilityMeasure ν]
     ∫ ξ, (∑ v ∈ C i, ξ v * RWRS.killedGreenReal G (K : Set V) v y)
         * (hitEvent C ε i).indicator (fun _ => (1 : ℝ)) ξ ∂(RWRS.iidLaw V ν)
       ≤ -(8 * m) * (RWRS.iidLaw V ν (hitEvent C ε i)).toReal := by
-  haveI : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
+  have : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
   set μ := RWRS.iidLaw V ν with hμ
   have hmeas : MeasurableSet (hitEvent C ε i) := measurableSet_hitEvent C ε i
   have hint : Integrable (fun ξ : V → ℝ =>

@@ -28,7 +28,7 @@ theorem RWRS.Frozen.stationaryToppling (P : Measure (RWRS.Net 1)) (hP : IsProbab
       ∫ N, RWRS.netWeightedMassAt N k ∂P = ∫ N, RWRS.netWeightedMass N ∂P
 -- FROZEN-STATEMENT-END
 := by
-  haveI := hP
+  have := hP
   refine ⟨RWRS.Support.isStationaryNet_map_netTopple P hstat k, ?_, ?_⟩
   · exact (RWRS.Support.massConservation P hgood hstat hint k).1
   · exact (RWRS.Support.massConservation P hgood hstat hint k).2

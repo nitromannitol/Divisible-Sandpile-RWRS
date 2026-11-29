@@ -16,10 +16,10 @@ open MeasureTheory ProbabilityTheory RWRS.Support
 /-- The conditional ergodic decomposition of a stationary rooted network law. -/
 theorem RWRS.External.ergodicDecomposition : RWRS.External.ErgodicDecomposition := by
   intro Q hQ hgood hstat
-  haveI := hQ
+  have := hQ
   have hclass : classRerootKernel ∘ₘ goodNetClassLaw Q = goodNetClassLaw Q :=
     RWRS.Support.classRerootKernel_comp_goodNetClassLaw Q hgood hstat
-  haveI := RWRS.Support.isProbabilityMeasure_goodNetClassLaw Q hgood
+  have := RWRS.Support.isProbabilityMeasure_goodNetClassLaw Q hgood
   have herg : ∀ᵐ N ∂Q, RWRS.IsErgodicNet (condExpKernel Q (RWRS.invariantSigma 0) N) := by
     apply RWRS.Support.ae_conditional_isErgodicNet_of_path_information Q hgood hstat
     intro L hL hbound hshift

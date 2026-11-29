@@ -43,11 +43,11 @@ theorem killedHeat_eq_heat_of_ball (C : Set V) :
   | zero =>
       intro x hx y
       have hxC : x ∈ C := hx (by simp [RWRS.closedBall])
-      simp only [RWRS.killedHeat, RWRS.heat, if_pos hxC]
+      simp only [RWRS.killedHeat, RWRS.heat, ite_eq_left hxC]
   | succ k ih =>
       intro x hx y
       have hxC : x ∈ C := hx (by simp [RWRS.closedBall])
-      simp only [RWRS.killedHeat, RWRS.heat, if_pos hxC]
+      simp only [RWRS.killedHeat, RWRS.heat, ite_eq_left hxC]
       rw [RWRS.walkOp, RWRS.walkOp]
       congr 1
       refine Finset.sum_congr rfl fun z hz => ?_

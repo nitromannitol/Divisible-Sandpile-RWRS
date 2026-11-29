@@ -29,7 +29,7 @@ theorem walkEvent2_iUnion_cover
           < LatticeProb.Graph.exitTime (K n : Set V) X'
         ∧ ∀ i, i ≤ ℓ → uncUsed G r C X' i ⊆ K n} := by
   intro X hX
-  simp only [Set.mem_setOf_eq] at hX
+  simp only [Set.mem_ofPred_eq] at hX
   obtain ⟨t, ht⟩ : ∃ t : ℕ, (uncTime G r C X ℓ : ℕ∞) = t := by
     lift (uncTime G r C X ℓ : ℕ∞) to ℕ using ne_of_lt hX with t
     exact ⟨t, rfl⟩
@@ -65,7 +65,7 @@ theorem measure_uncTime_lt_top (hG : G.Connected)
     have hset : {X : ℕ → V | uncTime G r C X ℓ < (N : ℕ∞)}
         = ⋃ n ∈ Finset.range N, {X : ℕ → V | uncTime G r C X ℓ = (n : ℕ∞)} := by
       ext X
-      simp only [Set.mem_setOf_eq, Set.mem_iUnion, Finset.mem_range]
+      simp only [Set.mem_ofPred_eq, Set.mem_iUnion, Finset.mem_range]
       constructor
       · intro h
         lift (uncTime G r C X ℓ : ℕ∞) to ℕ using ne_of_lt (lt_of_lt_of_le h le_top) with t
@@ -81,7 +81,7 @@ theorem measure_uncTime_lt_top (hG : G.Connected)
     have hset : {X : ℕ → V | (uncTime G r C X ℓ : ℕ∞) < ⊤}
         = ⋃ N : ℕ, {X : ℕ → V | uncTime G r C X ℓ < (N : ℕ∞)} := by
       ext X
-      simp only [Set.mem_setOf_eq, Set.mem_iUnion]
+      simp only [Set.mem_ofPred_eq, Set.mem_iUnion]
       constructor
       · intro h
         lift (uncTime G r C X ℓ : ℕ∞) to ℕ using ne_of_lt (lt_of_lt_of_le h le_top) with t
@@ -95,7 +95,7 @@ theorem measure_uncTime_lt_top (hG : G.Connected)
   have hcompl : {X : ℕ → V | (uncTime G r C X ℓ : ℕ∞) < ⊤}ᶜ
       = {X : ℕ → V | ¬ (uncTime G r C X ℓ : ℕ∞) ≠ ⊤} := by
     ext X
-    simp only [Set.mem_compl_iff, Set.mem_setOf_eq]
+    simp only [Set.mem_compl_iff, Set.mem_ofPred_eq]
     constructor
     · intro h hne
       exact h (lt_top_iff_ne_top.2 hne)
@@ -147,7 +147,7 @@ theorem exists_K_walkEvent2_prob (hG : G.Connected)
       < LatticeProb.Graph.exitTime (Km n : Set V) X
     ∧ ∀ i, i ≤ ℓ → uncUsed G r C X i ⊆ Km n}) := by
     intro a b hab X hX
-    simp only [Set.mem_setOf_eq] at hX ⊢
+    simp only [Set.mem_ofPred_eq] at hX ⊢
     have hexit : LatticeProb.Graph.exitTime (Km a : Set V) X
         ≤ LatticeProb.Graph.exitTime (Km b : Set V) X := by
       refine sInf_le_sInf ?_

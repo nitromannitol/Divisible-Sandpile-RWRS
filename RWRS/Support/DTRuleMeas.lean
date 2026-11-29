@@ -33,12 +33,12 @@ theorem sum_range_eq_sum_ite {M : Type*} [AddCommMonoid M] (f : ℕ → M) (τ N
         subst hτeq
         rw [Finset.sum_range_succ, Finset.sum_range_succ]
         have hlt : N < N + 1 := by omega
-        simp only [if_pos hlt]
+        simp only [ite_eq_left hlt]
         refine congrArg (· + f N) ?_
         refine Finset.sum_congr rfl ?_
         intro x hx
         have hxl : x < N + 1 := (Finset.mem_range.mp hx).trans (by omega)
-        simp only [if_pos hxl]
+        simp only [ite_eq_left hxl]
 
 
 variable {V : Type*} {G : SimpleGraph V} [G.LocallyFinite]
@@ -55,14 +55,14 @@ theorem measurableSet_trapRule_le (r : ℕ) (C : V → Finset V) (K : Finset V) 
   by_cases hkN : N ≤ k
   · have : {ξ : V → ℝ | trapRule G r C K N ε ξ X ≤ k} = Set.univ := by
       ext ξ
-      simp only [Set.mem_setOf_eq, Set.mem_univ, iff_true]
+      simp only [Set.mem_ofPred_eq, Set.mem_univ, iff_true]
       exact le_trans (trapRule_le r C K N ε ξ X) hkN
     rw [this]
     exact MeasurableSet.univ
   · have hsplit : {ξ : V → ℝ | trapRule G r C K N ε ξ X ≤ k}
         = ⋃ m ∈ Finset.range (k + 1), {ξ : V → ℝ | m ∈ ruleSet G r C K N ε ξ X} := by
       ext ξ
-      simp only [Set.mem_setOf_eq, Set.mem_iUnion, Finset.mem_range]
+      simp only [Set.mem_ofPred_eq, Set.mem_iUnion, Finset.mem_range]
       constructor
       · intro hle
         have hmem : trapRule G r C K N ε ξ X ∈ ruleSet G r C K N ε ξ X :=
@@ -77,14 +77,14 @@ theorem measurableSet_trapRule_le (r : ℕ) (C : V → Finset V) (K : Finset V) 
     by_cases h1 : m = N
     · have : {ξ : V → ℝ | m ∈ ruleSet G r C K N ε ξ X} = Set.univ := by
         ext ξ
-        simp only [Set.mem_setOf_eq, Set.mem_univ, iff_true]
+        simp only [Set.mem_ofPred_eq, Set.mem_univ, iff_true]
         exact Or.inl h1
       rw [this]
       exact MeasurableSet.univ
     by_cases h2 : m < N ∧ X m ∉ (K : Set V)
     · have : {ξ : V → ℝ | m ∈ ruleSet G r C K N ε ξ X} = Set.univ := by
         ext ξ
-        simp only [Set.mem_setOf_eq, Set.mem_univ, iff_true]
+        simp only [Set.mem_ofPred_eq, Set.mem_univ, iff_true]
         exact Or.inr ⟨h2.1, Or.inl h2.2⟩
       rw [this]
       exact MeasurableSet.univ
@@ -94,7 +94,7 @@ theorem measurableSet_trapRule_le (r : ℕ) (C : V → Finset V) (K : Finset V) 
       have hset : {ξ : V → ℝ | m ∈ ruleSet G r C K N ε ξ X}
           = trapEvent (C (X m)) ε := by
         ext ξ
-        simp only [Set.mem_setOf_eq, ruleSet]
+        simp only [Set.mem_ofPred_eq, ruleSet]
         constructor
         · rintro (hEq | ⟨hlt, (hX : X m ∉ (K : Set V)) | ⟨i', hi1', hi2', hi3'⟩⟩)
           · exact absurd hEq h1
@@ -106,7 +106,7 @@ theorem measurableSet_trapRule_le (r : ℕ) (C : V → Finset V) (K : Finset V) 
       exact measurableSet_trapEvent _ _
     · have : {ξ : V → ℝ | m ∈ ruleSet G r C K N ε ξ X} = ∅ := by
         ext ξ
-        simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, ruleSet]
+        simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, ruleSet]
         intro hmem
         rcases hmem with hEq | ⟨hlt, (hX : X m ∉ (K : Set V)) | hexi⟩
         · exact h1 hEq
@@ -144,7 +144,7 @@ theorem measurable_payoff_trapRule (r : ℕ) (C : V → Finset V) (K : Finset V)
   have hSetEq : {ξ : V → ℝ | k < trapRule G r C K N ε ξ X}
       = {ξ : V → ℝ | trapRule G r C K N ε ξ X ≤ k}ᶜ := by
     ext ξ
-    simp only [Set.mem_setOf_eq, Set.mem_compl_iff, not_le]
+    simp only [Set.mem_ofPred_eq, Set.mem_compl_iff, not_le]
   have hS : MeasurableSet {ξ : V → ℝ | k < trapRule G r C K N ε ξ X} := by
     rw [hSetEq]
     exact (measurableSet_trapRule_le r C K N ε X k).compl
@@ -179,7 +179,7 @@ theorem measurable_trapRule (r : ℕ) (C : V → Finset V) (K : Finset V) (N : �
       have : {ξ : V → ℝ | trapRule G r C K N ε ξ X = 0}
           = {ξ : V → ℝ | trapRule G r C K N ε ξ X ≤ 0} := by
         ext ξ
-        simp only [Set.mem_setOf_eq]
+        simp only [Set.mem_ofPred_eq]
         constructor
         · intro h; exact Nat.le_zero.mpr h
         · intro h; exact Nat.le_antisymm h (Nat.zero_le _)
@@ -191,7 +191,7 @@ theorem measurable_trapRule (r : ℕ) (C : V → Finset V) (K : Finset V) (N : �
           = {ξ : V → ℝ | trapRule G r C K N ε ξ X ≤ n + 1}
               ∩ {ξ : V → ℝ | trapRule G r C K N ε ξ X ≤ n}ᶜ := by
         ext ξ
-        simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_compl_iff, not_le]
+        simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_compl_iff, not_le]
         omega
       rw [this]
       exact (measurableSet_trapRule_le r C K N ε X (n + 1)).inter
@@ -209,7 +209,7 @@ theorem measurable_rulePosition (r : ℕ) (C : V → Finset V) (K : Finset V) (N
   have hset : {ξ : V → ℝ | X (trapRule G r C K N ε ξ X) = v}
       = ⋃ (n : ℕ), {ξ : V → ℝ | X n = v} ∩ {ξ : V → ℝ | trapRule G r C K N ε ξ X = n} := by
     ext ξ
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_inter_iff]
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_inter_iff]
     constructor
     · intro h; exact ⟨trapRule G r C K N ε ξ X, h, rfl⟩
     · rintro ⟨n, hn, hτ⟩; exact hτ ▸ hn
@@ -237,7 +237,7 @@ theorem measurable_trapPotential_rule (r : ℕ) (C : V → Finset V) (K : Finset
     have hset : {ξ : V → ℝ | X (trapRule G r C K N ε ξ X) = v}
         = ⋃ (n : ℕ), {ξ : V → ℝ | X n = v} ∩ {ξ : V → ℝ | trapRule G r C K N ε ξ X = n} := by
       ext ξ
-      simp only [Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_inter_iff]
+      simp only [Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_inter_iff]
       constructor
       · intro h; exact ⟨trapRule G r C K N ε ξ X, h, rfl⟩
       · rintro ⟨n, hn, hτ⟩; exact hτ ▸ hn

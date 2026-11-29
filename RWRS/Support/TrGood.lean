@@ -163,7 +163,7 @@ theorem measure_all_lt_le {V : Type*} (ν : Measure ℝ) [IsProbabilityMeasure �
     (hθ : θ ≤ (S.card : ℝ) * c ^ (-q)) :
     iidLaw V ν {Y : V → ℝ | ∀ v ∈ S, Y v < c} ≤ ENNReal.ofReal (Real.exp (-θ)) := by
   classical
-  haveI : IsProbabilityMeasure (iidLaw V ν) := by rw [iidLaw]; infer_instance
+  have : IsProbabilityMeasure (iidLaw V ν) := by rw [iidLaw]; infer_instance
   rw [measure_forall_lt]
   rcases le_or_gt 1 c with hc1 | hc1
   · have hcpos : (0 : ℝ) < c := by linarith

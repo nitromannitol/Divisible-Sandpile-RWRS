@@ -53,9 +53,9 @@ theorem RWRS.Frozen.stabilization [Infinite V] [MeasurableSpace V]
 -- FROZEN-STATEMENT-END
 := by
   classical
-  haveI := hν
-  haveI : Countable V := RWRS.Support.countable_of_connected hG
-  haveI : DecidableEq V := Classical.decEq V
+  have := hν
+  have : Countable V := RWRS.Support.countable_of_connected hG
+  have : DecidableEq V := Classical.decEq V
   have hdeg : ∀ v : V, 1 ≤ G.degree v := fun v => RWRS.Support.degree_pos_of_connected hG v
   have hd1 : 1 ≤ d := le_trans (hdeg (Classical.arbitrary V)) (hd _)
   have hHK : RWRS.External.HeatKernelBoundedDegree G :=

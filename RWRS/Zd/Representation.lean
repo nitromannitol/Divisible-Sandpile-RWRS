@@ -141,7 +141,7 @@ theorem stopValues_eq [NeZero d]
 /-- The statement the parking formalization quotes as `lem:stopping`. -/
 theorem parkingStopping (d : ℕ) (hd : 1 ≤ d) (η : Site d → ℝ) (n : ℕ) (x : Site d) :
     IsLUB (zdStopValues η n x) (zdOdometer η n x) := by
-  haveI : NeZero d := ⟨by omega⟩
+  have : NeZero d := ⟨by omega⟩
   rw [← stopValues_eq, ← zdOdometer_eq]
   exact (RWRS.Frozen.randomWalkRepresentation (latticeConnected d) (config η) n x).1
 
@@ -150,7 +150,7 @@ theorem sandpileOptimalStopping (d : ℕ) (hd : 1 ≤ d) (ζ : Site d → ℝ) (
     zdOdometer ζ n x = zdStoppingValue ζ n x ∧
       zdStoppingValue ζ n x
         = ∫ X, sceneryPartialSum ζ (zdOptimalStop ζ n X) X ∂(siteWalkLaw d x) := by
-  haveI : NeZero d := ⟨by omega⟩
+  have : NeZero d := ⟨by omega⟩
   have hval : ∀ (m : ℕ) (z : Site d),
       zdStoppingValue ζ m z = RWRS.value (lattice d) (RWRS.excess (config ζ)) m z := by
     intro m z
@@ -161,7 +161,7 @@ theorem sandpileOptimalStopping (d : ℕ) (hd : 1 ≤ d) (ζ : Site d → ℝ) (
     rw [zdOptimalStop, RWRS.optimalStop]
     congr 1
     ext k
-    simp only [Set.mem_setOf_eq, hval]
+    simp only [Set.mem_ofPred_eq, hval]
   have hrep := RWRS.Frozen.randomWalkRepresentation (latticeConnected d) (config ζ) n x
   have hsup : RWRS.value (lattice d) (RWRS.excess (config ζ)) n x
       = RWRS.odometer (lattice d) (config ζ) n x :=

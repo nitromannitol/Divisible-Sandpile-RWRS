@@ -46,7 +46,7 @@ theorem RWRS.Frozen.dyadic [Infinite V] [MeasurableSpace V] [MeasurableSingleton
           ∂(RWRS.jointLaw G ν x)
 -- FROZEN-STATEMENT-END
 := by
-  haveI := RWRS.Support.countable_of_connected hG
+  have := RWRS.Support.countable_of_connected hG
   have hq0 : (0 : ℝ) < q := lt_of_lt_of_le zero_lt_one hq
   have hpt : ∀ z : (V → ℝ) × (ℕ → V),
       RWRS.supPayoff G z.1 z.2 ^ q

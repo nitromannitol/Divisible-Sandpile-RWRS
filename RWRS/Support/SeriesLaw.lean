@@ -29,18 +29,18 @@ theorem killedHeat_le_heat (C : Set V) :
   | zero =>
       intro x y
       by_cases hx : x ∈ C
-      · simp only [RWRS.killedHeat, RWRS.heat, if_pos hx]
+      · simp only [RWRS.killedHeat, RWRS.heat, ite_eq_left hx]
         exact le_refl _
-      · simp only [RWRS.killedHeat, RWRS.heat, if_neg hx]
+      · simp only [RWRS.killedHeat, RWRS.heat, ite_eq_right hx]
         split <;> norm_num
   | succ k ih =>
       intro x y
       by_cases hx : x ∈ C
-      · simp only [RWRS.killedHeat, RWRS.heat, if_pos hx]
+      · simp only [RWRS.killedHeat, RWRS.heat, ite_eq_left hx]
         refine div_le_div_of_nonneg_right ?_ ?_ |>.trans_eq rfl
         · exact Finset.sum_le_sum fun z _ => ih z y
         · exact Nat.cast_nonneg _
-      · simp only [RWRS.killedHeat, if_neg hx]
+      · simp only [RWRS.killedHeat, ite_eq_right hx]
         exact RWRS.Support.heat_nonneg (k + 1) x y
 
 /-- The killed Green function is dominated by the Green function, summing
@@ -109,14 +109,14 @@ theorem nashWilliams_upto (hG : G.Connected) (C : Finset V) {o q : V} (ho : o �
     rw [netLaplacian_unitCond]
     by_cases hxo : x = o
     · subst hxo
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       exact laplacian_killedGreenReal_source hG C ho hq
-    · rw [if_neg hxo, neg_zero]
+    · rw [ite_eq_right hxo, neg_zero]
       exact harmonic_killedGreenReal hG C ho hq (by exact_mod_cast hUC k hk hx) hxo
   have hmain := nashWilliams_le_effRes hG C ho hq (Finset.range L) (fun k => cutPairs G (U k))
     (fun k hk => cutPairs_subset_pairs (hUC k (Finset.mem_range.1 hk))) hdisj
     (fun k _ p hp => by
-      rw [unitCond, if_pos (mem_cutPairs.mp hp).2.2]
+      rw [unitCond, ite_eq_left (mem_cutPairs.mp hp).2.2]
       norm_num) hcut
   refine le_trans (le_of_eq ?_) hmain
   exact Finset.sum_congr rfl fun k _ => by rw [sum_unitCond_cutPairs]

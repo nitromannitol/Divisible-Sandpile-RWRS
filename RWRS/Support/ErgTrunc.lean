@@ -97,7 +97,7 @@ truncated mark law. -/
 theorem markIid_map_truncMarks (Q : Measure (RWRS.Net 0)) [IsProbabilityMeasure Q]
     (ν : Measure ℝ) [IsProbabilityMeasure ν] (M : ℝ) :
     (RWRS.markIid Q ν).map (truncMarks M) = RWRS.markIid Q (ν.map (fun z => min z M)) := by
-  haveI := instIsProbabilityMeasureIidLaw (V := ℕ) ν
+  have := instIsProbabilityMeasureIidLaw (V := ℕ) ν
   have hg : Measurable fun (ξ : ℕ → ℝ) (i : ℕ) => min (ξ i) M :=
     Measurable.of_eval fun i => (measurable_pi_apply i).min measurable_const
   rw [markIid_eq_map, markIid_eq_map, Measure.map_map (measurable_truncMarks M) measurable_markMap]

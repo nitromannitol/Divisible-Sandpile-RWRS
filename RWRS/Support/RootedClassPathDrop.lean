@@ -46,8 +46,8 @@ theorem map_rootedClassPathDrop_prefix (μ : Measure (ℕ → RootedBallClass))
       μ.map (fun x => (frestrictLe (n + k) x, x (n + k + 1)))) :
     (μ.map (rootedClassPathDrop n)).map (frestrictLe k) ⊗ₘ rootedClassPathStep k =
       (μ.map (rootedClassPathDrop n)).map (fun x => (frestrictLe k x, x (k + 1))) := by
-  haveI : IsProbabilityMeasure (μ.map (frestrictLe (n + k))) :=
-    Measure.isProbabilityMeasure_map (measurable_frestrictLe (n + k)).aemeasurable
+  have : IsProbabilityMeasure (μ.map (frestrictLe (n + k))) :=
+    inferInstance
   have h := map_compProd_comap (μ.map (frestrictLe (n + k)))
     (rootedClassPathStep k) (rootedClassPrefixDrop n k) (measurable_rootedClassPrefixDrop n k)
   rw [← rootedClassPathStep_add_eq_comap, hforward] at h

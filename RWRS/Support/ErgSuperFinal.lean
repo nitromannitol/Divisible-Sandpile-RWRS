@@ -54,7 +54,7 @@ theorem integral_id_le_one_of_bddAbove
     (hstab : ∀ᵐ N ∂(RWRS.markIid Q ν),
       RWRS.Stabilizes (RWRS.netGraph N) (RWRS.netConfig N)) :
     ∫ z, z ∂ν ≤ 1 := by
-  haveI hP : IsProbabilityMeasure (RWRS.markIid Q ν) := isProbabilityMeasure_markIid Q ν
+  have hP : IsProbabilityMeasure (RWRS.markIid Q ν) := isProbabilityMeasure_markIid Q ν
   have hgoodP : ∀ᵐ N ∂(RWRS.markIid Q ν), RWRS.NetGood N := ae_netGood_markIid Q ν hgood
   have hstatP : RWRS.IsStationaryNet (RWRS.markIid Q ν) :=
     RWRS.Frozen.iidStationary Q inferInstance ν inferInstance hstat
@@ -123,7 +123,7 @@ theorem integral_id_le_one_of_ae_stabilizes
     (hstab : ∀ᵐ N ∂(RWRS.markIid Q ν),
       RWRS.Stabilizes (RWRS.netGraph N) (RWRS.netConfig N)) :
     ∫ z, z ∂ν ≤ 1 := by
-  haveI hP : IsProbabilityMeasure (RWRS.markIid Q ν) := isProbabilityMeasure_markIid Q ν
+  have hP : IsProbabilityMeasure (RWRS.markIid Q ν) := isProbabilityMeasure_markIid Q ν
   have hgoodP : ∀ᵐ N ∂(RWRS.markIid Q ν), RWRS.NetGood N := ae_netGood_markIid Q ν hgood
   have hν1 : Integrable (fun z : ℝ => z) ν :=
     integrable_id_of_integrable_netWeightedMass Q hgood ν hint
@@ -132,7 +132,7 @@ theorem integral_id_le_one_of_ae_stabilizes
     intro M hM
     have hmeas : Measurable fun z : ℝ => min z M := measurable_id.min measurable_const
     set νM : Measure ℝ := ν.map fun z => min z M with hνM
-    haveI : IsProbabilityMeasure νM := Measure.isProbabilityMeasure_map hmeas.aemeasurable
+    have : IsProbabilityMeasure νM := inferInstance
     have habs : ∀ z : ℝ, |min z M| ≤ |z| := by
       intro z
       rcases le_total z M with h | h

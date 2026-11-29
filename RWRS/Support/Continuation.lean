@@ -109,7 +109,7 @@ theorem ofReal_valueExit_le_odometerLimit [Infinite V] (hG : G.Connected)
         have h2 : ((τN N X : ℕ) : ℝ)
             ≤ (((LatticeProb.Graph.exitTime (K : Set V) X).toNat : ℕ) : ℝ) := by
           have : (τN N X : ℕ∞) ≤ ((LatticeProb.Graph.exitTime (K : Set V) X).toNat : ℕ∞) := by
-            rw [ENat.coe_toNat hX]
+            rw [ENat.natCast_toNat hX]
             exact hτNexit N X
           exact_mod_cast this
         have h3 : (0 : ℝ) ≤ stepBound G ξ K := stepBound_nonneg ξ K
@@ -196,7 +196,7 @@ theorem exitTrunc_cons {D : Set V} {x : V} (hx : x ∈ D) (n : ℕ) (X : ℕ →
   · have hX : X ∈ stayIn D n := by
       intro j hj
       exact h (j + 1) (by omega)
-    rw [exitTrunc, if_pos h, exitTrunc, if_pos hX]
+    rw [exitTrunc, ite_eq_left h, exitTrunc, ite_eq_left hX]
   · have hX : X ∉ stayIn D n := by
       intro hc
       refine h fun j hj => ?_
@@ -260,7 +260,7 @@ theorem integral_continuation_trunc_le (hdeg : ∀ v : V, 0 < G.degree v) (ξ : 
       have hzero : ∀ X : ℕ → V, exitTrunc (D : Set V) 0 X = 0 := by
         intro X
         by_cases h : X ∈ stayIn (D : Set V) 0
-        · rw [exitTrunc, if_pos h]
+        · rw [exitTrunc, ite_eq_left h]
         · rw [exitTrunc_of_notMem h]
           have h0 : X 0 ∉ (D : Set V) := fun hc => h fun j hj => by
             rw [Nat.le_zero.mp hj]; exact hc

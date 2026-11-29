@@ -107,7 +107,7 @@ conditioning event keeps the marks i.i.d. with their original law. -/
 theorem markIid_restrict (Q : Measure (RWRS.Net 0)) [IsProbabilityMeasure Q]
     (ν : Measure ℝ) [IsProbabilityMeasure ν] {E : Set (RWRS.Net 0)} (hE : MeasurableSet E) :
     (RWRS.markIid Q ν).restrict (RWRS.forgetMarks ⁻¹' E) = RWRS.markIid (Q.restrict E) ν := by
-  haveI := instIsProbabilityMeasureIidLaw (V := ℕ) ν
+  have := instIsProbabilityMeasureIidLaw (V := ℕ) ν
   rw [markIid_eq_map, markIid_eq_map,
     Measure.restrict_map measurable_markMap (measurable_forgetMarks hE)]
   congr 1
@@ -119,8 +119,9 @@ theorem markIid_restrict (Q : Measure (RWRS.Net 0)) [IsProbabilityMeasure Q]
 /-- The i.i.d. marking is homogeneous in the law of the rooted graph. -/
 theorem markIid_smul (Q : Measure (RWRS.Net 0)) (ν : Measure ℝ) [IsProbabilityMeasure ν]
     (c : ℝ≥0∞) : RWRS.markIid (c • Q) ν = c • RWRS.markIid Q ν := by
-  haveI := instIsProbabilityMeasureIidLaw (V := ℕ) ν
-  rw [markIid_eq_map, markIid_eq_map, Measure.prod_smul_left, Measure.map_smul]
+  have := instIsProbabilityMeasureIidLaw (V := ℕ) ν
+  rw [markIid_eq_map, markIid_eq_map, Measure.prod_smul_left,
+    Measure.map_smul _ measurable_markMap.aemeasurable]
 
 /-- A stationary law restricted to a rerooting-invariant event is stationary.
 This is the step of `rwrs.tex:347` at which rerooting invariance of the
@@ -184,7 +185,7 @@ theorem exists_graph_event_of_zeroOne (Q : Measure (RWRS.Net 0)) [IsProbabilityM
       RWRS.markIid Q ν (A ∩ RWRS.forgetMarks ⁻¹' B)
         = RWRS.markIid Q ν (RWRS.forgetMarks ⁻¹' B) ∧
       RWRS.markIid Q ν (A ∩ (RWRS.forgetMarks ⁻¹' B)ᶜ) = 0 := by
-  haveI : IsProbabilityMeasure (RWRS.markIid Q ν) := isProbabilityMeasure_markIid Q ν
+  have : IsProbabilityMeasure (RWRS.markIid Q ν) := isProbabilityMeasure_markIid Q ν
   set P := RWRS.markIid Q ν with hP
   set S := {M : RWRS.Net 1 |
     (P[A.indicator (fun _ => (1 : ℝ)) | RWRS.graphInvariantSigma 1]) M = 1} with hS

@@ -56,7 +56,7 @@ theorem RWRS.Frozen.finiteVolume [Infinite V] [MeasurableSpace V]
 -- FROZEN-STATEMENT-END
 := by
   classical
-  haveI : Countable V := RWRS.Support.countable_of_connected hG
+  have : Countable V := RWRS.Support.countable_of_connected hG
   have hdeg : ∀ v : V, 0 < G.degree v := by
     intro v
     rw [SimpleGraph.degree_pos_iff_exists_adj]

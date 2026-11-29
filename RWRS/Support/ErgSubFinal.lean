@@ -51,7 +51,7 @@ theorem one_le_integral_id_of_ae_not_stabilizes
     (hns : ∀ᵐ N ∂(RWRS.markIid Q ν),
       ¬ RWRS.Stabilizes (RWRS.netGraph N) (RWRS.netConfig N)) :
     1 ≤ ∫ z, z ∂ν := by
-  haveI hP : IsProbabilityMeasure (RWRS.markIid Q ν) := isProbabilityMeasure_markIid Q ν
+  have hP : IsProbabilityMeasure (RWRS.markIid Q ν) := isProbabilityMeasure_markIid Q ν
   have hgoodP : ∀ᵐ N ∂(RWRS.markIid Q ν), RWRS.NetGood N := ae_netGood_markIid Q ν hgood
   have hstatP : RWRS.IsStationaryNet (RWRS.markIid Q ν) :=
     RWRS.Frozen.iidStationary Q inferInstance ν inferInstance hstat

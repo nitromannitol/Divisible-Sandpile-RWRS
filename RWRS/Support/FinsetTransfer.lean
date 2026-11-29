@@ -32,10 +32,10 @@ theorem iidLaw_map_equiv (S : Set V) (ν : Measure ℝ) [IsProbabilityMeasure ν
     rw [← h1, Measure.map_map (MeasurableEquiv.measurable _) (MeasurableEquiv.measurable _)]
     simp
   have hfac : (fun ξ : V → ℝ => fun j : Fin n => ξ ((e j : S) : V))
-      = (MeasurableEquiv.piCongrLeft (fun _ : S => ℝ) e).symm ∘ (S.restrict) := by
+      = (MeasurableEquiv.piCongrLeft (fun _ : S => ℝ) e).symm ∘ (S.domRestrict) := by
     funext ξ
     funext j
-    simp [MeasurableEquiv.piCongrLeft, Set.restrict]
+    simp [MeasurableEquiv.piCongrLeft, Set.domRestrict]
   rw [hfac, ← h3, ← iidLaw_restrict S ν]
   exact (Measure.map_map (MeasurableEquiv.measurable _) (Set.measurable_restrict S)).symm
 

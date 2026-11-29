@@ -27,7 +27,7 @@ theorem measurableSet_stabilizesNet :
       = ⋂ v : ℕ, {M : RWRS.Net 1 |
           RWRS.odometerLimit (RWRS.netGraph M) (RWRS.netConfig M) v ≠ ⊤} := by
     ext M
-    simp only [Set.mem_setOf_eq, Set.mem_iInter]
+    simp only [Set.mem_ofPred_eq, Set.mem_iInter]
     rfl
   rw [heq]
   exact MeasurableSet.iInter fun v => (measurable_odometerLimitNet v)

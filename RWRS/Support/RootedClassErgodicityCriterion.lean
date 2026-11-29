@@ -28,7 +28,7 @@ theorem classInvariant_zero_or_one_of_path_averages (ν : Measure RootedBallClas
   apply LatticeProb.measure_zero_or_one_of_inter_eq_mul ν hgen hpi hD.1
   intro A hA
   let P := rootedClassPathLaw ν
-  haveI : IsProbabilityMeasure P := isProbabilityMeasure_rootedClassPathLaw ν
+  have : IsProbabilityMeasure P := isProbabilityMeasure_rootedClassPathLaw ν
   let T := rootedClassPathTailEvent D
   let A₀ : Set (ℕ → RootedBallClass) := (fun x => x 0) ⁻¹' A
   let D₀ : Set (ℕ → RootedBallClass) := (fun x => x 0) ⁻¹' D

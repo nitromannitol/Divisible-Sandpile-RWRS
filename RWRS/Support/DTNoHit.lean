@@ -21,7 +21,7 @@ theorem noHitEvent_succ (C : ℕ → Finset V) (ε : ℝ) (ℓ : ℕ) :
       = {ξ : V → ℝ | ∀ i < ℓ, ξ ∉ trapEvent (C i) ε}
         ∩ (trapEvent (C ℓ) ε)ᶜ := by
   ext ξ
-  simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_compl_iff]
+  simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_compl_iff]
   constructor
   · intro h
     exact ⟨fun i hi => h i (by omega), fun htrap => h ℓ (by omega) htrap⟩
@@ -150,11 +150,11 @@ theorem indicator_sum_hitEvent_add_noHit (C : ℕ → Finset V) (ε : ℝ) (ℓ 
           = if i = i₀ then (1 : ℝ) else 0 := by
       intro i hi
       rcases eq_or_ne i i₀ with rfl | hne
-      · rw [if_pos rfl]
+      · rw [ite_eq_left rfl]
         exact Set.indicator_of_mem
           (Set.mem_inter hi₀trap
             (Set.mem_setOf.2 fun j hj => hmin j hj)) _
-      · rw [if_neg hne]
+      · rw [ite_eq_right hne]
         by_cases hlt : i < i₀
         · exact Set.indicator_of_notMem (fun h => hmin i hlt h.1) _
         · exact Set.indicator_of_notMem (fun h => h.2 i₀ (by omega) hi₀trap) _
@@ -162,7 +162,7 @@ theorem indicator_sum_hitEvent_add_noHit (C : ℕ → Finset V) (ε : ℝ) (ℓ 
     rw [Finset.sum_ite_eq' (Finset.range (ℓ + 1)) i₀ (fun _ => (1 : ℝ))]
     have hnohit : ξ ∉ {ξ' : V → ℝ | ∀ i < ℓ + 1, ξ' ∉ trapEvent (C i) ε} :=
       fun h => h i₀ (Finset.mem_range.1 hi₀lt) hi₀trap
-    rw [Set.indicator_of_notMem hnohit, if_pos hi₀lt]
+    rw [Set.indicator_of_notMem hnohit, ite_eq_left hi₀lt]
     ring
   · push Not at hex
     have hzero : ∀ i ∈ Finset.range (ℓ + 1),

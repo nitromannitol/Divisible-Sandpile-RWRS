@@ -31,8 +31,8 @@ theorem RWRS.Frozen.ergodicMarked
     RWRS.IsStationaryNet (RWRS.markIid Q ν) ∧ RWRS.IsErgodicNet (RWRS.markIid Q ν)
 -- FROZEN-STATEMENT-END
 := by
-  haveI := hQ
-  haveI := hν
+  have := hQ
+  have := hν
   refine ⟨RWRS.Frozen.iidStationary Q hQ ν hν hstat, ?_⟩
   intro A hAsig
   obtain ⟨hA, hiso, hre⟩ := hAsig

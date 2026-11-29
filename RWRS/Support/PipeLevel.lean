@@ -161,7 +161,7 @@ theorem flowEnergyOn_pipe_le_aux (hB : 1 ≤ B) (hL : ∀ j, 1 ≤ j → 1 ≤ L
           = pipeFlowAmb B L (x : List (Fin B) × ℕ) (y : List (Fin B) × ℕ) ^ 2 := by
       intro y hy
       have hadj : (pipeSub B L).Adj x y := (SimpleGraph.mem_neighborFinset _ _ _).1 hy
-      rw [LatticeProb.Network.unitCond, if_pos hadj, div_one, pipeFlow]
+      rw [LatticeProb.Network.unitCond, ite_eq_left hadj, div_one, pipeFlow]
     rw [Finset.sum_congr rfl hone]
     exact sum_neighborFinset_pipeSub x
       (fun y => pipeFlowAmb B L (x : List (Fin B) × ℕ) y ^ 2)

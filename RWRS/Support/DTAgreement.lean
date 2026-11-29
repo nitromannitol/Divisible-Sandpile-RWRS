@@ -80,7 +80,7 @@ theorem stageState_eq_uncStageState (r : ℕ) (C : V → Finset V) (K : Finset V
       by_contra hno
       have htop : uncTime G r C X (i + 1) = ⊤ := by
         simp only [uncTime, uncStageState, uncStageStep, uncUsed] at hne' hno ⊢
-        rw [if_neg hne', dif_neg hno]
+        rw [ite_eq_right hne', dite_eq_right hno]
       exact hne htop
     have hstep := uncTime_succ_of_ex G r C X i hne' hex
     rw [hstep.1] at hltN
@@ -99,7 +99,7 @@ theorem stageState_eq_uncStageState (r : ℕ) (C : V → Finset V) (K : Finset V
       rw [hprev]
       simp only [stageStep]
       rw [hsInf]
-    have hcoe : ((Nat.find hex : ℕ∞).toNat) = Nat.find hex := ENat.toNat_coe (Nat.find hex)
+    have hcoe : ((Nat.find hex : ℕ∞).toNat) = Nat.find hex := ENat.toNat_natCast (Nat.find hex)
     rw [hss, hstep.2]
     rw [hstep.1]
     exact Prod.ext hcoe.symm rfl

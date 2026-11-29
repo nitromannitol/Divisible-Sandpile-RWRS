@@ -51,7 +51,7 @@ instance isProbabilityMeasure_unitInterval :
 /-- `paretoLaw q` is a probability measure, as the pushforward of the unit-interval law under
 a measurable map. -/
 instance isProbabilityMeasure_paretoLaw (q : ℝ) : IsProbabilityMeasure (paretoLaw q) :=
-  Measure.isProbabilityMeasure_map (measurable_rpow_const _).aemeasurable
+  (Measure.isProbabilityMeasure_map_iff (measurable_rpow_const _).aemeasurable).2 inferInstance
 
 /-- Unfolds `paretoLaw q` as the pushforward of `volume` on `Ioc 0 1` along
 `u ↦ u ^ (-(1 / q))`. -/
@@ -72,7 +72,7 @@ theorem isPareto_paretoLaw {q : ℝ} (hq : 0 < q) : RWRS.IsPareto (paretoLaw q) 
   have hset : (fun u : ℝ => u ^ (-(1 / q))) ⁻¹' {z : ℝ | t ≤ z} ∩ Set.Ioc (0 : ℝ) 1
       = Set.Ioc (0 : ℝ) (t ^ (-q)) := by
     ext u
-    simp only [Set.mem_inter_iff, Set.mem_preimage, Set.mem_setOf_eq, Set.mem_Ioc]
+    simp only [Set.mem_inter_iff, Set.mem_preimage, Set.mem_ofPred_eq, Set.mem_Ioc]
     constructor
     · rintro ⟨hle, hu0, -⟩
       exact ⟨hu0, (pareto_le_iff hq hu0 ht0).1 hle⟩
@@ -166,7 +166,7 @@ noncomputable def shiftedParetoLaw (q μ : ℝ) : Measure ℝ :=
 `paretoLaw q`. -/
 instance isProbabilityMeasure_shiftedParetoLaw (q μ : ℝ) :
     IsProbabilityMeasure (shiftedParetoLaw q μ) :=
-  Measure.isProbabilityMeasure_map (measurable_id.add_const _).aemeasurable
+  (Measure.isProbabilityMeasure_map_iff (measurable_id.add_const _).aemeasurable).2 inferInstance
 
 /-- **The shifted Pareto law is bounded from below, has mean `μ`, and has a
 finite `p`-th centred moment for every `p < q`.** -/

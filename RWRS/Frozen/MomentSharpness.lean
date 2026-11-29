@@ -48,5 +48,5 @@ theorem RWRS.Frozen.momentSharpness [Infinite V] (hG : G.Connected) (o : V)
     (∫⁻ σ, RWRS.odometerLimit G σ o ∂(RWRS.iidLaw V ν)) = ⊤
 -- FROZEN-STATEMENT-END
 := by
-  haveI := hν
+  have := hν
   exact RWRS.Support.momentSharpness_aux hG o hα hA1 hdw ha hA2 hdf hcv hA3 hmean hmom

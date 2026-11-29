@@ -23,7 +23,7 @@ theorem integral_abs_weighted_le {ν : Measure ℝ} [IsProbabilityMeasure ν]
     (hint : Integrable f ν) :
     ∫ ξ, |∑ v ∈ S, w v * f (ξ v)| ∂(RWRS.iidLaw V ν)
       ≤ (∑ v ∈ S, w v) * ∫ z, |f z| ∂ν := by
-  haveI : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
+  have : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
   have hcoord : ∀ v : V, Integrable (fun ξ : V → ℝ => w v * f (ξ v)) (RWRS.iidLaw V ν) :=
     fun v => (integrable_coord ν v hint).const_mul (w v)
   calc ∫ ξ, |∑ v ∈ S, w v * f (ξ v)| ∂(RWRS.iidLaw V ν)

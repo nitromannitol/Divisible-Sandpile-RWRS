@@ -55,8 +55,8 @@ theorem RWRS.Frozen.optimalStopping [Infinite V] [MeasurableSpace V]
 -- FROZEN-STATEMENT-END
 := by
   classical
-  haveI := hν
-  haveI : Countable V := RWRS.Support.countable_of_connected hG
+  have := hν
+  have : Countable V := RWRS.Support.countable_of_connected hG
   have hHK : RWRS.External.HeatKernelBoundedDegree G :=
     RWRS.External.heatKernelBoundedDegree_of_connected hG
   have hdeg : ∀ v : V, 0 < G.degree v := fun v => RWRS.Support.degree_pos hG v

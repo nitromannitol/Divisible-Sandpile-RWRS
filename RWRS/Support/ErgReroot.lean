@@ -255,14 +255,14 @@ theorem tendsto_rerootIter_closedBall {N : RWRS.Net m} (hN : RWRS.NetGood N)
           ≤ ∑ v ∈ F, (if RWRS.netRoot M = v then (1 : ℝ≥0∞) else 0) := by
       intro M
       by_cases hM : RWRS.netRoot M ∈ RWRS.closedBall (RWRS.netGraph N) (RWRS.netRoot N) k
-      · rw [if_pos hM]
+      · rw [ite_eq_left hM]
         have hmem : RWRS.netRoot M ∈ F := by
           simpa [hF, Set.Finite.mem_toFinset] using hM
         refine le_trans (le_of_eq ?_)
           (Finset.single_le_sum (f := fun v => if RWRS.netRoot M = v then (1 : ℝ≥0∞) else 0)
             (fun v _ => by positivity) hmem)
         simp
-      · rw [if_neg hM]; exact bot_le
+      · rw [ite_eq_right hM]; exact bot_le
     refine le_trans (rerootIter_mono n hpt N) ?_
     rw [rerootIter_finsetSum F n (fun v M => if RWRS.netRoot M = v then (1 : ℝ≥0∞) else 0) N]
     exact le_of_eq (Finset.sum_congr rfl fun v _ => rerootIter_rootIndicator v n N hN)

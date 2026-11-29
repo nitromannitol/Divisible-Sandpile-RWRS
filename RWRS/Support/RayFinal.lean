@@ -71,7 +71,7 @@ theorem sum_rayComb_eq (hB : 2 ≤ B) (hL2 : ∀ j, 1 ≤ j → 2 ≤ L j) (hs :
         = RWRS.combVoltage B L true (m k) ω (z : List (Fin B) × ℕ)
             * (rayPullFun B L m s k Y (z : List (Fin B) × ℕ) - b) := by
     intro z _
-    rw [ray_eq_combVoltage hB hL2 hs hω hmk hsk z, rayPullFun, dif_pos z.2]
+    rw [ray_eq_combVoltage hB hL2 hs hω hmk hsk z, rayPullFun, dite_eq_left z.2]
   rw [Finset.sum_congr rfl hterm]
   have himg : ∑ z ∈ combGadget B L (m k) ω,
       RWRS.combVoltage B L true (m k) ω (z : List (Fin B) × ℕ)
@@ -211,7 +211,7 @@ theorem odometerLimit_ray_top (hB : 2 ≤ B) (hL2 : ∀ j, 1 ≤ j → 2 ≤ L j
     RWRS.odometerLimit (rayGraph B L m s) (fun x => Y x - b + 1) (rayPt B L m 0) = ⊤ := by
   classical
   have hL : ∀ j, 1 ≤ j → 1 ≤ L j := one_le_of_two_le hL2
-  haveI : Infinite (RayV B L m) := infinite_rayV
+  have : Infinite (RayV B L m) := infinite_rayV
   have hG : (rayGraph B L m s).Connected := rayGraph_connected hL
   refine eq_top_of_forall_ofReal_le fun M => ?_
   obtain ⟨k, hk, hkM⟩ := hgood.exists_gt (max 1 (⌈M + b * C_G⌉₊ + ⌈b * C_G⌉₊))
@@ -225,7 +225,7 @@ theorem odometerLimit_ray_top (hB : 2 ≤ B) (hL2 : ∀ j, 1 ≤ j → 2 ≤ L j
   rw [Finset.mem_subtype] at hz
   obtain ⟨hw, h1, h2⟩ := firstHalf_of_mem hz
   have hpull : rayPullFun B L m s k Y (z : List (Fin B) × ℕ) = Y x := by
-    rw [rayPullFun, dif_pos z.2, ← hzx]
+    rw [rayPullFun, dite_eq_left z.2, ← hzx]
   have hvmem : (z : List (Fin B) × ℕ)
       ∈ RWRS.combFirstHalf B L (m k) (z : List (Fin B) × ℕ).1 := ⟨rfl, h1, h2⟩
   have hmain := sum_recSet_ge hB hL2 hs hd2 hCG hsep hVG hloc (k := k)

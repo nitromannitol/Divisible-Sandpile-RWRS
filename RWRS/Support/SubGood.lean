@@ -88,7 +88,7 @@ theorem meas_fluctOn_ge_good [IsProbabilityMeasure ν] {p c Cp : ℝ} (n : ℕ)
   have hset : {ξ : V → ℝ | t ≤ |fluctOn G ξ m a b X|}
       = {ξ : V → ℝ | t ≤ |∑ v ∈ walkSites a b X, incWeight G a b X v * (ξ v - m)|} := by
     ext ξ
-    simp only [Set.mem_setOf_eq, fluctOn_eq_sum_sites]
+    simp only [Set.mem_ofPred_eq, fluctOn_eq_sum_sites]
   have hmain := meas_weighted_sum_ge_gaussian_le hFN (walkSites a b X) (incWeight G a b X)
     hf hfint hsq hf0 hfp hc Bb hvar t ht
   rw [hset]

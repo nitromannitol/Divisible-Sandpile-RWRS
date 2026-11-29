@@ -51,7 +51,7 @@ theorem measurableSet_neighborFinset_eq {m : ℕ} (r : ℕ) (S : Finset ℕ) :
   have hset : {N : Net m | (netGraph N).neighborFinset r = S}
       = ⋂ j : ℕ, {N : Net m | ((netGraph N).Adj r j ↔ j ∈ S)} := by
     ext N
-    simp only [Set.mem_setOf_eq, Set.mem_iInter]
+    simp only [Set.mem_ofPred_eq, Set.mem_iInter]
     constructor
     · intro h j
       rw [← SimpleGraph.mem_neighborFinset, h]
@@ -150,7 +150,7 @@ theorem measurable_netTopple (k : ℕ) : Measurable fun N : Net 1 => netTopple N
   by_cases hj : j = 0
   · simp only [hj]
     exact measurable_configOfNet k i
-  · simp only [if_neg hj]
+  · simp only [ite_eq_right hj]
     exact measurable_odometerNet k i
 
 /-! ### The toppling is equivariant -/
@@ -237,7 +237,7 @@ theorem netIso_netTopple {N N' : Net 1} (h : NetIso N N') (k : ℕ) :
     by_cases hj : j = 0
     · simp only [netMark, netTopple, hj]
       exact (netIso_config hadj _ _ hσ k i).symm
-    · simp only [netMark, netTopple, if_neg hj]
+    · simp only [netMark, netTopple, ite_eq_right hj]
       exact (netIso_odometer hadj _ _ hσ k i).symm
 
 

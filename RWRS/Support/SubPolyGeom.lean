@@ -67,7 +67,7 @@ theorem ae_neg_le_map_lowTrunc (ν : Measure ℝ) (M : ℝ) :
   rw [MeasureTheory.ae_iff]
   have hs : {z : ℝ | ¬ (-M ≤ z)} = Set.Iio (-M) := by
     ext z
-    simp only [Set.mem_setOf_eq, Set.mem_Iio, not_le]
+    simp only [Set.mem_ofPred_eq, Set.mem_Iio, not_le]
   rw [hs, MeasureTheory.Measure.map_apply (measurable_lowTrunc M) measurableSet_Iio]
   have hpre : (lowTrunc M) ⁻¹' (Set.Iio (-M)) = (∅ : Set ℝ) := by
     ext z
@@ -82,8 +82,8 @@ theorem siteMean_le_of_lowTrunc (ν : Measure ℝ) [IsProbabilityMeasure ν] {M 
     (ht : -M ≤ t) (hint : Integrable (fun z : ℝ => z) (ν.map (lowTrunc M)))
     (hm : ∫ z, z ∂(ν.map (lowTrunc M)) = m) :
     siteMean (ν.map (lowTrunc M)) M t ≤ m := by
-  haveI : IsProbabilityMeasure (ν.map (lowTrunc M)) :=
-    Measure.isProbabilityMeasure_map (measurable_lowTrunc M).aemeasurable
+  have : IsProbabilityMeasure (ν.map (lowTrunc M)) :=
+    inferInstance
   have hae : ∀ᵐ z ∂(ν.map (lowTrunc M)), siteVal M t z ≤ z := by
     filter_upwards [ae_neg_le_map_lowTrunc ν M] with z hz
     have hlt : lowTrunc M z = z := max_eq_left hz
@@ -102,8 +102,8 @@ theorem ae_lintegral_supPayoff_ne_top_of_lintegral [Infinite V] [IsProbabilityMe
         ∂(RWRS.jointLaw G ρ o)) ≠ ⊤) :
     ∀ᵐ ξ ∂(RWRS.iidLaw V ρ), (∀ v : V, ξ v ≤ t v) →
       (∫⁻ X, RWRS.supPayoff G ξ X ∂(RWRS.walkLaw G o)) ≠ ⊤ := by
-  haveI : IsProbabilityMeasure (RWRS.walkLaw G o) := by rw [walkLaw_eq_lib]; infer_instance
-  haveI : IsProbabilityMeasure (RWRS.iidLaw V ρ) := instIsProbabilityMeasureIid ρ
+  have : IsProbabilityMeasure (RWRS.walkLaw G o) := by rw [walkLaw_eq_lib]; infer_instance
+  have : IsProbabilityMeasure (RWRS.iidLaw V ρ) := instIsProbabilityMeasureIid ρ
   have hmeas : Measurable fun z : (V → ℝ) × (ℕ → V) =>
       RWRS.supPayoff G (zetaField ρ M m t z.1) z.2 := by
     have h := (measurable_supPayoff_prod (G := G)).comp (measurable_zetaField_prod ρ M m t)

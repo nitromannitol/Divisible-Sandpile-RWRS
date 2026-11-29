@@ -49,11 +49,11 @@ theorem RWRS.Frozen.stationaryPhase
         {M : RWRS.Net 1 | RWRS.Stabilizes (RWRS.netGraph M) (RWRS.netConfig M)} = 1)
 -- FROZEN-STATEMENT-END
 := by
-  haveI := hQ
-  haveI := hν
+  have := hQ
+  have := hν
   set A := {M : RWRS.Net 1 | RWRS.Stabilizes (RWRS.netGraph M) (RWRS.netConfig M)} with hAdef
   have hAmeas : MeasurableSet A := RWRS.Support.measurableSet_stabilizesNet
-  haveI hP : IsProbabilityMeasure (RWRS.markIid Q ν) :=
+  have hP : IsProbabilityMeasure (RWRS.markIid Q ν) :=
     RWRS.Support.isProbabilityMeasure_markIid Q ν
   have h01 := RWRS.Frozen.zeroOneStationary hED Q hQ hgood hstat ν hν
   obtain ⟨B, hB, hPA, hinter, hcompl⟩ :=
@@ -73,7 +73,7 @@ theorem RWRS.Frozen.stationaryPhase
     intro hgt
     by_contra hne
     have hQB : Q B ≠ 0 := by rw [← hPA]; exact hne
-    haveI : IsProbabilityMeasure (Q[|B]) := cond_isProbabilityMeasure hQB
+    have : IsProbabilityMeasure (Q[|B]) := cond_isProbabilityMeasure hQB
     have hgoodc : ∀ᵐ N ∂(Q[|B]), RWRS.NetGood N := RWRS.Support.ae_netGood_cond hgood B
     have hstatc : RWRS.IsStationaryNet (Q[|B]) :=
       RWRS.Support.isStationaryNet_cond hstat hBmeas hB.2.1 hB.2.2
@@ -88,7 +88,7 @@ theorem RWRS.Frozen.stationaryPhase
       exact RWRS.Support.cond_eq_one_of_inter (RWRS.markIid Q ν) hAmeas hinter hs0
     have hstabc : ∀ᵐ N ∂(RWRS.markIid (Q[|B]) ν),
         RWRS.Stabilizes (RWRS.netGraph N) (RWRS.netConfig N) := by
-      haveI : IsProbabilityMeasure (RWRS.markIid (Q[|B]) ν) :=
+      have : IsProbabilityMeasure (RWRS.markIid (Q[|B]) ν) :=
         RWRS.Support.isProbabilityMeasure_markIid (Q[|B]) ν
       rw [ae_iff]
       exact (prob_compl_eq_zero_iff hAmeas).mpr hone
@@ -114,7 +114,7 @@ theorem RWRS.Frozen.stationaryPhase
       exact h
     have hBc : (RWRS.invariantSigma 0).MeasurableSet' Bᶜ :=
       (RWRS.invariantSigma 0).measurableSet_compl B hB
-    haveI : IsProbabilityMeasure (Q[|Bᶜ]) := cond_isProbabilityMeasure hQBc
+    have : IsProbabilityMeasure (Q[|Bᶜ]) := cond_isProbabilityMeasure hQBc
     have hgoodc : ∀ᵐ N ∂(Q[|Bᶜ]), RWRS.NetGood N := RWRS.Support.ae_netGood_cond hgood Bᶜ
     have hstatc : RWRS.IsStationaryNet (Q[|Bᶜ]) :=
       RWRS.Support.isStationaryNet_cond hstat hBmeas.compl hBc.2.1 hBc.2.2

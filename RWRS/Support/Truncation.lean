@@ -157,7 +157,7 @@ theorem tendsto_trunc (z : ℝ) : Tendsto (fun k : ℕ => trunc (k : ℝ) z) atT
   obtain ⟨k₀, hk₀⟩ := exists_nat_ge |z|
   filter_upwards [eventually_ge_atTop k₀] with k hk
   have hz : |z| ≤ (k : ℝ) := le_trans hk₀ (by exact_mod_cast hk)
-  rw [trunc, if_pos hz]
+  rw [trunc, ite_eq_left hz]
 
 section TruncMoments
 

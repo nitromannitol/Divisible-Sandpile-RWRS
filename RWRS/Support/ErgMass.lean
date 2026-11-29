@@ -71,7 +71,7 @@ theorem lintegral_markIid_mark_mul (Q : Measure (RWRS.Net 0)) [IsProbabilityMeas
     {w : RWRS.Net 0 → ℝ≥0∞} (hw : Measurable w) :
     (∫⁻ M, f (RWRS.netConfig M (RWRS.netRoot M)) * w (RWRS.forgetMarks M) ∂(RWRS.markIid Q ν))
       = (∫⁻ z, f z ∂ν) * ∫⁻ N, w N ∂Q := by
-  haveI := instIsProbabilityMeasureIidLaw (V := ℕ) ν
+  have := instIsProbabilityMeasureIidLaw (V := ℕ) ν
   have hmeasroot : Measurable fun M : RWRS.Net 1 => RWRS.netConfig M (RWRS.netRoot M) := by
     have hpair : Measurable fun q : RWRS.Net 1 × ℕ => RWRS.netConfig q.1 q.2 :=
       measurable_from_prod_countable_left fun r =>

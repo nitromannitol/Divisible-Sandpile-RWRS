@@ -165,7 +165,7 @@ theorem meas_biUnion_lower [DecidableEq ι] (B : Finset ι) (A : ι → Set Ω)
     refine (one_le_indicator_sum_iff B A ω).1 ?_
     have hω' : (∫ ω, X ω ∂P) / 2 ≤ X ω := by
       have h := hω
-      simp only [Set.mem_setOf_eq] at h
+      simp only [Set.mem_ofPred_eq] at h
       linarith
     exact subset_one_le_of_pos_mean X hXint hEXpos hω'
   have hmono : (P {ω | (1 / 2 : ℝ) * ∫ ω, X ω ∂P ≤ X ω}).toReal

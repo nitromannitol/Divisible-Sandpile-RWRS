@@ -41,7 +41,7 @@ theorem meas_weighted_sum_ge_bernstein_site
     RWRS.iidLaw V ν {ξ : V → ℝ | t ≤ |∑ v ∈ S, w v * f v (ξ v)|}
       ≤ ENNReal.ofReal (2 * Real.exp (-(t ^ 2 / 2) / (B ^ 2 + M * t / 3))) := by
   classical
-  haveI : IsProbabilityMeasure (RWRS.iidLaw (Fin S.card) ν) := instIsProbabilityMeasureIid ν
+  have : IsProbabilityMeasure (RWRS.iidLaw (Fin S.card) ν) := instIsProbabilityMeasureIid ν
   set n : ℕ := S.card with hn
   set e : Fin n ≃ ((S : Set V) : Type _) := finsetEquiv S with he
   set Y : Fin n → (Fin n → ℝ) → ℝ :=
@@ -88,7 +88,7 @@ theorem meas_weighted_sum_ge_bernstein_site
       = {ξ : V → ℝ | (fun j : Fin n => ξ ((e j : (S : Set V)) : V))
           ∈ {z : Fin n → ℝ | t ≤ |∑ i, Y i z|}} := by
     ext ξ
-    simp only [Set.mem_setOf_eq, hY]
+    simp only [Set.mem_ofPred_eq, hY]
     rw [sum_finset_eq_sum_fin e (fun v => w v * f v (ξ v))]
   rw [hset, meas_readAlong (S : Set V) e hEmeas]
   exact hBer (RWRS.iidLaw (Fin n) ν) inferInstance Y hindep hint hzero M B hM hB hbdd hB2'

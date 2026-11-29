@@ -20,8 +20,8 @@ theorem RWRS.Frozen.iidStationary (Q : Measure (RWRS.Net 0)) (hQ : IsProbability
     RWRS.IsStationaryNet (RWRS.markIid Q ν)
 -- FROZEN-STATEMENT-END
 := by
-  haveI := hQ
-  haveI := hν
+  have := hQ
+  have := hν
   rw [RWRS.Support.isStationaryNet_iff]
   intro h hm hinv
   have hs := (RWRS.Support.isStationaryNet_iff Q).mp hstat (RWRS.Support.markAvg ν h)

@@ -110,7 +110,7 @@ theorem meas_weighted_sum_site_bernstein_le [IsProbabilityMeasure ρ]
     have hsub : {ξ : V → ℝ | u ≤ |∑ v ∈ S, w v * f v (ξ v)|}
         ⊆ {ξ : V → ℝ | ¬ (∑ v ∈ S, w v * f v (ξ v) = 0)} := by
       intro ξ hξ h0
-      rw [Set.mem_setOf_eq, h0, abs_zero] at hξ
+      rw [Set.mem_ofPred_eq, h0, abs_zero] at hξ
       exact absurd hξ (not_le.mpr hu)
     rw [measure_mono_null hsub hzero]
     exact bot_le
@@ -155,7 +155,7 @@ theorem meas_fluctOn_zetaField_ge [IsProbabilityMeasure ρ]
       = {ξ : V → ℝ | u ≤ |∑ v ∈ walkSites a b X,
           incWeight G a b X v * (siteShift ρ M m (t v) (ξ v) - m)|} := by
     ext ξ
-    simp only [Set.mem_setOf_eq, fluctOn_zetaField]
+    simp only [Set.mem_ofPred_eq, fluctOn_zetaField]
   rw [hset]
   exact meas_weighted_sum_site_bernstein_le hBer (walkSites a b X) (incWeight G a b X)
     (fun v => (measurable_siteShift ρ M m (t v)).sub measurable_const)

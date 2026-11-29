@@ -34,7 +34,7 @@ theorem uncUsed_succ (G : SimpleGraph V) [G.LocallyFinite] (r : ℕ)
   · by_cases hex : ∃ m : ℕ, (uncStageState G r C X i).1.toNat < m ∧
       Admissible G r (uncStageState G r C X i).2 (X m)
     · obtain ⟨h1, h2⟩ := uncTime_succ_of_ex G r C X i htop hex
-      rw [h2, h1, ENat.toNat_coe]
+      rw [h2, h1, ENat.toNat_natCast]
       rfl
     · obtain ⟨h1, h2⟩ := uncTime_succ_of_nex G r C X i hex
       have h3 : (uncTime G r C X (i + 1)).toNat = 0 := by rw [h1]; simp

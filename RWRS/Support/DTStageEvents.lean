@@ -77,22 +77,22 @@ theorem measurableSet_restEvent (C : ℕ → Finset V) (ε : ℝ) (i j : ℕ) :
   have h : {ξ : V → ℝ | ∀ l < i, l ≠ j → ξ ∉ trapEvent (C l) ε}
       = ⋂ l ∈ Finset.range i, (if l = j then Set.univ else (trapEvent (C l) ε)ᶜ) := by
     ext ξ
-    simp only [Set.mem_setOf_eq, Set.mem_iInter, Finset.mem_range]
+    simp only [Set.mem_ofPred_eq, Set.mem_iInter, Finset.mem_range]
     constructor
     · intro h l hl
       by_cases hlj : l = j
       · simp [hlj]
-      · simp only [hlj, if_false]
+      · simp only [hlj, ite_false]
         exact h l hl hlj
     · intro h l hl hlj
       have h2 := h l hl
-      simp only [hlj, if_false] at h2
+      simp only [hlj, ite_false] at h2
       exact h2
   rw [h]
   refine MeasurableSet.biInter (Set.to_countable _) fun l _ => ?_
   by_cases hlj : l = j
   · simp [hlj]
-  · simp only [hlj, if_false]
+  · simp only [hlj, ite_false]
     exact (measurableSet_trapEvent _ _).compl
 
 /-- **The re-association**: for an earlier stage `j`, the hit event at `i` is the
@@ -100,7 +100,7 @@ complement of the `j`-th block event intersected with an event of the others. -/
 theorem hitEvent_eq_compl_inter_rest (C : ℕ → Finset V) (ε : ℝ) {i j : ℕ} (hji : j < i) :
     hitEvent (V := V) C ε i = (trapEvent (C j) ε)ᶜ ∩ restEvent C ε i j := by
   ext ξ
-  simp only [hitEvent, restEvent, Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_compl_iff]
+  simp only [hitEvent, restEvent, Set.mem_inter_iff, Set.mem_ofPred_eq, Set.mem_compl_iff]
   constructor
   · rintro ⟨h1, h2⟩
     exact ⟨h2 j hji, h1, fun l hl _ => h2 l hl⟩
@@ -125,7 +125,7 @@ theorem hitEvent_dependsOn (C : ℕ → Finset V) (ε : ℝ) (i : ℕ) (ξ η : 
       simp only [Finset.mem_biUnion, Finset.mem_range]
       exact ⟨j, by omega, hw'⟩
     exact Finset.mem_coe.2 hw''
-  simp only [hitEvent, Set.mem_inter_iff, Set.mem_setOf_eq]
+  simp only [hitEvent, Set.mem_inter_iff, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨h1, h2⟩
     refine ⟨(trapEvent_dependsOn (C i) ε ξ η (hsub i le_rfl)).1 h1, fun j hj hc => ?_⟩
@@ -150,7 +150,7 @@ theorem restEvent_dependsOn (C : ℕ → Finset V) (ε : ℝ) {i j : ℕ} (hji :
       exact ⟨l, Finset.mem_erase.2 ⟨hlj, Finset.mem_range.2 (by omega)⟩, hw'⟩
     exact hmem
   have hij : i ≠ j := by omega
-  simp only [restEvent, Set.mem_inter_iff, Set.mem_setOf_eq]
+  simp only [restEvent, Set.mem_inter_iff, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨h1, h2⟩
     refine ⟨(trapEvent_dependsOn (C i) ε ξ η (hsub i le_rfl hij)).1 h1, fun l hl hlj hc => ?_⟩
@@ -214,7 +214,7 @@ theorem measure_restEvent_le (ν : Measure ℝ) [IsProbabilityMeasure ν]
     (hcompl : ENNReal.ofReal q ≤ RWRS.iidLaw V ν ((trapEvent (C j) ε)ᶜ)) :
     (RWRS.iidLaw V ν (restEvent C ε i j)).toReal
       ≤ (RWRS.iidLaw V ν (hitEvent C ε i)).toReal / q := by
-  haveI : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
+  have : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
   set A : ℝ := (RWRS.iidLaw V ν ((trapEvent (C j) ε)ᶜ)).toReal with hA
   set R : ℝ := (RWRS.iidLaw V ν (restEvent C ε i j)).toReal with hR
   have hfac : (RWRS.iidLaw V ν (hitEvent C ε i)).toReal = A * R := by

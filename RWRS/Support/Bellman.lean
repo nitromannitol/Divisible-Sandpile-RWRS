@@ -371,7 +371,7 @@ theorem bellman_le_valueExit (hdeg : ∀ v : V, 0 < G.degree v) (ξ : V → ℝ)
       filter_upwards [hstart] with X hX
       rw [← cons_eq_lib]
       have h1 : τ (RWRS.cons x X) = 1 + τy (X 0) X := by
-        simp only [hτdef, cons_zero, cons_succ, shift_cons, ite_eq_left hx]
+        simp only [hτdef, cons_zero, cons_succ, shift_cons, hx, ↓reduceIte]
       rw [h1, hX, show 1 + τy y X = τy y X + 1 from Nat.add_comm _ _, payoff_cons]
     rw [integral_congr_ae hae]
     have hint' : Integrable (fun X => RWRS.payoff G ξ (τy y X) X)

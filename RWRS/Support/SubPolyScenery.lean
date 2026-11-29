@@ -32,7 +32,7 @@ theorem fiber_subset_closedBall (hG : G.Connected) (o : V) (i : ℕ) :
     have hstep := Nat.lt_pow_succ_log_self (by norm_num : 1 < 2) ((G.edist v o).toNat)
     rw [hi] at hstep
     exact hstep
-  have hcast : (((G.edist v o).toNat : ℕ) : ℕ∞) = G.edist v o := ENat.coe_toNat hne
+  have hcast : (((G.edist v o).toNat : ℕ) : ℕ∞) = G.edist v o := ENat.natCast_toNat hne
   show G.edist v o ≤ ((2 ^ (i + 1) : ℕ) : ℕ∞)
   rw [← hcast]
   exact_mod_cast hlt.le
@@ -108,7 +108,7 @@ theorem meas_forall_le_compl_le [Countable V] [MeasurableSpace V] (ν : Measure 
   have hcompl : {ξ : V → ℝ | ∀ v, ξ v ≤ t v}ᶜ
       = ⋃ v : V, {ξ : V → ℝ | ξ v ∈ Set.Ioi (t v)} := by
     ext ξ
-    simp only [Set.mem_compl_iff, Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_Ioi, not_forall,
+    simp only [Set.mem_compl_iff, Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_Ioi, not_forall,
       not_le]
   rw [hcompl]
   refine le_trans (MeasureTheory.measure_iUnion_le _) ?_

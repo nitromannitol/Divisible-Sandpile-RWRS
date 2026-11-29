@@ -67,7 +67,7 @@ theorem meas_weighted_sum_ge {p Cp : ℝ}
       ≤ ENNReal.ofReal (Cp * (∑ v ∈ S, |w v| ^ p
           * (∫⁻ y, ENNReal.ofReal (|f y| ^ p) ∂ν).toReal) / t ^ p) := by
   classical
-  haveI : IsProbabilityMeasure (RWRS.iidLaw (Fin S.card) ν) := instIsProbabilityMeasureIid ν
+  have : IsProbabilityMeasure (RWRS.iidLaw (Fin S.card) ν) := instIsProbabilityMeasureIid ν
   set n : ℕ := S.card with hn
   set e : Fin n ≃ ((S : Set V) : Type _) := finsetEquiv S with he
   set m : ℝ≥0∞ := ∫⁻ y, ENNReal.ofReal (|f y| ^ p) ∂ν with hm
@@ -105,7 +105,7 @@ theorem meas_weighted_sum_ge {p Cp : ℝ}
       = {ξ : V → ℝ | (fun j : Fin n => ξ ((e j : (S : Set V)) : V))
           ∈ {z : Fin n → ℝ | t ≤ |∑ i, Y i z|}} := by
     ext ξ
-    simp only [Set.mem_setOf_eq, hY]
+    simp only [Set.mem_ofPred_eq, hY]
     rw [sum_finset_eq_sum_fin e (fun v => w v * f (ξ v))]
   rw [hset, meas_readAlong (S : Set V) e hEmeas, hMp]
   exact hFN (RWRS.iidLaw (Fin n) ν) inferInstance Y hindep hint hzero _ rfl hmomfin t ht
@@ -132,7 +132,7 @@ theorem meas_weighted_sum_ge_bernstein
     RWRS.iidLaw V ν {ξ : V → ℝ | t ≤ |∑ v ∈ S, w v * f (ξ v)|}
       ≤ ENNReal.ofReal (2 * Real.exp (-(t ^ 2 / 2) / (B ^ 2 + M * t / 3))) := by
   classical
-  haveI : IsProbabilityMeasure (RWRS.iidLaw (Fin S.card) ν) := instIsProbabilityMeasureIid ν
+  have : IsProbabilityMeasure (RWRS.iidLaw (Fin S.card) ν) := instIsProbabilityMeasureIid ν
   set n : ℕ := S.card with hn
   set e : Fin n ≃ ((S : Set V) : Type _) := finsetEquiv S with he
   set Y : Fin n → (Fin n → ℝ) → ℝ := fun i z => w ((e i : (S : Set V)) : V) * f (z i) with hY
@@ -174,7 +174,7 @@ theorem meas_weighted_sum_ge_bernstein
       = {ξ : V → ℝ | (fun j : Fin n => ξ ((e j : (S : Set V)) : V))
           ∈ {z : Fin n → ℝ | t ≤ |∑ i, Y i z|}} := by
     ext ξ
-    simp only [Set.mem_setOf_eq, hY]
+    simp only [Set.mem_ofPred_eq, hY]
     rw [sum_finset_eq_sum_fin e (fun v => w v * f (ξ v))]
   rw [hset, meas_readAlong (S : Set V) e hEmeas]
   exact hBer (RWRS.iidLaw (Fin n) ν) inferInstance Y hindep hint hzero M B hM hB hbdd hB2'
@@ -205,7 +205,7 @@ theorem meas_weighted_sum_ge_gaussian {p c Cp : ℝ}
           * (∫⁻ y, ENNReal.ofReal (|f y| ^ p) ∂ν).toReal) / t ^ p
         + 2 * Real.exp (-c * t ^ 2 / B ^ 2)) := by
   classical
-  haveI : IsProbabilityMeasure (RWRS.iidLaw (Fin S.card) ν) := instIsProbabilityMeasureIid ν
+  have : IsProbabilityMeasure (RWRS.iidLaw (Fin S.card) ν) := instIsProbabilityMeasureIid ν
   set n : ℕ := S.card with hn
   set e : Fin n ≃ ((S : Set V) : Type _) := finsetEquiv S with he
   set m : ℝ≥0∞ := ∫⁻ y, ENNReal.ofReal (|f y| ^ p) ∂ν with hm
@@ -256,7 +256,7 @@ theorem meas_weighted_sum_ge_gaussian {p c Cp : ℝ}
       = {ξ : V → ℝ | (fun j : Fin n => ξ ((e j : (S : Set V)) : V))
           ∈ {z : Fin n → ℝ | t ≤ |∑ i, Y i z|}} := by
     ext ξ
-    simp only [Set.mem_setOf_eq, hY]
+    simp only [Set.mem_ofPred_eq, hY]
     rw [sum_finset_eq_sum_fin e (fun v => w v * f (ξ v))]
   rw [hset, meas_readAlong (S : Set V) e hEmeas, hMp]
   exact hFN (RWRS.iidLaw (Fin n) ν) inferInstance Y hindep hint hzero _ B rfl hmomfin hB hB2'

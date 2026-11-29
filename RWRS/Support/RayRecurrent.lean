@@ -141,7 +141,7 @@ root growing at least linearly, hence unbounded, in the ball radius `N`. -/
 theorem recurrent_rayGraph (hL : ∀ j, 1 ≤ j → 1 ≤ L j) (hs : StrictMono s) :
     RWRS.Recurrent (rayGraph B L m s) (rayPt B L m 0) := by
   classical
-  haveI : Infinite (RayV B L m) := infinite_rayV
+  have : Infinite (RayV B L m) := infinite_rayV
   have hG : (rayGraph B L m s).Connected := rayGraph_connected hL
   refine recurrent_of_killedGreen_unbounded hG _ fun M => ?_
   obtain ⟨N, hN⟩ := exists_nat_gt (2 * M)

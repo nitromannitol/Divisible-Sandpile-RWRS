@@ -28,8 +28,8 @@ theorem ae_conditional_classPath_initial_values {ι : Type*} [Countable ι]
   let K := condExpKernel Q (invariantSigma 0) M
   let ν := goodNetClassLaw K
   let P := rootedClassPathLaw ν
-  haveI : IsProbabilityMeasure K := inferInstance
-  haveI : IsProbabilityMeasure ν := isProbabilityMeasure_goodNetClassLaw K hMg
+  have : IsProbabilityMeasure K := inferInstance
+  have : IsProbabilityMeasure ν := isProbabilityMeasure_goodNetClassLaw K hMg
   have hmeas : Measurable (f j) := (hf j).mono rootedClassInvariantSigma_le le_rfl
   have hD : MeasurableSet {c | f j c = invariantClassObservable (f j) M} :=
     measurableSet_eq_fun hmeas measurable_const

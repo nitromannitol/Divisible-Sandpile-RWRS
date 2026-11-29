@@ -34,7 +34,7 @@ theorem RWRS.Frozen.supercritical [Infinite V] (hG : G.Connected)
         ∀ᵐ ξ ∂(RWRS.iidLaw V ν), RWRS.supMeanPayoff G ξ x = ⊤)
 -- FROZEN-STATEMENT-END
 := by
-  haveI := hν
+  have := hν
   refine ⟨fun x hA => RWRS.Support.ae_supMeanPayoff_top hG x hA ν hmean, fun d hd x => ?_⟩
   exact ⟨fun n => RWRS.Support.clock_ge_of_boundedDegree hG hd n x,
     RWRS.Support.ae_supMeanPayoff_top hG x

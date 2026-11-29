@@ -37,9 +37,9 @@ theorem tailPart_add_bddPart (μ M z : ℝ) : tailPart μ M z + bddPart μ M z =
 theorem abs_bddPart_le {M : ℝ} (hM : 0 ≤ M) (μ z : ℝ) : |bddPart μ M z| ≤ M := by
   rw [bddPart, tailPart]
   by_cases h : M ≤ |z - μ|
-  · simp only [h, if_pos, sub_self, abs_zero]
+  · simp only [h, ite_eq_left, sub_self, abs_zero]
     exact hM
-  · simp only [h, if_false, sub_zero]
+  · simp only [h, ite_false, sub_zero]
     exact le_of_lt (lt_of_not_ge h)
 
 /-- The tail part is dominated by the full centred value in absolute value. -/
@@ -124,13 +124,13 @@ theorem exists_tailPart_le {ν : Measure ℝ} [IsProbabilityMeasure ν] (μ : �
     (hint : Integrable (fun z => z - μ) ν) {ε : ℝ} (hε : 0 < ε) :
     ∃ M : ℝ, 0 ≤ M ∧ ∫ z, |tailPart μ M z| ∂ν ≤ ε := by
   have hmem : MemLp (fun z : ℝ => z - μ) 1 ν := (memLp_one_iff_integrable).2 hint
-  obtain ⟨M, hM0, hM⟩ := hmem.integral_indicator_norm_ge_nonneg_le hε
+  obtain ⟨M, hM0, hM⟩ := hmem.integral_indicator_norm_ge_nonneg_le (ε := ENNReal.ofReal ε) (ENNReal.ofReal_pos.2 hε)
   refine ⟨M, hM0, ?_⟩
   have hid : ∀ z : ℝ,
       ({z : ℝ | M ≤ ‖z - μ‖₊}.indicator (fun z => z - μ)) z = tailPart μ M z := by
     intro z
     have hmemset : (z ∈ {z : ℝ | M ≤ ‖z - μ‖₊}) ↔ M ≤ |z - μ| := by
-      simp [Set.mem_setOf_eq, ← Real.norm_eq_abs]
+      simp [Set.mem_ofPred_eq, ← Real.norm_eq_abs]
     by_cases h : M ≤ |z - μ|
     · rw [Set.indicator_of_mem (hmemset.2 h)]
       simp [tailPart, h]
@@ -157,7 +157,7 @@ theorem meas_background_small {ν : Measure ℝ} [IsProbabilityMeasure ν] {μ :
     (hsq : (∑ v ∈ S, w v ^ 2) * (4 * M ^ 2) ≤ t ^ 2 / 128) :
     RWRS.iidLaw V ν {ξ | ∑ v ∈ S, w v * (ξ v - μ) < -t} ≤ ENNReal.ofReal (1 / 4) := by
   classical
-  haveI : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
+  have : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
   set c : ℝ := ∫ z, bddPart μ M z ∂ν with hc
   set T : (V → ℝ) → ℝ := fun ξ => ∑ v ∈ S, w v * tailPart μ M (ξ v) with hT
   set B : (V → ℝ) → ℝ := fun ξ => ∑ v ∈ S, w v * ctrPart ν μ M (ξ v) with hB

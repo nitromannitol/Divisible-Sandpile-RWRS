@@ -26,7 +26,7 @@ theorem ae_conditional_isErgodicNet_of_average_factors (Q : Measure (Net 0))
           atTop (𝓝 (g (x 0)))) :
     ∀ᵐ N ∂Q, IsErgodicNet (condExpKernel Q (invariantSigma 0) N) := by
   classical
-  letI : Countable C := hcount.to_subtype
+  let : Countable C := hcount.to_subtype
   let g : C → RootedBallClass → ℝ := fun A => Classical.choose (hfac A.1 A.2)
   have hg (A : C) : Measurable[rootedClassInvariantSigma] (g A) :=
     (Classical.choose_spec (hfac A.1 A.2)).1
@@ -48,9 +48,9 @@ theorem ae_conditional_isErgodicNet_of_average_factors (Q : Measure (Net 0))
   let K := condExpKernel Q (invariantSigma 0) N
   let ν := goodNetClassLaw K
   let P := rootedClassPathLaw ν
-  haveI : IsProbabilityMeasure K := inferInstance
-  haveI : IsProbabilityMeasure ν := isProbabilityMeasure_goodNetClassLaw K hNg
-  haveI : IsProbabilityMeasure P := isProbabilityMeasure_rootedClassPathLaw ν
+  have : IsProbabilityMeasure K := inferInstance
+  have : IsProbabilityMeasure ν := isProbabilityMeasure_goodNetClassLaw K hNg
+  have : IsProbabilityMeasure P := isProbabilityMeasure_rootedClassPathLaw ν
   apply isErgodicNet_of_goodNetClassLaw K hNg
   apply classInvariant_zero_or_one_of_path_averages ν hNs hgen hpi
   intro A hA

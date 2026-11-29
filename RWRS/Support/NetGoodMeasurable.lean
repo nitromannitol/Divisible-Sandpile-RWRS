@@ -37,7 +37,7 @@ theorem measurableSet_netGood {m : ℕ} : MeasurableSet {N : Net m | NetGood N} 
   have heq : {N : Net m | NetGood N} =
       ⋂ i : ℕ, ⋃ r : ℕ, {N : Net m | i ∈ netBallSet N r} := by
     ext N
-    simp only [Set.mem_setOf_eq, Set.mem_iInter, Set.mem_iUnion,
+    simp only [Set.mem_ofPred_eq, Set.mem_iInter, Set.mem_iUnion,
       netGood_iff_forall_exists_mem_netBallSet]
   rw [heq]
   exact MeasurableSet.iInter fun i => MeasurableSet.iUnion fun r =>

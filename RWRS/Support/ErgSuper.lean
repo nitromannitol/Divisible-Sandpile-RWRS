@@ -94,11 +94,11 @@ theorem ae_netConfig_mem (Q : Measure (RWRS.Net 0)) [IsProbabilityMeasure Q]
     (ν : Measure ℝ) [IsProbabilityMeasure ν] {s : Set ℝ} (hs : MeasurableSet s)
     (h : ∀ᵐ z ∂ν, z ∈ s) :
     ∀ᵐ M ∂(RWRS.markIid Q ν), ∀ v : ℕ, RWRS.netConfig M v ∈ s := by
-  haveI := instIsProbabilityMeasureIidLaw (V := ℕ) ν
+  have := instIsProbabilityMeasureIidLaw (V := ℕ) ν
   have hset : MeasurableSet {M : RWRS.Net 1 | ∀ v : ℕ, RWRS.netConfig M v ∈ s} := by
     have : {M : RWRS.Net 1 | ∀ v : ℕ, RWRS.netConfig M v ∈ s}
         = ⋂ v : ℕ, {M : RWRS.Net 1 | RWRS.netConfig M v ∈ s} := by
-      ext M; simp only [Set.mem_setOf_eq, Set.mem_iInter]
+      ext M; simp only [Set.mem_ofPred_eq, Set.mem_iInter]
     rw [this]
     refine MeasurableSet.iInter fun v => ?_
     exact ((measurable_pi_apply (0 : Fin 1)).comp

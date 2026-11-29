@@ -16,7 +16,7 @@ omit [G.LocallyFinite] in
 theorem mem_closedBall_iff_dist_le (hG : G.Connected) (o v : V) (R : ℕ) :
     v ∈ RWRS.closedBall G o R ↔ G.dist o v ≤ R := by
   change G.edist v o ≤ (R : ℕ∞) ↔ _
-  rw [← (hG.preconnected v o).coe_dist_eq_edist, ENat.coe_le_coe, SimpleGraph.dist_comm]
+  rw [← (hG.preconnected v o).coe_dist_eq_edist, ENat.natCast_le_natCast, SimpleGraph.dist_comm]
 
 omit [G.LocallyFinite] in
 /-- A nearest-neighbour path first exits a ball on its outer sphere. -/
@@ -30,10 +30,10 @@ theorem exists_exit_sphere (hG : G.Connected) {o : V} {X : ℕ → V}
     ne_top_of_le_ne_top (by simp) hexit
   obtain ⟨k, hk⟩ := ENat.ne_top_iff_exists.mp hne
   have hkN : k ≤ N := by
-    rw [← hk, ENat.coe_le_coe] at hexit
+    rw [← hk, ENat.natCast_le_natCast] at hexit
     exact hexit
   have hnot : X k ∉ RWRS.closedBall G o R := by
-    simpa only [← hk, ENat.toNat_coe] using
+    simpa only [← hk, ENat.toNat_natCast] using
       exitTime_notMem_at (RWRS.closedBall G o R) X hne
   have hfar : R < G.dist o (X k) := by
     simpa only [mem_closedBall_iff_dist_le hG, not_le] using hnot
@@ -44,7 +44,7 @@ theorem exists_exit_sphere (hG : G.Connected) {o : V} {X : ℕ → V}
   have hprev : G.dist o (X (k - 1)) ≤ R := by
     apply (mem_closedBall_iff_dist_le hG _ _ _).1
     apply mem_of_lt_exitTime
-    rw [← hk, ENat.coe_lt_coe]
+    rw [← hk, ENat.natCast_lt_natCast]
     omega
   have hadj : G.Adj (X (k - 1)) (X k) := by
     simpa only [Nat.sub_add_cancel hk1] using hstep (k - 1)
@@ -64,7 +64,7 @@ theorem ae_walk_start_adj (hdeg : ∀ v : V, 0 < G.degree v) (o : V) :
     exact ((measurable_pi_apply k).prodMk (measurable_pi_apply (k + 1)))
       (Set.to_countable {p : V × V | G.Adj p.1 p.2}).measurableSet
   have hmeas : MeasurableSet {X : ℕ → V | X 0 = o ∧ ∀ k, G.Adj (X k) (X (k + 1))} := by
-    simp only [Set.setOf_and, Set.setOf_forall]
+    simp only [Set.ofPred_and, Set.ofPred_forall]
     exact (measurableSet_eq_fun (measurable_pi_apply 0) measurable_const).inter
       (MeasurableSet.iInter hm)
   rw [walkLaw_eq_lib o, LatticeProb.Graph.walkLaw, MeasureTheory.ae_map_iff

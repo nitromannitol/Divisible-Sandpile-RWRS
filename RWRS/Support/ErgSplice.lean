@@ -29,16 +29,16 @@ theorem netComb_eq_comb (N : RWRS.Net 0) (r : ℕ) (ξ η : ℕ → ℝ) :
     netComb N r ξ η = LatticeProb.comb (netBallX N r) ξ η := by
   funext i
   by_cases h : i ∈ netBallX N r
-  · rw [netComb, if_pos h, LatticeProb.comb_apply_of_mem h]
-  · rw [netComb, if_neg h, LatticeProb.comb_apply_of_notMem h]
+  · rw [netComb, ite_eq_left h, LatticeProb.comb_apply_of_mem h]
+  · rw [netComb, ite_eq_right h, LatticeProb.comb_apply_of_notMem h]
 
 /-- Inside the ball, `netComb N r ξ η` reads `ξ`. -/
 theorem netComb_of_mem {N : RWRS.Net 0} {r i : ℕ} (h : i ∈ netBallX N r) (ξ η : ℕ → ℝ) :
-    netComb N r ξ η i = ξ i := by rw [netComb, if_pos h]
+    netComb N r ξ η i = ξ i := by rw [netComb, ite_eq_left h]
 
 /-- Outside the ball, `netComb N r ξ η` reads `η`. -/
 theorem netComb_of_notMem {N : RWRS.Net 0} {r i : ℕ} (h : i ∉ netBallX N r) (ξ η : ℕ → ℝ) :
-    netComb N r ξ η i = η i := by rw [netComb, if_neg h]
+    netComb N r ξ η i = η i := by rw [netComb, ite_eq_right h]
 
 /-- Splicing twice at the same ball only remembers the innermost inside value:
 `netComb N r (netComb N r ξ η) η' = netComb N r ξ η'`. -/
@@ -100,7 +100,7 @@ since `iidLaw` is a probability measure. -/
 theorem ballAvg_le_one (ν : Measure ℝ) [IsProbabilityMeasure ν] (r : ℕ)
     {h : RWRS.Net 1 → ℝ≥0∞} (hle : ∀ M, h M ≤ 1) (N : RWRS.Net 0) (ξ : ℕ → ℝ) :
     ballAvg ν r h N ξ ≤ 1 := by
-  haveI : IsProbabilityMeasure (RWRS.iidLaw ℕ ν) := instIsProbabilityMeasureIidLaw ν
+  have : IsProbabilityMeasure (RWRS.iidLaw ℕ ν) := instIsProbabilityMeasureIidLaw ν
   have h1 : ballAvg ν r h N ξ ≤ ∫⁻ _η : ℕ → ℝ, (1 : ℝ≥0∞) ∂(RWRS.iidLaw ℕ ν) :=
     lintegral_mono fun η => hle _
   rwa [lintegral_const, measure_univ, mul_one] at h1
@@ -115,7 +115,7 @@ theorem ballAvg_netComb (ν : Measure ℝ) (r : ℕ) (h : RWRS.Net 1 → ℝ≥0
 theorem lintegral_ballAvg (ν : Measure ℝ) [IsProbabilityMeasure ν] (r : ℕ)
     {h : RWRS.Net 1 → ℝ≥0∞} (hm : Measurable h) (N : RWRS.Net 0) :
     ∫⁻ ξ, ballAvg ν r h N ξ ∂(RWRS.iidLaw ℕ ν) = markAvg ν h N := by
-  haveI : IsProbabilityMeasure (RWRS.iidLaw ℕ ν) := instIsProbabilityMeasureIidLaw ν
+  have : IsProbabilityMeasure (RWRS.iidLaw ℕ ν) := instIsProbabilityMeasureIidLaw ν
   have hmc : Measurable fun ζ : ℕ → ℝ => h (markMap (N, ζ)) :=
     (hm.comp measurable_markMap).comp ((measurable_const (a := N)).prodMk measurable_id)
   have hprod : ∫⁻ p : (ℕ → ℝ) × (ℕ → ℝ), h (markMap (N, netComb N r p.1 p.2))
@@ -272,7 +272,7 @@ theorem lintegral_esub_ballAvg_le (ν : Measure ℝ) [IsProbabilityMeasure ν] (
     ∫⁻ ξ, esub (A.indicator (fun _ => (1 : ℝ≥0∞)) (markMap (N, ξ)))
         (ballAvg ν r (A.indicator (fun _ => (1 : ℝ≥0∞))) N ξ) ∂(RWRS.iidLaw ℕ ν)
       ≤ 2 * (RWRS.iidLaw ℕ ν) (symmDiff T ((fun ζ : ℕ → ℝ => markMap (N, ζ)) ⁻¹' A)) := by
-  haveI : IsProbabilityMeasure (RWRS.iidLaw ℕ ν) := instIsProbabilityMeasureIidLaw ν
+  have : IsProbabilityMeasure (RWRS.iidLaw ℕ ν) := instIsProbabilityMeasureIidLaw ν
   set P : Measure (ℕ → ℝ) := RWRS.iidLaw ℕ ν with hP
   set S : Set (ℕ → ℝ) := (fun ζ : ℕ → ℝ => markMap (N, ζ)) ⁻¹' A with hS
   have hSmeas : MeasurableSet S :=
@@ -394,7 +394,7 @@ theorem generateFrom_prodLocalSets :
     have hunion : ((fun f : ℕ → ℝ => f i) ∘ (Prod.snd : RWRS.Net 0 × (ℕ → ℝ) → ℕ → ℝ)) ⁻¹' E
         = ⋃ r : ℕ, {p : RWRS.Net 0 × (ℕ → ℝ) | i ∈ netBallX p.1 r ∧ p.2 i ∈ E} := by
       ext p
-      simp only [Set.mem_preimage, Function.comp_apply, Set.mem_iUnion, Set.mem_setOf_eq]
+      simp only [Set.mem_preimage, Function.comp_apply, Set.mem_iUnion, Set.mem_ofPred_eq]
       constructor
       · intro hp
         obtain ⟨r, hr⟩ := exists_mem_netBallX p.1 i
@@ -406,7 +406,7 @@ theorem generateFrom_prodLocalSets :
     · exact (measurable_fst (measurableSet_mem_netBallX i r)).inter
         (((measurable_pi_apply i).comp measurable_snd) hE)
     · intro N ξ η
-      simp only [Set.mem_setOf_eq]
+      simp only [Set.mem_ofPred_eq]
       constructor
       · rintro ⟨h1, h2⟩
         exact ⟨h1, by rwa [netComb_of_mem h1] at h2⟩
@@ -420,7 +420,7 @@ theorem exists_ballAvg_approx (Q : Measure (RWRS.Net 0)) [IsProbabilityMeasure Q
     {ε : ℝ≥0∞} (hε : 0 < ε) :
     ∃ r : ℕ, ∫⁻ N, (∫⁻ ξ, esub (A.indicator (fun _ => (1 : ℝ≥0∞)) (markMap (N, ξ)))
         (ballAvg ν r (A.indicator (fun _ => (1 : ℝ≥0∞))) N ξ) ∂(RWRS.iidLaw ℕ ν)) ∂Q < ε := by
-  haveI : IsProbabilityMeasure (RWRS.iidLaw ℕ ν) := instIsProbabilityMeasureIidLaw ν
+  have : IsProbabilityMeasure (RWRS.iidLaw ℕ ν) := instIsProbabilityMeasureIidLaw ν
   set μ : Measure (RWRS.Net 0 × (ℕ → ℝ)) := Q.prod (RWRS.iidLaw ℕ ν) with hμ
   set S : Set (RWRS.Net 0 × (ℕ → ℝ)) := markMap ⁻¹' A with hS
   have hSmeas : MeasurableSet S := measurable_markMap hA

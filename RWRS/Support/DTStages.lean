@@ -114,7 +114,7 @@ theorem stageState_prefix (r : ℕ) (C : V → Finset V) (K : Finset V) {N : ℕ
       set p := stageState G r C K N X i with hpdef
       have hagree : ∀ m, m ≤ k → (m ∈ stageSet G r K N X p ↔ m ∈ stageSet G r K N Y p) := by
         intro m hm
-        simp only [stageSet, Set.mem_setOf_eq]
+        simp only [stageSet, Set.mem_ofPred_eq]
         constructor
         · rintro (hEq | ⟨h1, h2, h3, h4⟩)
           · exact Or.inl hEq
@@ -189,7 +189,7 @@ theorem isStopping_trapRule (r : ℕ) (C : V → Finset V) (K : Finset V) {N : �
       (m ∈ ruleSet G r C K N ε ξ X ↔ m ∈ ruleSet G r C K N ε ξ Y) := by
     intro m hm
     have hmem : ∀ j ≤ m, X j = Y j := fun j hj => hXY j (le_trans hj hm)
-    simp only [ruleSet, Set.mem_setOf_eq]
+    simp only [ruleSet, Set.mem_ofPred_eq]
     constructor
     · rintro (hEq | ⟨h1, h2 | ⟨i, hi1, hi2, hi3⟩⟩)
       · exact Or.inl hEq

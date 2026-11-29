@@ -18,13 +18,14 @@ open scoped ENNReal Classical
 variable {V : Type*} {G : SimpleGraph V} [G.LocallyFinite]
 variable [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V]
 
+omit [MeasurableSingletonClass V] [Countable V] in
 /-- A set of trajectories has the same probability under the joint law and under
 the law of the walk. -/
 theorem jointLaw_walk_set [Infinite V] (ν : Measure ℝ) [IsProbabilityMeasure ν]
     (x : V) {S : Set (ℕ → V)} (_hS : MeasurableSet S) :
     RWRS.jointLaw G ν x {z : (V → ℝ) × (ℕ → V) | z.2 ∈ S} = RWRS.walkLaw G x S := by
-  haveI : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
-  haveI : IsProbabilityMeasure (RWRS.walkLaw G x) := by rw [walkLaw_eq_lib]; infer_instance
+  have : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
+  have : IsProbabilityMeasure (RWRS.walkLaw G x) := by rw [walkLaw_eq_lib]; infer_instance
   have hset : {z : (V → ℝ) × (ℕ → V) | z.2 ∈ S} = (Set.univ : Set (V → ℝ)) ×ˢ S := by
     ext z; simp
   rw [RWRS.jointLaw, hset, MeasureTheory.Measure.prod_prod, measure_univ, one_mul]

@@ -94,7 +94,7 @@ theorem walkLaw_polyGood_compl_le (o x : V) (α δ : ℝ) (k R : ℕ) :
     rw [Set.compl_inter]
     congr 1
     ext X
-    simp only [Set.mem_compl_iff, Set.mem_setOf_eq, not_lt]
+    simp only [Set.mem_compl_iff, Set.mem_ofPred_eq, not_lt]
   rw [hset]
   exact measure_union_le _ _
 

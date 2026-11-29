@@ -29,8 +29,8 @@ theorem ae_conditional_isErgodicNet_of_path_information (Q : Measure (Net 0))
   let A₀ : Set (ℕ → RootedBallClass) := (fun x => x 0) ⁻¹' A
   let F : (ℕ → RootedBallClass) → ℝ := A₀.indicator (fun _ => 1)
   let L := LatticeProb.bLimsup rootedClassPathShift F
-  haveI : IsProbabilityMeasure ν := isProbabilityMeasure_goodNetClassLaw Q hgood
-  haveI : IsProbabilityMeasure P := isProbabilityMeasure_rootedClassPathLaw ν
+  have : IsProbabilityMeasure ν := isProbabilityMeasure_goodNetClassLaw Q hgood
+  have : IsProbabilityMeasure P := isProbabilityMeasure_rootedClassPathLaw ν
   have hAm : MeasurableSet A := by
     have hh : MeasurableSet[MeasurableSpace.generateFrom C] A :=
       MeasurableSpace.measurableSet_generateFrom hA

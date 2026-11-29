@@ -95,8 +95,8 @@ theorem lintegral_scenery_rpow [Infinite V] (_hG : G.Connected) (ν : Measure �
         ∂(RWRS.jointLaw G ν x)
       = RWRS.centeredMoment ν m p := by
   classical
-  haveI : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
-  haveI : IsProbabilityMeasure (RWRS.walkLaw G x) := by
+  have : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
+  have : IsProbabilityMeasure (RWRS.walkLaw G x) := by
     rw [walkLaw_eq_lib]; infer_instance
   have hmeas : Measurable fun z : (V → ℝ) × (ℕ → V) =>
       ENNReal.ofReal (|z.1 (z.2 j) - m| ^ p) := by
@@ -126,7 +126,7 @@ theorem lintegral_dyadicY_rpow_le [Infinite V] (hG : G.Connected) {d : ℕ}
         ∂(RWRS.jointLaw G ν x)
       ≤ ENNReal.ofReal (((2 : ℝ) ^ (k + 1)) ^ p) * RWRS.centeredMoment ν m p := by
   classical
-  haveI : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
+  have : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
   set N : ℕ := 2 ^ (k + 1) with hN
   have hN1 : 1 ≤ N := Nat.one_le_two_pow
   have hNcast : ((N : ℕ) : ℝ) = (2 : ℝ) ^ (k + 1) := by rw [hN]; push_cast; ring

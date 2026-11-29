@@ -52,7 +52,7 @@ theorem meas_ge_le_sq_integral {P : Measure Ω} [IsProbabilityMeasure P] (Y : Ω
   have hsub : {ω | s ≤ |Y ω|}
       ⊆ {ω | ENNReal.ofReal (s ^ 2) ≤ ENNReal.ofReal (Y ω ^ 2)} := by
     intro ω hω
-    simp only [Set.mem_setOf_eq] at hω
+    simp only [Set.mem_ofPred_eq] at hω
     refine ENNReal.ofReal_le_ofReal ?_
     have habs : |Y ω| ^ 2 = Y ω ^ 2 := sq_abs (Y ω)
     have hmono : s ^ 2 ≤ |Y ω| ^ 2 := by nlinarith [abs_nonneg (Y ω), hs.le, hω]

@@ -53,9 +53,9 @@ theorem RWRS.Frozen.subcritical [Infinite V] [MeasurableSpace V] [MeasurableSing
       ∀ x : V, ∀ᵐ ξ ∂(RWRS.iidLaw V ν), RWRS.supStopValue G ξ x ≠ ⊤)
 -- FROZEN-STATEMENT-END
 := by
-  haveI := hν
-  haveI : Countable V := RWRS.Support.countable_of_connected hG
-  haveI : DecidableEq V := Classical.decEq V
+  have := hν
+  have : Countable V := RWRS.Support.countable_of_connected hG
+  have : DecidableEq V := Classical.decEq V
   exact ⟨fun q hq1 hq2 => RWRS.Support.lintegral_supPayoff_rpow_ne_top hG d hd hds
       hspec ν hmean hp hmom hq1 hq2,
     fun hgt x => RWRS.Support.ae_supStopValue_ne_top hG d hd hds hspec ν hmean hp

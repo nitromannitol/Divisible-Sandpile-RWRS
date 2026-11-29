@@ -154,7 +154,7 @@ theorem meas_jointLaw_good_lt_dyadicY_le [Infinite V] (hG : G.Connected)
                 * (((2 ^ q.1 : ℕ) : ℝ) * (2 ^ (k + 1) : ℝ) ^ (α + δ)) ^ nn
                   / ((|m| / (d : ℝ) * 2 ^ k + t) / ((k : ℝ) + 1)) ^ (2 * nn))) := by
   classical
-  haveI : IsProbabilityMeasure (RWRS.walkLaw G x) := by rw [walkLaw_eq_lib]; infer_instance
+  have : IsProbabilityMeasure (RWRS.walkLaw G x) := by rw [walkLaw_eq_lib]; infer_instance
   have hmA : MeasurableSet {z : (V → ℝ) × (ℕ → V) | t < RWRS.dyadicY G z.1 m d k z.2} :=
     measurableSet_lt measurable_const (measurable_dyadicY m d k)
   have hmB : MeasurableSet {z : (V → ℝ) × (ℕ → V) | z.2 ∈ RWRS.goodWalk (V := V) α δ k} :=
@@ -178,14 +178,14 @@ theorem meas_jointLaw_good_lt_dyadicY_le [Infinite V] (hG : G.Connected)
             ∩ {z : (V → ℝ) × (ℕ → V) | z.2 ∈ RWRS.goodWalk (V := V) α δ k})
           = {ξ : V → ℝ | t < RWRS.dyadicY G ξ m d k X} := by
         ext ξ
-        simp only [Set.mem_preimage, Set.mem_inter_iff, Set.mem_setOf_eq, hX, and_true]
+        simp only [Set.mem_preimage, Set.mem_inter_iff, Set.mem_ofPred_eq, hX, and_true]
       rw [hpre]
       exact meas_lt_dyadicY_le_good_poly nn hFN hdeg m hint hm hsq hp hmom hc hCp hX d ht
     · have hpre : (fun ξ : V → ℝ => (ξ, X)) ⁻¹'
           ({z : (V → ℝ) × (ℕ → V) | t < RWRS.dyadicY G z.1 m d k z.2}
             ∩ {z : (V → ℝ) × (ℕ → V) | z.2 ∈ RWRS.goodWalk (V := V) α δ k}) = ∅ := by
         ext ξ
-        simp only [Set.mem_preimage, Set.mem_inter_iff, Set.mem_setOf_eq, hX, and_false,
+        simp only [Set.mem_preimage, Set.mem_inter_iff, Set.mem_ofPred_eq, hX, and_false,
           Set.mem_empty_iff_false]
       rw [hpre, measure_empty]
       exact bot_le

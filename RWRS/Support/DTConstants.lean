@@ -104,7 +104,7 @@ theorem exists_eps_pos_mass [IsProbabilityMeasure ν]
       exact neg_le_neg (inv_anti₀ ha hle))
   have hunion : (⋃ n : ℕ, Set.Iic (-((n + 1 : ℕ) : ℝ)⁻¹)) = {z : ℝ | z < 0} := by
     ext z
-    simp only [Set.mem_iUnion, Set.mem_Iic, Set.mem_setOf_eq]
+    simp only [Set.mem_iUnion, Set.mem_Iic, Set.mem_ofPred_eq]
     constructor
     · rintro ⟨n, hn⟩
       have hpos : (0 : ℝ) < ((n + 1 : ℕ) : ℝ)⁻¹ := by positivity

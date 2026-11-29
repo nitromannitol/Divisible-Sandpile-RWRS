@@ -47,7 +47,7 @@ theorem supStopValue_le_lintegral_supPayoff [Infinite V] (hG : G.Connected)
     RWRS.supStopValue G ξ x ≤ ∫⁻ X, RWRS.supPayoff G ξ X ∂(RWRS.walkLaw G x) := by
   classical
   have hdeg : ∀ v : V, 0 < G.degree v := fun v => degree_pos hG v
-  haveI : IsProbabilityMeasure (RWRS.walkLaw G x) := by rw [walkLaw_eq_lib]; infer_instance
+  have : IsProbabilityMeasure (RWRS.walkLaw G x) := by rw [walkLaw_eq_lib]; infer_instance
   rw [RWRS.supStopValue]
   refine iSup_le fun n => iSup_le fun a => iSup_le fun ha => ?_
   obtain ⟨τ, hτ, hτn, rfl⟩ := ha
@@ -71,7 +71,7 @@ theorem supStopValue_le_lintegral_supPayoff [Infinite V] (hG : G.Connected)
         exact le_trans h1 (by exact_mod_cast hj)
       have : X j ∈ B := (hBmem (X j)).2 h2
       exact_mod_cast this
-    have htr : exitTrunc (B : Set V) n X = n := by rw [exitTrunc, if_pos hstay]
+    have htr : exitTrunc (B : Set V) n X = n := by rw [exitTrunc, ite_eq_left hstay]
     have hval : τ' X = τ X := by
       simp only [hτ'def, htr]
       exact min_eq_left (hτn X)

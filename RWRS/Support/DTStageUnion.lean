@@ -32,7 +32,7 @@ theorem measure_inter_compl_trapEvent_prod (ν : Measure ℝ) [IsProbabilityMeas
         = (⋂ i, {ξ : V → ℝ | i ∈ Finset.range ℓ → ξ ∈ (trapEvent (C i) ε)ᶜ})
           ∩ (trapEvent (C ℓ) ε)ᶜ := by
       ext ξ
-      simp only [Set.mem_iInter, Set.mem_inter_iff, Set.mem_setOf_eq,
+      simp only [Set.mem_iInter, Set.mem_inter_iff, Set.mem_ofPred_eq,
         Finset.mem_range_succ_iff]
       constructor
       · intro h
@@ -68,7 +68,7 @@ theorem measure_inter_compl_trapEvent_prod (ν : Measure ℝ) [IsProbabilityMeas
         (ξ ∈ ⋂ i, {ξ : V → ℝ | i ∈ Finset.range ℓ → ξ ∈ (trapEvent (C i) ε)ᶜ} ↔
          η ∈ ⋂ i, {η : V → ℝ | i ∈ Finset.range ℓ → η ∈ (trapEvent (C i) ε)ᶜ}) := by
       intro ξ η hxy
-      simp only [Set.mem_iInter, Set.mem_setOf_eq]
+      simp only [Set.mem_iInter, Set.mem_ofPred_eq]
       constructor
       · intro h i hi
         exact (compl_trapEvent_dependsOn (C i) ε ξ η
@@ -95,7 +95,7 @@ theorem measure_union_trapEvent_ge (ν : Measure ℝ) [IsProbabilityMeasure ν]
       = ⋂ i, {ξ : V → ℝ | i ∈ Finset.range ℓ → ξ ∈ (trapEvent (C i) ε)ᶜ} := by
     rw [Set.compl_iUnion]
     ext ξ
-    simp only [Set.mem_iInter, Set.mem_iUnion, Set.mem_compl_iff, Set.mem_setOf_eq,
+    simp only [Set.mem_iInter, Set.mem_iUnion, Set.mem_compl_iff, Set.mem_ofPred_eq,
       Set.mem_iUnion]
 
     exact ⟨fun h i hi hxi => h i ⟨hi, hxi⟩, fun h i ⟨hi, hxi⟩ => h i hi hxi⟩
@@ -109,7 +109,7 @@ theorem measure_union_trapEvent_ge (ν : Measure ℝ) [IsProbabilityMeasure ν]
       ≤ (1 - (ν (Set.Iic (-ε))) ^ M) ^ ℓ := by
     have h0 : ∀ i ∈ Finset.range ℓ,
         (0:ℝ≥0∞) ≤ (1:ℝ≥0∞) - RWRS.iidLaw V ν (trapEvent (C i) ε) := fun i _ => by norm_num
-    have h1 := Finset.prod_le_prod h0 hfac
+    have h1 := Finset.prod_le_prod₀ h0 hfac
     rw [Finset.prod_const, Finset.card_range] at h1
     exact h1
   have hunion : RWRS.iidLaw V ν (⋃ i ∈ Finset.range ℓ, trapEvent (C i) ε)

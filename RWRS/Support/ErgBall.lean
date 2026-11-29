@@ -61,13 +61,13 @@ theorem netBallSet_subset_closedBall {m : ℕ} (N : RWRS.Net m) (r : ℕ) :
       intro i hi
       have hir : i = RWRS.netRoot N := hi
       subst hir
-      simp only [RWRS.closedBall, Set.mem_setOf_eq, Nat.cast_zero, SimpleGraph.edist_self,
+      simp only [RWRS.closedBall, Set.mem_ofPred_eq, Nat.cast_zero, SimpleGraph.edist_self,
         le_refl]
   | succ r ih =>
       intro i hi
       rcases hi with h | ⟨w, hw, hadj⟩
       · have h2 : (RWRS.netGraph N).edist i (RWRS.netRoot N) ≤ (r : ℕ∞) := ih h
-        simp only [RWRS.closedBall, Set.mem_setOf_eq]
+        simp only [RWRS.closedBall, Set.mem_ofPred_eq]
         refine le_trans h2 ?_
         exact_mod_cast Nat.le_succ r
       · have hwr : (RWRS.netGraph N).edist w (RWRS.netRoot N) ≤ (r : ℕ∞) := ih hw
@@ -75,7 +75,7 @@ theorem netBallSet_subset_closedBall {m : ℕ} (N : RWRS.Net m) (r : ℕ) :
           SimpleGraph.edist_eq_one_iff_adj.2 hadj.symm
         have htri := SimpleGraph.edist_triangle (G := RWRS.netGraph N) (u := i) (v := w)
           (w := RWRS.netRoot N)
-        simp only [RWRS.closedBall, Set.mem_setOf_eq]
+        simp only [RWRS.closedBall, Set.mem_ofPred_eq]
         rw [h1] at htri
         refine le_trans htri ?_
         calc (1 : ℕ∞) + (RWRS.netGraph N).edist w (RWRS.netRoot N) ≤ 1 + (r : ℕ∞) := by gcongr
@@ -91,7 +91,7 @@ theorem measurableSet_mem_netBallSet {m : ℕ} (i r : ℕ) :
       have hset : {N : RWRS.Net m | i ∈ netBallSet N 0}
           = (fun N : RWRS.Net m => RWRS.netRoot N) ⁻¹' {i} := by
         ext N
-        simp only [Set.mem_setOf_eq, Set.mem_preimage, Set.mem_singleton_iff]
+        simp only [Set.mem_ofPred_eq, Set.mem_preimage, Set.mem_singleton_iff]
         exact ⟨fun hN => hN.symm, fun hN => hN.symm⟩
       rw [hset]
       exact measurable_netRoot (measurableSet_singleton i)
@@ -101,7 +101,7 @@ theorem measurableSet_mem_netBallSet {m : ℕ} (i r : ℕ) :
             ∪ ⋃ w : ℕ, ({N : RWRS.Net m | w ∈ netBallSet N r}
                 ∩ {N : RWRS.Net m | (RWRS.netGraph N).Adj w i}) := by
         ext N
-        simp only [Set.mem_setOf_eq, Set.mem_union, Set.mem_iUnion, Set.mem_inter_iff]
+        simp only [Set.mem_ofPred_eq, Set.mem_union, Set.mem_iUnion, Set.mem_inter_iff]
         exact ⟨fun hN => hN.imp id (fun ⟨w, hw, hadj⟩ => ⟨w, hw, hadj⟩),
           fun hN => hN.imp id (fun ⟨w, hw, hadj⟩ => ⟨w, hw, hadj⟩)⟩
       rw [hset]
@@ -152,7 +152,7 @@ theorem mem_closedBall_of_not_disjoint {m : ℕ} (N : RWRS.Net m) (v r : ℕ)
     (w := RWRS.netRoot N)
   have h2' : (RWRS.netGraph N).edist v i ≤ (r : ℕ∞) := by
     rwa [SimpleGraph.edist_comm] at h2
-  simp only [RWRS.closedBall, Set.mem_setOf_eq]
+  simp only [RWRS.closedBall, Set.mem_ofPred_eq]
   refine le_trans htri ?_
   calc (RWRS.netGraph N).edist v i + (RWRS.netGraph N).edist i (RWRS.netRoot N)
       ≤ (r : ℕ∞) + (r : ℕ∞) := by gcongr

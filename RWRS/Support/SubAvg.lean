@@ -69,7 +69,7 @@ theorem lintegral_localTimeOn_rpow [Infinite V] (hG : G.Connected)
     rw [walkExp_eq_lib, walkLaw_eq_lib]
     exact LatticeProb.Graph.walkExp_eq_integral hdeg b x _ hmeas _ hbdd
       (dependsUpTo_localTimeOn a b v r)
-  haveI : IsProbabilityMeasure (RWRS.walkLaw G x) := by
+  have : IsProbabilityMeasure (RWRS.walkLaw G x) := by
     rw [walkLaw_eq_lib]; infer_instance
   have hint : Integrable (fun X : ℕ → V => ((localTimeOn a b v X : ℕ) : ℝ) ^ r)
       (RWRS.walkLaw G x) :=

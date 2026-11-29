@@ -35,11 +35,11 @@ theorem adj_stepTo {x : V} (hx : 0 < G.degree x) {u : ℝ} (h0 : 0 ≤ u) (h1 : 
 /-- **Almost every driver has all its instructions in `[0,1)`.** -/
 theorem ae_driverLaw_mem_Ico :
     ∀ᵐ ω ∂(RWRS.driverLaw), ∀ k : ℕ, ω k ∈ Set.Ico (0:ℝ) 1 := by
-  haveI hprob : IsProbabilityMeasure (RWRS.stepLaw) := by
+  have hprob : IsProbabilityMeasure (RWRS.stepLaw) := by
     constructor
     rw [RWRS.stepLaw, Measure.restrict_apply_univ, Real.volume_Ico]
     norm_num
-  haveI : ∀ i : ℕ, IsProbabilityMeasure ((fun _ : ℕ => RWRS.stepLaw) i) := fun _ => hprob
+  have : ∀ i : ℕ, IsProbabilityMeasure ((fun _ : ℕ => RWRS.stepLaw) i) := fun _ => hprob
   refine (MeasureTheory.ae_all_iff).2 fun k => ?_
   have hmap : (RWRS.driverLaw).map (fun ω : ℕ → ℝ => ω k) = RWRS.stepLaw :=
     Measure.infinitePi_map_eval (fun _ : ℕ => RWRS.stepLaw) k
@@ -91,7 +91,7 @@ theorem ae_edist_le (hdeg : ∀ v : V, 0 < G.degree v) (o : V) :
     have heq : {X : ℕ → V | ∀ k : ℕ, G.edist (X k) o ≤ (k : ℕ∞)}
         = ⋂ k : ℕ, (fun X : ℕ → V => X k) ⁻¹' {v : V | G.edist v o ≤ (k : ℕ∞)} := by
       ext X
-      simp only [Set.mem_setOf_eq, Set.mem_iInter, Set.mem_preimage]
+      simp only [Set.mem_ofPred_eq, Set.mem_iInter, Set.mem_preimage]
     rw [heq]
     exact MeasurableSet.iInter fun k =>
       (measurable_pi_apply k) (Set.to_countable _).measurableSet

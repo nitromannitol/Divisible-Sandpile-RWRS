@@ -152,7 +152,7 @@ theorem stageOK_of_constrained (r : ℕ) (C : V → Finset V) (K : Finset V) {N 
         refine ⟨?_, ?_, ?_⟩
         · rw [ht1]; exact_mod_cast hfindlt
         · rw [ht1]
-          simp only [ENat.toNat_coe]
+          simp only [ENat.toNat_natCast]
           exact hfindin
         · rw [ht2]
           rw [hstepsnd, hsInfeq] at hC2

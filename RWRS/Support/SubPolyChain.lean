@@ -47,12 +47,13 @@ theorem lintegral_supPayoff_zetaField_le [Infinite V] (hG : G.Connected) {d : �
   exact lintegral_tsum fun k =>
     (measurable_dyadicY_zetaField (G := G) ρ M m t d k).ennreal_ofReal.aemeasurable
 
+omit [MeasurableSingletonClass V] [Countable V] in
 /-- The joint integral is the scenery average of the walk average. -/
 theorem lintegral_jointLaw_eq (ρ : Measure ℝ) [IsProbabilityMeasure ρ] (o : V)
     {F : (V → ℝ) × (ℕ → V) → ℝ≥0∞} (hF : Measurable F) :
     (∫⁻ z, F z ∂(RWRS.jointLaw G ρ o))
       = ∫⁻ ξ, (∫⁻ X, F (ξ, X) ∂(RWRS.walkLaw G o)) ∂(RWRS.iidLaw V ρ) := by
-  haveI : IsProbabilityMeasure (RWRS.walkLaw G o) := by rw [walkLaw_eq_lib]; infer_instance
+  have : IsProbabilityMeasure (RWRS.walkLaw G o) := by rw [walkLaw_eq_lib]; infer_instance
   rw [RWRS.jointLaw]
   exact MeasureTheory.lintegral_prod _ hF.aemeasurable
 
@@ -65,8 +66,8 @@ theorem ae_supStopValue_ne_top_of_lintegral [Infinite V] [IsProbabilityMeasure �
     (hfin : (∫⁻ z, RWRS.supPayoff G (zetaField ρ M m t z.1) z.2
         ∂(RWRS.jointLaw G ρ o)) ≠ ⊤) :
     ∀ᵐ ξ ∂(RWRS.iidLaw V ρ), (∀ v : V, ξ v ≤ t v) → RWRS.supStopValue G ξ o ≠ ⊤ := by
-  haveI : IsProbabilityMeasure (RWRS.walkLaw G o) := by rw [walkLaw_eq_lib]; infer_instance
-  haveI : IsProbabilityMeasure (RWRS.iidLaw V ρ) := instIsProbabilityMeasureIid ρ
+  have : IsProbabilityMeasure (RWRS.walkLaw G o) := by rw [walkLaw_eq_lib]; infer_instance
+  have : IsProbabilityMeasure (RWRS.iidLaw V ρ) := instIsProbabilityMeasureIid ρ
   have hmeas : Measurable fun z : (V → ℝ) × (ℕ → V) =>
       RWRS.supPayoff G (zetaField ρ M m t z.1) z.2 := by
     have h := (measurable_supPayoff_prod (G := G)).comp (measurable_zetaField_prod ρ M m t)
@@ -96,7 +97,7 @@ theorem measure_stabilizes_eq_one_of_ae_supStopValue [Infinite V] (hG : G.Connec
     (h : ∀ v : V, ∀ᵐ ξ ∂(RWRS.iidLaw V (ν.map (fun z : ℝ => z - 1))),
       RWRS.supStopValue G ξ v ≠ ⊤) :
     RWRS.iidLaw V ν {σ : V → ℝ | RWRS.Stabilizes G σ} = 1 := by
-  haveI : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
+  have : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
   have hexcm : Measurable fun σ : V → ℝ => RWRS.excess σ :=
     Measurable.of_eval fun w => (measurable_pi_apply w).sub_const 1
   have hmapexc : (RWRS.iidLaw V ν).map (fun σ : V → ℝ => RWRS.excess σ)

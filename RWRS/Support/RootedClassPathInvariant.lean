@@ -26,7 +26,7 @@ theorem ae_classRerootKernel_mem_iff {D : Set RootedBallClass}
       rw [classRerootKernel_apply_of_invariantSigma hD, Set.indicator_of_notMem hc]
     have h : ∀ᵐ d ∂classRerootKernel c, d ∉ D := by
       apply ae_iff.mpr
-      simpa only [not_not, Set.setOf_mem_eq] using hzero
+      simpa only [not_not, Set.ofPred_mem_eq] using hzero
     exact h.mono fun _ hd => ⟨fun hd' => (hd hd').elim, fun hc' => (hc hc').elim⟩
 
 /-- The membership of an invariant event agrees at consecutive times almost surely. -/

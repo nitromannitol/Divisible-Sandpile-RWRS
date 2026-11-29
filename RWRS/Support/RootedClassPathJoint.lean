@@ -17,8 +17,7 @@ theorem rootedClassPathLaw_prefix_compProd_traj (ν : Measure RootedBallClass)
     (rootedClassPathLaw ν).map (frestrictLe n) ⊗ₘ Kernel.traj (X := fun _ => RootedBallClass) rootedClassPathStep n =
       (rootedClassPathLaw ν).map (fun x => (frestrictLe n x, x)) := by
   let μ₀ := ν.map (MeasurableEquiv.piUnique (fun _ : Finset.Iic 0 => RootedBallClass)).symm
-  haveI : IsProbabilityMeasure μ₀ := Measure.isProbabilityMeasure_map
-    (MeasurableEquiv.piUnique (fun _ : Finset.Iic 0 => RootedBallClass)).symm.measurable.aemeasurable
+  have : IsProbabilityMeasure μ₀ := inferInstance
   have hF : Measurable (fun x : ℕ → RootedBallClass => (frestrictLe n x, x)) :=
     (measurable_frestrictLe n).prodMk measurable_id
   have hk : (Kernel.id ×ₖ Kernel.traj (X := fun _ => RootedBallClass) rootedClassPathStep n) ∘ₖ

@@ -67,12 +67,12 @@ theorem integrable_trapPotential_cappedRule (ν : Measure ℝ)
     · subst hn
       have : {ξ' : V → ℝ | trapRuleCapped G r C ℓ K N ε ξ' X = 0}
           = {ξ' : V → ℝ | trapRuleCapped G r C ℓ K N ε ξ' X ≤ 0} := by
-        ext ξ'; simp only [Set.mem_setOf_eq]; omega
+        ext ξ'; simp only [Set.mem_ofPred_eq]; omega
       rw [this]; exact measurableSet_trapRuleCapped_le r C ℓ K N ε X 0
     · have : {ξ' : V → ℝ | trapRuleCapped G r C ℓ K N ε ξ' X = n}
           = {ξ' : V → ℝ | trapRuleCapped G r C ℓ K N ε ξ' X ≤ n}
               ∩ {ξ' : V → ℝ | trapRuleCapped G r C ℓ K N ε ξ' X ≤ n - 1}ᶜ := by
-        ext ξ'; simp only [Set.mem_inter_iff, Set.mem_compl_iff, Set.mem_setOf_eq]; omega
+        ext ξ'; simp only [Set.mem_inter_iff, Set.mem_compl_iff, Set.mem_ofPred_eq]; omega
       rw [this]
       exact (measurableSet_trapRuleCapped_le r C ℓ K N ε X n).inter
         (MeasurableSet.compl (measurableSet_trapRuleCapped_le r C ℓ K N ε X (n - 1)))

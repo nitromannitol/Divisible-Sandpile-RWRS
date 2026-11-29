@@ -58,9 +58,9 @@ theorem rootedClassPathLaw_shift_prefix (ν : Measure RootedBallClass)
       ((rootedClassPathLaw ν).map rootedClassPathShift).map
         (fun x => (frestrictLe n x, x (n + 1))) := by
   let P := rootedClassPathLaw ν
-  haveI : IsProbabilityMeasure P := isProbabilityMeasure_rootedClassPathLaw ν
-  haveI : IsProbabilityMeasure (P.map (frestrictLe (n + 1))) :=
-    Measure.isProbabilityMeasure_map (measurable_frestrictLe (n + 1)).aemeasurable
+  have : IsProbabilityMeasure P := isProbabilityMeasure_rootedClassPathLaw ν
+  have : IsProbabilityMeasure (P.map (frestrictLe (n + 1))) :=
+    inferInstance
   have h := map_compProd_comap (P.map (frestrictLe (n + 1)))
     (rootedClassPathStep n) (rootedClassPrefixShift n) (measurable_rootedClassPrefixShift n)
   rw [← rootedClassPathStep_succ_eq_comap, rootedClassPathLaw_prefix ν (n + 1)] at h

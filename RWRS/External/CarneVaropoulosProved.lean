@@ -48,7 +48,7 @@ theorem carne_walkLaw_eq_heat {V : Type*} {G : SimpleGraph V} [G.LocallyFinite]
     RWRS.walkLaw G x {X : ℕ → V | X n = y} =
       ENNReal.ofReal (RWRS.heat G n x y) := by
   classical
-  letI : Countable V := RWRS.Support.countable_of_connected hG
+  let : Countable V := RWRS.Support.countable_of_connected hG
   have hdeg : ∀ v : V, 0 < G.degree v := by
     intro v
     rw [SimpleGraph.degree_pos_iff_exists_adj]
@@ -1693,7 +1693,7 @@ theorem carne_heat_bound {V : Type*} {G : SimpleGraph V}
     apply Finset.sum_le_sum
     intro k hk
     by_cases hgood : (G.dist x y : ℤ) ≤ |k|
-    · simp only [if_pos hgood]
+    · simp only [ite_eq_left hgood]
       rw [abs_mul, abs_of_nonneg (LatticeProb.srwHeat_nonneg n ![k])]
       calc
         LatticeProb.srwHeat 1 n ![k] *
@@ -1703,7 +1703,7 @@ theorem carne_heat_bound {V : Type*} {G : SimpleGraph V}
             (carne_cheb_delta_coeff_le hG hdeg x y k.natAbs)
             (LatticeProb.srwHeat_nonneg n ![k])
         _ = a * LatticeProb.srwHeat 1 n ![k] := by ring_nf
-    · simp only [if_neg hgood]
+    · simp only [ite_eq_right hgood]
       simp [hzero k hgood]
   have hfilter :
       (∑ k ∈ S, if (G.dist x y : ℤ) ≤ |k| then

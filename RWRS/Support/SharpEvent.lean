@@ -80,7 +80,7 @@ theorem three_quarters_le_background (hG : G.Connected) (o : V) {μ : ℝ}
     (hHb : H * (2 * t) * (4 * M ^ 2) ≤ t ^ 2 / 128) :
     (3 : ℝ) / 4 ≤ (RWRS.iidLaw V ν {σ : V → ℝ | (∑ u ∈ (reach G o n).erase v,
       RWRS.greenTime G n o u * (σ u - μ)) ∈ {y : ℝ | -t ≤ y}}).toReal := by
-  haveI : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
+  have : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
   set S : Finset V := (reach G o n).erase v with hS
   set w : V → ℝ := fun u => RWRS.greenTime G n o u with hw
   have hw0 : ∀ u, 0 ≤ w u := fun u => RWRS.Support.greenTime_nonneg n o u
@@ -106,7 +106,7 @@ theorem three_quarters_le_background (hG : G.Connected) (o : V) {μ : ℝ}
       (measurable_id.sub_const μ)) measurableSet_Iio
   have hcompl : {σ : V → ℝ | (∑ u ∈ S, w u * (σ u - μ)) ∈ {y : ℝ | -t ≤ y}} = Eᶜ := by
     ext σ
-    simp [hE, Set.mem_setOf_eq, not_lt]
+    simp [hE, Set.mem_ofPred_eq, not_lt]
   rw [hcompl, prob_compl_eq_one_sub hEmeas]
   have hle : RWRS.iidLaw V ν E ≤ ENNReal.ofReal (1 / 4) := hbad
   have hone : (1 : ℝ≥0∞) - ENNReal.ofReal (1 / 4) ≤ 1 - RWRS.iidLaw V ν E :=
@@ -137,7 +137,7 @@ theorem meas_odometer_ge (hG : G.Connected) (o : V) {μ : ℝ}
     ENNReal.ofReal (9 / 128 * min (((ballFinset G o R).card : ℝ)
         * (ν {z : ℝ | K * (t : ℝ) ^ α ≤ z}).toReal) 1)
       ≤ RWRS.iidLaw V ν {σ : V → ℝ | ((t : ℕ) : ℝ≥0∞) + 1 ≤ RWRS.odometerLimit G σ o} := by
-  haveI : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
+  have : IsProbabilityMeasure (RWRS.iidLaw V ν) := instIsProbabilityMeasureIid ν
   set n : ℕ := 2 * t with hn
   set m : ℝ := K * (t : ℝ) ^ α with hm
   set s : Set ℝ := {z : ℝ | m ≤ z} with hsdef

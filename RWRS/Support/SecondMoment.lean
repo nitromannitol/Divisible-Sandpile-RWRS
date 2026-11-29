@@ -36,7 +36,7 @@ theorem subset_one_le_of_pos_mean (Z : Ω → ℝ)
     (hint : ∀ ω, ∃ k : ℕ, Z ω = (k : ℝ)) {m : ℝ} (hm : 0 < m) :
     {ω | m / 2 ≤ Z ω} ⊆ {ω | 1 ≤ Z ω} := by
   intro ω hω
-  simp only [Set.mem_setOf_eq] at hω ⊢
+  simp only [Set.mem_ofPred_eq] at hω ⊢
   obtain ⟨k, hk⟩ := hint ω
   rw [hk] at hω ⊢
   have hk0 : k ≠ 0 := by

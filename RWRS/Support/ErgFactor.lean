@@ -55,7 +55,7 @@ theorem integral_markIid_mark_mul (Q : Measure (RWRS.Net 0)) [IsProbabilityMeasu
     {w : RWRS.Net 0 → ℝ} (hw : Measurable w) (hfi : Integrable f ν) (hwi : Integrable w Q) :
     (∫ M, f (RWRS.netConfig M (RWRS.netRoot M)) * w (RWRS.forgetMarks M) ∂(RWRS.markIid Q ν))
       = (∫ z, f z ∂ν) * ∫ N, w N ∂Q := by
-  haveI := instIsProbabilityMeasureIidLaw (V := ℕ) ν
+  have := instIsProbabilityMeasureIidLaw (V := ℕ) ν
   have hmeas : Measurable fun M : RWRS.Net 1 =>
       f (RWRS.netConfig M (RWRS.netRoot M)) * w (RWRS.forgetMarks M) :=
     (hf.comp measurable_netConfig_root).mul (hw.comp measurable_forgetMarks)

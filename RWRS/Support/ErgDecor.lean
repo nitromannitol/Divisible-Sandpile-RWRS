@@ -79,7 +79,7 @@ theorem lintegral_ballAvg_mul (ν : Measure ℝ) [IsProbabilityMeasure ν] (r : 
     ∫⁻ ξ, ballAvg ν r h N ξ * ballAvg ν r h (RWRS.netReroot N v) ξ ∂(RWRS.iidLaw ℕ ν)
       = (∫⁻ ξ, ballAvg ν r h N ξ ∂(RWRS.iidLaw ℕ ν))
         * ∫⁻ ξ, ballAvg ν r h (RWRS.netReroot N v) ξ ∂(RWRS.iidLaw ℕ ν) := by
-  haveI : IsProbabilityMeasure (RWRS.iidLaw ℕ ν) := instIsProbabilityMeasureIidLaw ν
+  have : IsProbabilityMeasure (RWRS.iidLaw ℕ ν) := instIsProbabilityMeasureIidLaw ν
   have hg : Measurable (ballAvg ν r h N) := measurable_ballAvg_fixed ν r hm N
   have hk : Measurable (ballAvg ν r h (RWRS.netReroot N v)) :=
     measurable_ballAvg_fixed ν r hm (RWRS.netReroot N v)

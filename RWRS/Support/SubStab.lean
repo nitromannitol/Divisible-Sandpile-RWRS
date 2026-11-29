@@ -119,8 +119,8 @@ theorem extMean_map_sub_one_lt (ν : Measure ℝ) [IsProbabilityMeasure ν]
       ne_top_of_le_ne_top hp (posPart_map_sub_one_le ν)
     have hn'' : RWRS.negPart (ν.map (fun z : ℝ => z - 1)) ≠ ⊤ :=
       negPart_map_sub_one_ne_top ν hn
-    haveI : IsProbabilityMeasure (ν.map (fun z : ℝ => z - 1)) :=
-      Measure.isProbabilityMeasure_map (measurable_id.sub_const 1).aemeasurable
+    have : IsProbabilityMeasure (ν.map (fun z : ℝ => z - 1)) :=
+      inferInstance
     have hint : Integrable (fun z : ℝ => z) ν := integrable_id_of_finite hp hn
     have hint' : Integrable (fun z : ℝ => z) (ν.map (fun z : ℝ => z - 1)) :=
       integrable_id_of_finite hp' hn''
@@ -163,8 +163,8 @@ theorem lintegral_odometerLimit_rpow_ne_top [Infinite V] [MeasurableSpace V]
   classical
   have hq0 : (0:ℝ) < q := lt_of_lt_of_le zero_lt_one hq1
   set ν' : Measure ℝ := ν.map (fun z : ℝ => z - 1) with hν'def
-  haveI : IsProbabilityMeasure ν' :=
-    Measure.isProbabilityMeasure_map (measurable_id.sub_const 1).aemeasurable
+  have : IsProbabilityMeasure ν' :=
+    inferInstance
   have hmean' : RWRS.extMean ν' < 0 := extMean_map_sub_one_lt ν hmean
   have hmom' : RWRS.posMoment ν' p ≠ ⊤ :=
     ne_top_of_le_ne_top hmom (posMoment_map_sub_one_le ν (by linarith))
@@ -178,7 +178,7 @@ theorem lintegral_odometerLimit_rpow_ne_top [Infinite V] [MeasurableSpace V]
   have hbig := lintegral_supPayoff_rpow_ne_top (G := G) hG d hbd
     (by norm_num : (0:ℝ) < 1) hsp ν' hmean' hpds hmom' hq1 hqθ
   refine ne_top_of_le_ne_top hbig (iSup_le fun v => ?_)
-  haveI : IsProbabilityMeasure (RWRS.walkLaw G v) := by rw [walkLaw_eq_lib]; infer_instance
+  have : IsProbabilityMeasure (RWRS.walkLaw G v) := by rw [walkLaw_eq_lib]; infer_instance
   have hstep : ∀ σ : V → ℝ, RWRS.odometerLimit G σ v ^ q
       ≤ ∫⁻ X, RWRS.supPayoff G (RWRS.excess σ) X ^ q ∂(RWRS.walkLaw G v) := by
     intro σ

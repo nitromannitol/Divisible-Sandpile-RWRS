@@ -100,7 +100,7 @@ theorem uncCentre_admissible (G : SimpleGraph V) [G.LocallyFinite] (r : ℕ)
       Admissible G r (uncStageState G r C X i).2 (X m)
     · obtain ⟨h1, _⟩ := uncTime_succ_of_ex G r C X i htop hex
       rw [h1]
-      rw [ENat.toNat_coe]
+      rw [ENat.toNat_natCast]
       exact (Nat.find_spec hex).2
     · exact absurd (uncTime_succ_of_nex G r C X i hex).1 hfin
 

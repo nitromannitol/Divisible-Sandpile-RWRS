@@ -611,7 +611,7 @@ theorem evariance_value_le (hES : RWRS.External.EfronStein V) (hG : G.Connected)
     (hν : IsProbabilityMeasure ν) (h0 : extMean ν = 0) (hsq : evar ν < ⊤) (n : ℕ) (o : V) :
     evariance (fun ξ : V → ℝ => value G ξ n o) (iidLaw V ν) ≤ evar ν * fluct G n o := by
   classical
-  haveI := hν
+  have := hν
   refine (hES ν hν (fun ξ : V → ℝ => value G ξ n o) (measurable_value hG n o)
     (integrable_value_sq hG (integrable_sq_of_evar h0 hsq) n o)).trans ?_
   have hterm : ∀ v : V,
@@ -706,7 +706,7 @@ theorem measurableSet_supMeanPayoff_top' (hG : G.Connected) (o : V) :
       = (fun ξ : V → ℝ => (fun u => ξ u + 1)) ⁻¹'
         {σ : V → ℝ | supMeanPayoff G (excess σ) o = ⊤} := by
     ext ξ
-    simp only [Set.mem_preimage, Set.mem_setOf_eq, excess_add_one]
+    simp only [Set.mem_preimage, Set.mem_ofPred_eq, excess_add_one]
   rw [heq]
   exact measurable_shift (measurableSet_supMeanPayoff_top hG o)
 
@@ -720,7 +720,7 @@ theorem measure_supMeanPayoff_top_zero_or_one (hVF : RWRS.External.VoltageFuncti
   refine LatticeProb.measure_zero_or_one_of_exchangeable ν
     (measurableSet_supMeanPayoff_top' hG o) fun π hπ => ?_
   ext ξ
-  simp only [Set.mem_preimage, Set.mem_setOf_eq]
+  simp only [Set.mem_preimage, Set.mem_ofPred_eq]
   have h := supMeanPayoff_perm_iff hVF hG (fun u => ξ u + 1) π hπ o
   rw [excess_add_one (fun v => ξ (π v)), excess_add_one ξ] at h
   exact h
@@ -741,7 +741,7 @@ theorem measureReal_ge_half_mean {Ω : Type*} [MeasurableSpace Ω] {P : Measure 
   have hpz := paley_zygmund Z hZ0 hZ hZ2 (1 / 2) (by norm_num) (by norm_num) hA
   have hsub : {ω | (1 / 2 : ℝ) * ∫ ω, Z ω ∂P ≤ Z ω} ⊆ {ω | m / 2 ≤ Z ω} := by
     intro ω hω
-    simp only [Set.mem_setOf_eq] at hω ⊢
+    simp only [Set.mem_ofPred_eq] at hω ⊢
     linarith
   have hmono : (P {ω | (1 / 2 : ℝ) * ∫ ω, Z ω ∂P ≤ Z ω}).toReal
       ≤ (P {ω | m / 2 ≤ Z ω}).toReal :=
@@ -773,7 +773,7 @@ and finiteness of `evar ν`. -/
 theorem memLp_value (hES : RWRS.External.EfronStein V) (hG : G.Connected)
     (hν : IsProbabilityMeasure ν) (h0 : extMean ν = 0) (hsq : evar ν < ⊤) (n : ℕ) (o : V) :
     MemLp (fun ξ : V → ℝ => value G ξ n o) 2 (iidLaw V ν) := by
-  haveI := hν
+  have := hν
   refine (evariance_lt_top_iff_memLp (measurable_value hG n o).aestronglyMeasurable).1 ?_
   refine lt_of_le_of_lt (evariance_value_le hES hG hν h0 hsq n o) ?_
   exact ENNReal.mul_lt_top hsq (lt_top_iff_ne_top.2 (fluct_ne_top n o))
@@ -785,7 +785,7 @@ theorem variance_value_le (hES : RWRS.External.EfronStein V) (hG : G.Connected)
     (hν : IsProbabilityMeasure ν) (h0 : extMean ν = 0) (hsq : evar ν < ⊤) (n : ℕ) (o : V) :
     variance (fun ξ : V → ℝ => value G ξ n o) (iidLaw V ν)
       ≤ (∫ z, z ^ 2 ∂ν) * sumSq G n o := by
-  haveI := hν
+  have := hν
   have hm2 : (0 : ℝ) ≤ ∫ z, z ^ 2 ∂ν :=
     integral_nonneg (μ := ν) (f := fun z : ℝ => z ^ 2) fun z => sq_nonneg z
   have hSig : (0 : ℝ) ≤ sumSq G n o := sumSq_nonneg n o
@@ -833,7 +833,7 @@ theorem exists_critical_constants (hES : RWRS.External.EfronStein V) (hG : G.Con
             {ξ : V → ℝ | ENNReal.ofReal c₁ * fluct G n o ^ (2⁻¹ : ℝ)
               ≤ ENNReal.ofReal (value G ξ n o)} := by
   classical
-  haveI := hν
+  have := hν
   have hint : Integrable (fun z : ℝ => z) ν := integrable_id_of_extMean_zero h0
   obtain ⟨M, hM, hMvar, hMlt⟩ := exists_good_trunc h0 hsq hvar
   set cM : ℝ := cStar * Real.sqrt (tVar ν M) - Real.sqrt (tTail ν M) with hcM
@@ -894,7 +894,7 @@ theorem exists_critical_constants (hES : RWRS.External.EfronStein V) (hG : G.Con
       ⊆ {ξ : V → ℝ | ENNReal.ofReal (cM / 2) * fluct G n o ^ (2⁻¹ : ℝ)
           ≤ ENNReal.ofReal (value G ξ n o)} := by
     intro ξ hξ
-    simp only [Set.mem_setOf_eq] at hξ ⊢
+    simp only [Set.mem_ofPred_eq] at hξ ⊢
     rw [ofReal_sqrt_sumSq, ← ENNReal.ofReal_mul (by positivity)]
     refine ENNReal.ofReal_le_ofReal ?_
     calc cM / 2 * Real.sqrt (sumSq G n o) = cM * Real.sqrt (sumSq G n o) / 2 := by ring
@@ -915,7 +915,7 @@ theorem ae_supMeanPayoff_top_critical
     (hSigma : Tendsto (fun n : ℕ => fluct G n o) atTop (𝓝 ⊤)) :
     ∀ᵐ ξ ∂(iidLaw V ν), supMeanPayoff G ξ o = ⊤ := by
   classical
-  haveI := hν
+  have := hν
   have hint : Integrable (fun z : ℝ => z) ν := integrable_id_of_extMean_zero h0
   have hint2 : Integrable (fun z : ℝ => z ^ 2) ν := integrable_sq_of_evar h0 hsq
   have hz : ∫ z, z ∂ν = 0 := integral_id_zero h0
@@ -992,7 +992,7 @@ theorem ae_supMeanPayoff_top_critical
     have hsub : {ξ : V → ℝ | cM * Real.sqrt (sumSq G n o) / 2
         ≤ max (meanPayoff G ξ n o) 0} ⊆ A n := by
       intro ξ hξ
-      simp only [Set.mem_setOf_eq, hA] at hξ ⊢
+      simp only [Set.mem_ofPred_eq, hA] at hξ ⊢
       rcases le_total (meanPayoff G ξ n o) 0 with h | h
       · rw [max_eq_right h] at hξ; linarith
       · rwa [max_eq_left h] at hξ
