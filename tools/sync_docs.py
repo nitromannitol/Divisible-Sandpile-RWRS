@@ -134,15 +134,17 @@ def status_block(nodes: list[dict]) -> str:
     paper_sealed = sum(n["id"].startswith("N-") and n["state"] in PROVED_STATES
                        for n in nodes)
     stated = counts["FROZEN"]
-    sentence = (f"{len(nodes)} statements are listed in `ledger/manifest.yaml`. {proved} are proved: "
+    all_proved = bool(stated) and len(bridges) == stated
+    if all_proved:
+        proved += stated
+    sentence = (f"{len(nodes)} statements are listed in `ledger/manifest.yaml`. "
+                f"{'All are' if all_proved and proved == len(nodes) else f'{proved} are'} proved: "
                 f"{paper_sealed} statements of the paper and {proved - paper_sealed} results of "
                 "other works that the paper quotes")
-    if stated:
+    if stated and not all_proved:
         sentence += (f". The remaining {'one is a result of another work' if stated == 1 else f'{stated} are results of other works'} "
                      "that the statements using "
                      f"{'it take' if stated == 1 else 'them take'} as a hypothesis")
-        if len(bridges) == stated:
-            sentence += f"; a separate theorem proves {'it' if stated == 1 else 'them'}"
     other = [f"{count} {state}" for state, count in sorted(counts.items())
              if state not in {*PROVED_STATES, "FROZEN"}]
     if other:
@@ -159,13 +161,10 @@ def status_block(nodes: list[dict]) -> str:
             "See [the certificate](CERTIFICATE.md) for their scope."]
     if bridges:
         body += ["", "Results of other works proved by a separate theorem: " + ", ".join(
-            f"`{b['export']}` (in `{b['file']}`)" for _, b in sorted(bridges.items())) + ".",
-            "The statements that take it as a hypothesis are restated without it by applying "
-            "that theorem."]
+            f"`{b['export']}` (in `{b['file']}`)" for _, b in sorted(bridges.items())) + "."]
     if proved_cited:
         body += ["", "Results of other works proved outright: " + ", ".join(
-            f"`{n['export']}`" for n in proved_cited) + ".",
-            "No statement takes any of them as a hypothesis."]
+            f"`{n['export']}`" for n in proved_cited) + "."]
     names = unconditional_names()
     if names:
         body += ["", "Corollaries with every result of another work discharged:", ""]
