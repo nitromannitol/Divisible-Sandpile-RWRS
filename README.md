@@ -9,15 +9,10 @@ A Lean 4 formalization of the paper
 > [*Divisible sandpiles via random walks in random scenery*](https://arxiv.org/abs/2604.13968),
 > arXiv:2604.13968.
 
-A divisible sandpile puts a real amount of mass on each vertex of a graph. A vertex holding more than
-one unit passes its excess to its neighbours. The paper decides when this process settles and when
-the mass escapes to infinity, for random masses on any graph of bounded degree, by a link with random
-walk in random scenery.
-
-Every labelled theorem, lemma, proposition and corollary of the paper is proved in Lean. The results
-that the paper quotes from other works are proved in Lean as well. So the three main theorems hold
-for every infinite, connected, locally finite graph of bounded degree and every law of the masses
-that satisfies their hypotheses, with no further assumption.
+A vertex of a divisible sandpile keeps one unit of mass and distributes its excess to its neighbours.
+On an infinite connected graph of bounded degree, the paper proves explosion above mean one and at mean one under a variance or symmetry condition. Below mean one it proves stabilization under a moment condition.
+The proof expresses the mass sent by a vertex in terms of an optimal stopping problem for a random walk through the initial masses.
+Lean proves every labelled result under the paper's hypotheses.
 
 ## The paper
 
