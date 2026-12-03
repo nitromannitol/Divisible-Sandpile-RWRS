@@ -72,8 +72,8 @@ theorem StageModels.exists_succ {s : FiniteBallStage} {N : GoodNet} {r : ℕ}
   let P : B → Prop := fun x => (x : ℕ) ∈ netBallSet N.1 r
   let I := {x : B // P x}
   let S := {x : B // ¬ P x}
-  letI : Fintype B := (finite_netBallSet N.1 (r + 1)).fintype
-  letI : Fintype S := Fintype.ofFinite S
+  let : Fintype B := (finite_netBallSet N.1 (r + 1)).fintype
+  let : Fintype S := Fintype.ofFinite S
   let old : Fin s.size ≃ I :=
     { toFun := fun i => ⟨⟨e i, netBallSet_mono N.1 (Nat.le_succ r) (e i).property⟩,
         (e i).property⟩
