@@ -1,6 +1,7 @@
 import RWRS.MainTheorems
 import RWRS.StationaryTheorems
 import RWRS.Support.RootedClassStationaryTheorems
+import RWRS.Support.MarkedClassPattern
 
 /-!
 # Axioms audit
@@ -38,3 +39,13 @@ does on every push.
 #print axioms RWRS.Support.rootedBallClass_measurableSpace_eq_borel
 #print axioms RWRS.Support.exists_goodNetClass_lift
 #print axioms RWRS.Support.condExp_markedRootedClassLaw_pullback
+
+-- Dyadic pattern tests on marked rooted classes
+#print axioms RWRS.Support.NetMarkedBallMatches
+#print axioms RWRS.Support.measurableSet_netMarkedBallMatches
+#print axioms RWRS.Support.exists_netMarkedBallMatches
+#print axioms RWRS.Support.netMarkedBallMatches_iff_of_netIso
+#print axioms RWRS.Support.markedClassBallPattern
+#print axioms RWRS.Support.preimage_markedClassBallPattern
+#print axioms RWRS.Support.measurableSet_markedClassBallPattern
+#print axioms RWRS.Support.exists_markedClassBallPattern

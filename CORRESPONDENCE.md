@@ -40,6 +40,8 @@ vertex marks and passing to marked rooted isomorphism classes is independent of 
 give the Section 2 zero–one and phase results on that marked class law, with the
 rerooting-invariant σ-algebra of the underlying graph for the zero–one result. The marked
 isomorphism classes carry the quotient measurable structure of the labelled networks.
+Their finite rooted ball patterns with dyadically quantized real marks give countably
+many measurable tests, with the corresponding labelled pattern events as preimages.
 
 ## Main results
 
