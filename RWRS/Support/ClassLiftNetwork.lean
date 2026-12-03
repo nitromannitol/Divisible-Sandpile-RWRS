@@ -1,3 +1,4 @@
+import RWRS.Support.RootedClassTopology
 import RWRS.Support.ClassLiftInterior
 
 /-!
@@ -122,33 +123,6 @@ theorem classLiftNet_good (c : RootedBallClass) : NetGood (classLiftNet c) := by
   rw [netBallSet_classLiftNet]
   exact classBallStage_size_ge c i
 
-private theorem RootedBallIso.netBallMatches_transfer {N M : Net 0} {r : ℕ}
-    (φ : RootedBallIso N M r) {g : RootedFiniteGraph}
-    (h : NetBallMatches N r g) : NetBallMatches M r g := by
-  obtain ⟨a, hainj, haroot, haball, haadj⟩ := h
-  let e : Fin g.1 → netBallSet N r := fun i => ⟨a i, (haball _).mpr ⟨i, rfl⟩⟩
-  let b : Fin g.1 → ℕ := fun i => φ.1 (e i)
-  refine ⟨b, ?_, ?_, ?_, ?_⟩
-  · intro i j hij
-    exact hainj (congrArg Subtype.val (φ.1.injective (Subtype.ext hij)))
-  · have hroot : e g.2.1 = ⟨netRoot N, netRoot_mem_netBallSet N r⟩ :=
-      Subtype.ext haroot.symm
-    exact (congrArg (fun x => (φ.1 x : ℕ)) hroot).trans φ.2.1 |>.symm
-  · intro v
-    constructor
-    · intro hv
-      let w := φ.1.symm ⟨v, hv⟩
-      obtain ⟨i, hi⟩ := (haball w).mp w.property
-      have hei : e i = w := Subtype.ext hi
-      refine ⟨i, ?_⟩
-      change (φ.1 (e i) : ℕ) = v
-      rw [hei]
-      exact congrArg Subtype.val (φ.1.apply_symm_apply ⟨v, hv⟩)
-    · rintro ⟨i, rfl⟩
-      exact (φ.1 (e i)).property
-  · intro i j
-    exact (φ.2.2 (e i) (e j)).symm.trans (haadj i j)
-
 theorem classLiftNet_types (c : RootedBallClass) : netBallTypes (classLiftNet c) = c.1 := by
   obtain ⟨N, hN⟩ := goodNetClass_surjective c
   funext r
@@ -178,8 +152,6 @@ theorem classLiftNet_types (c : RootedBallClass) : netBallTypes (classLiftNet c)
         (netGraph N.1).Adj (e (E i)) (e (E j))
       rw [classLiftNet_adj, classLiftEdge_eq_stage c hi hj, stageEdge_of_lt _ hi hj]
       exact hedge _ _
-  apply netBallType_eq_of_matches_iff
-  intro g
-  exact ⟨φ.netBallMatches_transfer, φ.symm.netBallMatches_transfer⟩
+  exact φ.netBallType_eq
 
 end RWRS.Support
