@@ -27,7 +27,7 @@ named in the table below.
 | Lean toolchain | `leanprover/lean4:v4.35.0-rc2` |
 | Mathlib revision | `065356127b1dc0016f66b7283ce0ce2c4055aa55` |
 | Paper (`paper/rwrs.tex`) SHA-256 | `809373589ee57976f2eb57cd62a1cb1d94d8e66ac576632be65385e9a06ded6c` |
-| Build | succeeded, 9364 jobs |
+| Build | succeeded, 9366 jobs |
 | Build warnings | 0 |
 | Generated | 2026-12-02 |
 
