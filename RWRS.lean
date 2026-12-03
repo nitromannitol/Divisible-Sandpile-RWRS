@@ -85,6 +85,7 @@ import RWRS.Frozen.UnboundedDegreeTree
 import RWRS.Frozen.ZeroOneLaw
 import RWRS.Frozen.ZeroOneStationary
 import RWRS.StationaryTheorems
+import RWRS.Support.RootedClassStationaryTheorems
 import RWRS.Support.Green
 import RWRS.Support.HeatBasic
 import RWRS.Zd.Basic

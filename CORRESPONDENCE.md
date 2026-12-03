@@ -29,6 +29,18 @@ site needs, the `def` and its proof live together in one file as a single
 statement carries a hypothesis for it.  Each records its mathematical source;
 proved witnesses and their hypotheses are listed below.
 
+## Stationary laws on rooted classes
+
+The single-radius cylinders form the basis for the local topology of the realized rooted
+ball classes. Their Borel σ-algebra agrees with the class measurable structure. A measurable
+section gives a labelled lift of every class law, and the law obtained by adding independent
+vertex marks and passing to marked rooted isomorphism classes is independent of that lift.
+
+`RWRS.Support.zeroOneStationary_rootedClass` and `RWRS.Support.stationaryPhase_rootedClass`
+give the Section 2 zero–one and phase results on that marked class law, with the
+rerooting-invariant σ-algebra of the underlying graph for the zero–one result. The marked
+isomorphism classes carry the quotient measurable structure of the labelled networks.
+
 ## Main results
 
 The three theorems of the introduction are also exposed, stated in full, in

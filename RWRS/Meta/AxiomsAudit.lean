@@ -1,5 +1,6 @@
 import RWRS.MainTheorems
 import RWRS.StationaryTheorems
+import RWRS.Support.RootedClassStationaryTheorems
 
 /-!
 # Axioms audit
@@ -25,3 +26,15 @@ does on every push.
 #print axioms RWRS.stabilization
 #print axioms RWRS.zeroOneStationary
 #print axioms RWRS.stationaryPhase
+
+-- Stationary laws on rooted classes
+#print axioms RWRS.Support.rootedClassMarkIid
+#print axioms RWRS.Support.rootedClassMarkIid_eq_of_lift
+#print axioms RWRS.Support.map_markedClassGraph_rootedClassMarkIid
+#print axioms RWRS.Support.classLawDefault
+#print axioms RWRS.Support.zeroOneStationary_rootedClass
+#print axioms RWRS.Support.stationaryPhase_rootedClass
+#print axioms RWRS.Support.isTopologicalBasis_rootedBallClass_cylinders
+#print axioms RWRS.Support.rootedBallClass_measurableSpace_eq_borel
+#print axioms RWRS.Support.exists_goodNetClass_lift
+#print axioms RWRS.Support.condExp_markedRootedClassLaw_pullback
