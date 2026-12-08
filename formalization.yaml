@@ -17,7 +17,13 @@ project:
     checked using the RWRSAudit/ comparator pairs.
   authors:
     - "Ahmed Bou-Rabee"
+  responsible_maintainers:
+    - "Ahmed Bou-Rabee"
   license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.PR"]
+  msc2020: ["60J45", "60J10", "60G40", "31C20"]
 
 sources:
   - title: "Divisible sandpiles via random walks in random scenery"
