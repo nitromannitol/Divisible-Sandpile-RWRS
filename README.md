@@ -244,7 +244,7 @@ recorded in [`lake-manifest.json`](lake-manifest.json):
 - mathlib: `https://github.com/leanprover-community/mathlib4` at
   `065356127b1dc0016f66b7283ce0ce2c4055aa55`;
 - Lattice-Probability: `https://github.com/nitromannitol/Lattice-Probability` at
-  `5f146466ee0837750cf4a6dab3f945e956790e56`.
+  `696c095c298f90b1f0a6f735e4d372ebd1f96c20`.
 
 To reproduce the axiom reports, build the comparator pairs and run the checkers (Python 3 and
 PyYAML, `pip install pyyaml`):
