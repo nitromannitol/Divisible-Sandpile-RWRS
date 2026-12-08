@@ -14,6 +14,7 @@ module
 
 public import RWRS.Support.GadgetBall
 public import Mathlib.Data.Set.Card.Arithmetic
+public import Mathlib.Tactic.Positivity.Finset
 
 @[expose] public section
 

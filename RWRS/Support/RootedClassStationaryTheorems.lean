@@ -36,7 +36,7 @@ theorem map_markedClassGraph_rootedClassMarkIid (N₀ : GoodNet)
   rw [rootedClassMarkIid, map_markedClassGraph_markIid N₀ _ (ae_good_rootedClassLiftLaw μ),
     goodNetClassLaw_rootedClassLiftLaw]
 
-private theorem nonempty_classes_of_probability (μ : Measure RootedBallClass)
+theorem nonempty_classes_of_probability (μ : Measure RootedBallClass)
     [IsProbabilityMeasure μ] : Nonempty RootedBallClass := by
   obtain ⟨c, _⟩ :=
     (show ∀ᵐ _c ∂μ, True from Filter.Eventually.of_forall fun _ => trivial).exists
