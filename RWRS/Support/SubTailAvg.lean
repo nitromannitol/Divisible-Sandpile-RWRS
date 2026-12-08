@@ -7,8 +7,12 @@ power sum of the local times of that interval and a term of order `2n` carrying
 only the length of the interval and the good-walk bound.  Averaging over the
 walk replaces the first by `eq:poly-moment` and leaves the second untouched.
 -/
-import RWRS.Support.SubUnion
-import RWRS.Support.SubAvg
+module
+
+public import RWRS.Support.SubUnion
+public import RWRS.Support.SubAvg
+
+@[expose] public section
 
 namespace RWRS.Support
 
@@ -113,7 +117,6 @@ theorem meas_lt_dyadicY_le_good_poly [IsProbabilityMeasure ν] {p c Cp : ℝ} (n
   refine Finset.sum_le_sum fun q _ => add_le_add ?_ le_rfl
   exact polyTerm_le hdeg hCp (by linarith) hT _ _ X
 
-
 /-- `lem:local-time` over a discrete interval, in the notation of this file. -/
 theorem lintegral_localTimeOnSum_le' [Infinite V] (hG : G.Connected) {d_s A p : ℝ}
     (hds : 0 < d_s) (hsp : RWRS.SpectralDimensionBound G d_s A) (hp : 1 ≤ p)
@@ -203,6 +206,5 @@ theorem meas_jointLaw_good_lt_dyadicY_le [Infinite V] (hG : G.Connected)
   have hb := lintegral_localTimeOnSum_le' hG hds hsp hp x hlt
   rw [hlen] at hb
   exact hb
-
 
 end RWRS.Support

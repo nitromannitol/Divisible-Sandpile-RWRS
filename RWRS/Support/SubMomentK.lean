@@ -5,8 +5,12 @@ The `q`-th moment of `Y_k` on the good-walk event, for `prop:subcritical`.
 polynomial tails, of orders `p` and `2n`, and each contributes
 `q K a^{q-s}(1/q + 1/(s-q))` with `a = |E[ξ]| 2^k / d` the shift.
 -/
-import RWRS.Support.SubTail
-import RWRS.Support.SubConst
+module
+
+public import RWRS.Support.SubTail
+public import RWRS.Support.SubConst
+
+@[expose] public section
 
 namespace RWRS.Support
 
@@ -110,6 +114,5 @@ theorem lintegral_good_dyadicY_rpow_le [Infinite V] [MeasurableSpace V]
     (fun z => RWRS.dyadicY G z.1 m d k z.2) hY0 hYm hq ha hK1 hK2 hqp hq2 htail
   rw [mul_add, ofReal_tail_eq hq ha hK1 hqp, ofReal_tail_eq hq ha hK2 hq2] at hmain
   exact hmain
-
 
 end RWRS.Support

@@ -1,5 +1,9 @@
-import RWRS.Support.NetGoodInvariant
-import RWRS.Support.RootedBallIsomorphism
+module
+
+public import RWRS.Support.NetGoodInvariant
+public import RWRS.Support.RootedBallIsomorphism
+
+@[expose] public section
 
 /-!
 # Rooted graph ball sequences

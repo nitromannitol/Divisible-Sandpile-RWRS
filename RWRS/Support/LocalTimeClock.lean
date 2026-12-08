@@ -7,8 +7,12 @@ and above it the sum converges.  The first two are telescoping comparisons,
 by Bernoulli's inequality for a concave power and by `log x ≤ x-1`; the third is
 the convergence of the `p`-series.
 -/
-import RWRS.Support.LocalTimeCount
-import Mathlib.Analysis.PSeries
+module
+
+public import RWRS.Support.LocalTimeCount
+public import Mathlib.Analysis.PSeries
+
+@[expose] public section
 
 namespace RWRS.Support
 

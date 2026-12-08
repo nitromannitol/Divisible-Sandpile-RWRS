@@ -7,11 +7,15 @@ proof works verbatim for `Type*`, and the applications of the lemma inside this
 development take the index to be the set of vertices carrying positive Green
 weight, which lives in the universe of the ambient vertex type.
 -/
-import RWRS.Setting
-import RWRS.Support.PaleyZygmund
-import LatticeProb.Prob.MomentInequalities.Moments
-import Mathlib.Probability.Independence.Basic
-import Mathlib.Probability.Moments.Variance
+module
+
+public import RWRS.Setting
+public import RWRS.Support.PaleyZygmund
+public import LatticeProb.Prob.MomentInequalities.Moments
+public import Mathlib.Probability.Independence.Basic
+public import Mathlib.Probability.Moments.Variance
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 
@@ -166,7 +170,6 @@ theorem RWRS.Support.positivePart_bound {Ω ι : Type*} [MeasurableSpace Ω] [Fi
   refine le_trans (le_of_eq ?_) hhalf
   field_simp
   ring
-
 
 /-- The positive-part mean bound `positivePart_bound`, repackaged as an existential
 statement over some universal constant, witnessed here by `cStar`. -/

@@ -1,4 +1,8 @@
-import RWRS.Support.RootedBallRestriction
+module
+
+public import RWRS.Support.RootedBallRestriction
+
+@[expose] public section
 
 /-!
 # Projection of rooted ball isomorphisms

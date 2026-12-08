@@ -12,7 +12,11 @@ paper is carried by the target type and needs no separate term.  Each `C` is a
 `Finset`, which is the paper's finiteness; since `G` is infinite, `V ∖ C` is
 automatically nonempty.  `hG` is the standing assumption of `ssec:notation`.
 -/
-import RWRS.Support.BallWalk
+module
+
+public import RWRS.Support.BallWalk
+
+@[expose] public section
 
 variable {V : Type*} {G : SimpleGraph V} [G.LocallyFinite]
 

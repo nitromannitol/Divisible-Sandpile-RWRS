@@ -11,9 +11,13 @@ Borel-Cantelli lemma: a series bounded below by a positive constant diverges,
 and membership in the `limsup` of a sequence of sets is the infinitude of the
 index set.
 -/
-import RWRS.Support.Spike
-import LatticeProb.Prob.MomentInequalities.Blocks
-import Mathlib.Probability.BorelCantelli
+module
+
+public import RWRS.Support.Spike
+public import LatticeProb.Prob.MomentInequalities.Blocks
+public import Mathlib.Probability.BorelCantelli
+
+@[expose] public section
 
 namespace RWRS.Support
 

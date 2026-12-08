@@ -14,8 +14,12 @@ reduced to an `ℕ`-`sInf` through the two cast lemmas below, which is what make
 the prefix and stopping-time arguments ordinary `ℕ` arguments, exactly as in
 `DTStages.lean` for the truncated sequence.
 -/
-import RWRS.Support.DTAdmissible
-import LatticeProb.Graph.MarkovAE
+module
+
+public import RWRS.Support.DTAdmissible
+public import LatticeProb.Graph.MarkovAE
+
+@[expose] public section
 
 namespace RWRS.Support
 

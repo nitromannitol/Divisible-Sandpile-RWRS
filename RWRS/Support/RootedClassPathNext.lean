@@ -1,5 +1,9 @@
-import RWRS.Support.RootedClassPathMarginal
-import RWRS.Support.RootedClassKernelStationary
+module
+
+public import RWRS.Support.RootedClassPathMarginal
+public import RWRS.Support.RootedClassKernelStationary
+
+@[expose] public section
 
 /-!
 # Consecutive rooted-class path marginals

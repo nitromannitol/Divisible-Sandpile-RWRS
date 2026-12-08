@@ -1,4 +1,8 @@
-import RWRS.Support.RootedClassSaturation
+module
+
+public import RWRS.Support.RootedClassSaturation
+
+@[expose] public section
 
 /-!
 # Positive class transitions

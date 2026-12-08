@@ -1,4 +1,8 @@
-import RWRS.Support.RootedBallCommon
+module
+
+public import RWRS.Support.RootedBallCommon
+
+@[expose] public section
 
 /-!
 # Isomorphisms of finite rooted balls

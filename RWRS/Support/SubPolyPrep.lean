@@ -12,7 +12,11 @@ hypothesis `H1` from the vertex it is stated at to every other vertex, at the
 cost of a larger constant, which is what turns the conclusion at one vertex into
 stabilization everywhere.
 -/
-import RWRS.Support.SubStab
+module
+
+public import RWRS.Support.SubStab
+
+@[expose] public section
 
 namespace RWRS.Support
 

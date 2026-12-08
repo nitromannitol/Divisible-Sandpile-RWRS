@@ -1,4 +1,8 @@
-import RWRS.Support.ConditionalErgodicityCriterion
+module
+
+public import RWRS.Support.ConditionalErgodicityCriterion
+
+@[expose] public section
 
 /-!
 # Conditional ergodicity from path information

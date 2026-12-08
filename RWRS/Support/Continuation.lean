@@ -7,7 +7,11 @@ limit of its truncations, which are bounded rules, so the finite-volume value is
 below the odometer; and the ball of radius `n` already carries the odometer at
 horizon `n`, so the finite-volume values increase to it.
 -/
-import RWRS.Support.BallWalk
+module
+
+public import RWRS.Support.BallWalk
+
+@[expose] public section
 
 namespace RWRS.Support
 

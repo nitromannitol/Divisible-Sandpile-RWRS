@@ -8,10 +8,14 @@ Proved here on every infinite connected graph (`heatKernelVanishing_of_connected
 and hence on every good rooted network (`heatKernelVanishing_of_netGood`); no
 hypothesis of any frozen statement carries it any longer.
 -/
-import RWRS.Setting
-import RWRS.Network
-import RWRS.Support.LibraryBridge
-import LatticeProb.Graph.HeatVanishing
+module
+
+public import RWRS.Setting
+public import RWRS.Network
+public import RWRS.Support.LibraryBridge
+public import LatticeProb.Graph.HeatVanishing
+
+@[expose] public section
 
 open Filter Topology
 

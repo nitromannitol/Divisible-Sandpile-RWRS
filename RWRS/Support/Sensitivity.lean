@@ -7,9 +7,13 @@ the walk average of the payoff by at most the value of the change times the
 finite-time Green function.  Passing to the supremum over stopping rules keeps
 the bound, because a supremum is `1`-Lipschitz in the family.
 -/
-import RWRS.Support.ShortClock
-import RWRS.Support.Green
-import RWRS.Support.LibraryBridge
+module
+
+public import RWRS.Support.ShortClock
+public import RWRS.Support.Green
+public import RWRS.Support.LibraryBridge
+
+@[expose] public section
 
 namespace RWRS.Support
 
@@ -132,7 +136,6 @@ theorem isLUB_value [Infinite V] (hG : G.Connected) (ξ : V → ℝ) (n : ℕ) (
     rwa [hex] at this
   rw [hv]
   exact h
-
 
 open scoped Classical in
 /-- Resampling at `v` and then resampling back to the original value `ξ v`

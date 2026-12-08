@@ -8,8 +8,12 @@ inequality at `θ = 1/2` bounds the probability that the count is at least half
 its mean, and a count is an integer, so half a positive mean already forces it
 to be at least one; the count is at least one exactly on the union.
 -/
-import RWRS.Support.PaleyZygmund
-import RWRS.Support.SecondMoment
+module
+
+public import RWRS.Support.PaleyZygmund
+public import RWRS.Support.SecondMoment
+
+@[expose] public section
 
 namespace RWRS.Support
 

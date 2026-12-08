@@ -1,6 +1,10 @@
-import RWRS.Support.ClassLiftNetwork
-import RWRS.Support.RootedClassTotalMap
-import RWRS.Support.RootedClassStationarityTransfer
+module
+
+public import RWRS.Support.ClassLiftNetwork
+public import RWRS.Support.RootedClassTotalMap
+public import RWRS.Support.RootedClassStationarityTransfer
+
+@[expose] public section
 
 /-!
 A measurable section of the realized rooted-ball class map and its induced laws.

@@ -12,8 +12,12 @@ tending to one, and `f_K ≤ u_∞`; hence `u_∞` exceeds every level with
 probability one, and the intersection over the integer levels is the event that
 it is infinite.
 -/
-import RWRS.Support.Convexity
-import RWRS.Support.EfronStein
+module
+
+public import RWRS.Support.Convexity
+public import RWRS.Support.EfronStein
+
+@[expose] public section
 
 namespace RWRS.Support
 
@@ -73,7 +77,6 @@ theorem measurable_supStopValue [Infinite V] (hG : G.Connected) (o : V) :
     funext fun ξ => supStopValue_eq_odometerLimit hG ξ o
   rw [hfun]
   exact (measurable_odometerLimit o).comp measurable_shift
-
 
 /-- The finite-horizon value is at most `supStopValue`, being one term of the defining
 supremum `supStopValue_eq_iSup_value`. -/

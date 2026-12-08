@@ -1,5 +1,9 @@
-import RWRS.Support.InvariantEventDescent
-import RWRS.Support.NetRerootKernel
+module
+
+public import RWRS.Support.InvariantEventDescent
+public import RWRS.Support.NetRerootKernel
+
+@[expose] public section
 
 /-!
 # Rooted walk inputs

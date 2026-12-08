@@ -2,7 +2,11 @@
 Elementary facts about the finite-horizon walk average `walkExp`, the walk
 payoff, and bounded stopping times, used in the proof of `thm:RW`.
 -/
-import RWRS.Support.Odometer
+module
+
+public import RWRS.Support.Odometer
+
+@[expose] public section
 
 namespace RWRS.Support
 
@@ -90,7 +94,6 @@ theorem payoff_cons (ξ : V → ℝ) (m : ℕ) (x : V) (X : ℕ → V) :
 
 /-- The payoff over zero steps is `0`. -/
 theorem payoff_zero (ξ : V → ℝ) (X : ℕ → V) : payoff G ξ 0 X = 0 := rfl
-
 
 /-- A stopping time that vanishes on the constant trajectory at `x` vanishes on
 every trajectory starting at `x`. -/

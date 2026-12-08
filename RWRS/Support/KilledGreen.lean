@@ -16,8 +16,12 @@ isolated.  Both hold on the tree of pipes.  The two hypotheses
 replace connectivity here, and the library's own lemmas that do not mention it
 carry the proofs.
 -/
-import RWRS.Basic
-import LatticeProb.Network.KilledGreen
+module
+
+public import RWRS.Basic
+public import LatticeProb.Network.KilledGreen
+
+@[expose] public section
 
 namespace RWRS.Support
 

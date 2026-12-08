@@ -13,10 +13,14 @@ this file carries the integrated earlier-block bound, where the stage event
 the rest event, and the rest-event probability is controlled by the
 stage-event probability through `measure_restEvent_le`.
 -/
-import RWRS.Support.DTStageEvents
-import RWRS.Support.DTAdmissibleCap
-import RWRS.Support.DTPotential
-import LatticeProb.Network.KilledGreenEscape
+module
+
+public import RWRS.Support.DTStageEvents
+public import RWRS.Support.DTAdmissibleCap
+public import RWRS.Support.DTPotential
+public import LatticeProb.Network.KilledGreenEscape
+
+@[expose] public section
 
 namespace RWRS.Support
 
@@ -84,7 +88,6 @@ theorem integral_earlierBlock_le (ν : Measure ℝ) [IsProbabilityMeasure ν]
           * ((RWRS.iidLaw V ν (restEvent C ε i j)).toReal) := hrest
     _ ≤ (∫ z, |z| ∂ν) * (∑ v ∈ C j, RWRS.killedGreenReal G (K : Set V) v y)
           * (((RWRS.iidLaw V ν (hitEvent C ε i)).toReal) / q) := hmul
-
 
 omit [DecidableEq V] in
 /-- **On the trap event, the current block contributes at most `-8m`.** -/
@@ -188,8 +191,6 @@ theorem integral_currentBlock_le (ν : Measure ℝ) [IsProbabilityMeasure ν]
     simp [Measure.real]
   rw [hintg2] at hmono
   exact hmono
-
-
 
 /-- **The summed earlier-block contribution to the conditional bias bound.**
 Summing `integral_earlierBlock_le` over `j < i` and capping the total weight
@@ -397,6 +398,5 @@ theorem integral_conditionalBias_le (ν : Measure ℝ) [IsProbabilityMeasure ν]
     exact mul_comm _ _
   rw [integral_congr_ae (Filter.Eventually.of_forall hrest2), hb3, add_zero]
   linarith [hb1, hb2]
-
 
 end RWRS.Support

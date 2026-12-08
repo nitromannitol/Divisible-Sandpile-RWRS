@@ -1,4 +1,8 @@
-import RWRS.Support.RootedClassTransition
+module
+
+public import RWRS.Support.RootedClassTransition
+
+@[expose] public section
 
 /-!
 # Reachability of rooted classes

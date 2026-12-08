@@ -11,9 +11,13 @@ truncation and the centred remainder.  As `M` grows the truncation keeps all of
 the variance and the remainder keeps none of the second moment, which is what
 lets `M` be chosen once, before the vertex and the horizon.
 -/
-import RWRS.Support.WeakLaw
-import RWRS.Support.Explosion
-import RWRS.Support.PositivePart
+module
+
+public import RWRS.Support.WeakLaw
+public import RWRS.Support.Explosion
+public import RWRS.Support.PositivePart
+
+@[expose] public section
 
 namespace RWRS.Support
 
@@ -252,7 +256,6 @@ theorem abs_tMean_le {M : ℝ} (hM : 0 ≤ M) : |tMean ν M| ≤ M := by
         (abs_trunc_le hM)
     _ = M := by simp
 
-
 /-- The centred truncation `hhat ν M` is bounded in absolute value by `2M`,
 combining `abs_trunc_le` and `abs_tMean_le` via the triangle inequality. -/
 theorem abs_hhat_le {M : ℝ} (hM : 0 ≤ M) (z : ℝ) : |hhat ν M z| ≤ 2 * M := by
@@ -392,7 +395,6 @@ theorem integral_krem_sq_le {M : ℝ} (hM : 0 ≤ M) (hint : Integrable (fun z :
     exact integral_congr_ae (Filter.Eventually.of_forall fun z => rfl)
   rw [hsq]
   nlinarith [sq_nonneg (∫ z, (z - trunc M z) ∂ν)]
-
 
 /-! ### The choice of the truncation level -/
 

@@ -1,6 +1,10 @@
-import RWRS.Support.PipeSub
-import RWRS.Support.CombNode
-import LatticeProb.Network.Flow
+module
+
+public import RWRS.Support.PipeSub
+public import RWRS.Support.CombNode
+public import LatticeProb.Network.Flow
+
+@[expose] public section
 
 /-!
 # The unit flow on the pipe tree
@@ -101,7 +105,6 @@ theorem pipeFlow_of_neither {u v : pipeSites B L}
     (h2 : (v : List (Fin B) × ℕ) ≠ pipePred B L (u : List (Fin B) × ℕ)) :
     pipeFlow B L u v = 0 :=
   pipeFlowAmb_of_neither h1 h2
-
 
 /-- **The unit flow is a genuine flow.**  `pipeFlow` is antisymmetric and supported on the edges
 of `pipeSub`, checked case by case with the predecessor lemmas above. -/

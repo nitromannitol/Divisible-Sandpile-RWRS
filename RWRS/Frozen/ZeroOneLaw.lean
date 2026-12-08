@@ -13,9 +13,13 @@ read in `[0,∞]`, so `= ∞` is a value and not the junk of an unbounded real
 supremum; the scenery is the excess mass `ξ = σ - 1`, which is i.i.d. exactly
 when `σ` is.
 -/
-import RWRS.Support.Swap
-import LatticeProb.Prob.ErgodicTheorems.HewittSavage
-import RWRS.External.VoltageFunctionConnected
+module
+
+public import RWRS.Support.Swap
+public import LatticeProb.Prob.ErgodicTheorems.HewittSavage
+public import RWRS.External.VoltageFunctionConnected
+
+@[expose] public section
 
 open MeasureTheory
 

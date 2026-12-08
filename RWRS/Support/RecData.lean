@@ -5,10 +5,14 @@ attachment points, the constant `C_comb` of `prop:comb-estimates` and the
 constant `c_loc` of `cor:rec-loc`, and the depths and attachment points of the
 gadgets with the three conditions the section imposes on them.
 -/
-import RWRS.Support.RayVolume
-import RWRS.Support.GrowthExponent
-import RWRS.Frozen.RecLocal
-import RWRS.Frozen.CombEstimates
+module
+
+public import RWRS.Support.RayVolume
+public import RWRS.Support.GrowthExponent
+public import RWRS.Frozen.RecLocal
+public import RWRS.Frozen.CombEstimates
+
+@[expose] public section
 
 namespace RWRS.Support
 

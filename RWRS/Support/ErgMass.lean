@@ -10,10 +10,14 @@ bounded by `M` every emission of every round is at most `M - 1`
 graph, a function of the mark at the root times a function of the rooted graph
 integrates as the product of the two integrals (`rwrs.tex:357`).
 -/
-import RWRS.Support.Toppling
-import RWRS.Support.Odometer
-import RWRS.Support.ErgCondLaw
-import RWRS.Support.Critical
+module
+
+public import RWRS.Support.Toppling
+public import RWRS.Support.Odometer
+public import RWRS.Support.ErgCondLaw
+public import RWRS.Support.Critical
+
+@[expose] public section
 
 namespace RWRS.Support
 
@@ -62,7 +66,6 @@ theorem emission_config_le [Infinite V] (hG : G.Connected) {σ : V → ℝ} {M :
             rw [Finset.sum_const, SimpleGraph.card_neighborFinset_eq_degree, nsmul_eq_mul]
     have hmin : min (RWRS.config G σ k v) 1 ≤ 1 := min_le_right _ _
     refine max_le (by nlinarith) (by nlinarith [hdpos v])
-
 
 /-- The mark at the root is independent of the rooted graph: a function of it
 times a function of the rooted graph integrates as the product. -/

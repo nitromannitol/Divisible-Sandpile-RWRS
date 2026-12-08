@@ -1,4 +1,8 @@
-import RWRS.Support.RootedClassErgodicityCriterion
+module
+
+public import RWRS.Support.RootedClassErgodicityCriterion
+
+@[expose] public section
 
 /-!
 # Transferring ergodicity to network codes

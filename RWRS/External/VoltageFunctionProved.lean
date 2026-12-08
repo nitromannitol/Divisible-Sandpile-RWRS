@@ -14,9 +14,13 @@ the paper nor the reciprocity relation behind it is needed.
 The frozen `Prop` `RWRS.External.VoltageFunction` and every statement carrying it
 remain as stated; this file supplies a witness on transient graphs.
 -/
-import RWRS.External.VoltageFunction
-import RWRS.Support.LibraryBridge
-import LatticeProb.Network.Voltage
+module
+
+public import RWRS.External.VoltageFunction
+public import RWRS.Support.LibraryBridge
+public import LatticeProb.Network.Voltage
+
+@[expose] public section
 
 namespace RWRS.Support
 

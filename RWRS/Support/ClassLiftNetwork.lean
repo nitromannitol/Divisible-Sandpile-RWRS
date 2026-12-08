@@ -1,5 +1,9 @@
-import RWRS.Support.RootedClassTopology
-import RWRS.Support.ClassLiftInterior
+module
+
+public import RWRS.Support.RootedClassTopology
+public import RWRS.Support.ClassLiftInterior
+
+@[expose] public section
 
 /-!
 Reconstruction of a locally finite rooted network from compatible labelled balls.

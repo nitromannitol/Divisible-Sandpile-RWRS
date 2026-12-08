@@ -16,8 +16,12 @@ conclusion from the escape probability of the walk without using it, and the
 fact is in any case proved outright in `RWRS/External/HeatKernelVanishing.lean`,
 so it is not a hypothesis here.
 -/
-import RWRS.External.HeatKernelVanishing
-import RWRS.Support.ClockRatio
+module
+
+public import RWRS.External.HeatKernelVanishing
+public import RWRS.Support.ClockRatio
+
+@[expose] public section
 
 open Filter Topology
 

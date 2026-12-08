@@ -1,5 +1,9 @@
-import RWRS.Support.ClassLiftPrefix
-import Mathlib.Order.Interval.Set.Nat
+module
+
+public import RWRS.Support.ClassLiftPrefix
+public import Mathlib.Order.Interval.Set.Nat
+
+@[expose] public section
 
 /-!
 # Interior stability of finite labelled balls

@@ -1,4 +1,8 @@
-import RWRS.Support.ErgBall
+module
+
+public import RWRS.Support.ErgBall
+
+@[expose] public section
 
 /-!
 # Finite rooted ball codes

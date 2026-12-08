@@ -1,4 +1,8 @@
-import RWRS.Support.RootedGraphFactor
+module
+
+public import RWRS.Support.RootedGraphFactor
+
+@[expose] public section
 
 /-!
 # Common finite-ball codes

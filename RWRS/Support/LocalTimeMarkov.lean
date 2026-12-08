@@ -7,8 +7,12 @@ Markov property at a fixed time is an induction on that time: conditioning on
 the position at time `k` costs the heat kernel and restarts the average at that
 position with the remaining horizon.
 -/
-import RWRS.Support.Walk
-import RWRS.Support.Green
+module
+
+public import RWRS.Support.Walk
+public import RWRS.Support.Green
+
+@[expose] public section
 
 namespace RWRS.Support
 

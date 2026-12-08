@@ -1,7 +1,11 @@
-import RWRS.Support.MarkedBallPattern
-import RWRS.Support.MarkedClassLaw
-import RWRS.Support.RootedBallIsomorphism
-import RWRS.Support.ErgFinal
+module
+
+public import RWRS.Support.MarkedBallPattern
+public import RWRS.Support.MarkedClassLaw
+public import RWRS.Support.RootedBallIsomorphism
+public import RWRS.Support.ErgFinal
+
+@[expose] public section
 
 /-!
 # Marked ball patterns on rooted classes

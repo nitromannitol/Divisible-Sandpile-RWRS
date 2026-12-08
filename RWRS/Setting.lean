@@ -9,8 +9,12 @@ component of a vertex in a set.
 it and `supStopValue` is `sup_τ E_x[S_τ | ξ]` over bounded stopping times, both
 in `[0,∞]`, so that the paper's `= ∞` is a value and not a junk real.
 -/
-import RWRS.Walk
-import RWRS.Scenery
+module
+
+public import RWRS.Walk
+public import RWRS.Scenery
+
+@[expose] public section
 
 open MeasureTheory
 open scoped ENNReal

@@ -1,5 +1,9 @@
-import Mathlib.Probability.Kernel.CompProdEqIff
-import Mathlib.Probability.Kernel.Composition.MeasureComp
+module
+
+public import Mathlib.Probability.Kernel.CompProdEqIff
+public import Mathlib.Probability.Kernel.Composition.MeasureComp
+
+@[expose] public section
 
 /-!
 # Conditional stationarity from restricted mixtures

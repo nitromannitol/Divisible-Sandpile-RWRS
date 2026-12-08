@@ -11,7 +11,11 @@ there is what turns `eq:gC-PDE` into Kirchhoff's node law.
 Throughout, `2 ≤ L j` for every `j ≥ 1`, which under `eq:comb-B-cond` holds for
 `L_j = ⌊B^{αj}⌋` because `B^α ≥ 4`.
 -/
-import RWRS.Support.PipeNbr
+module
+
+public import RWRS.Support.PipeNbr
+
+@[expose] public section
 
 namespace RWRS.Support
 

@@ -1,6 +1,10 @@
-import RWRS.Support.RootedClassHarmonic
-import RWRS.Support.RootedClassInvariantVersion
-import RWRS.Support.StationaryHarmonic
+module
+
+public import RWRS.Support.RootedClassHarmonic
+public import RWRS.Support.RootedClassInvariantVersion
+public import RWRS.Support.StationaryHarmonic
+
+@[expose] public section
 
 /-!
 # Invariant versions of stationary harmonic class observables

@@ -1,5 +1,9 @@
-import RWRS.Support.RootedGraphFactor
-import Mathlib.MeasureTheory.Constructions.Polish.Basic
+module
+
+public import RWRS.Support.RootedGraphFactor
+public import Mathlib.MeasureTheory.Constructions.Polish.Basic
+
+@[expose] public section
 
 /-!
 # Measurable descent to rooted ball sequences

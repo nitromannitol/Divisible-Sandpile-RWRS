@@ -1,5 +1,9 @@
-import RWRS.Support.RootedClassKernel
-import Mathlib.Probability.Kernel.IonescuTulcea.Traj
+module
+
+public import RWRS.Support.RootedClassKernel
+public import Mathlib.Probability.Kernel.IonescuTulcea.Traj
+
+@[expose] public section
 
 /-!
 # Random-walk paths of rooted graph classes

@@ -1,4 +1,8 @@
-import RWRS.Support.RootedBallType
+module
+
+public import RWRS.Support.RootedBallType
+
+@[expose] public section
 
 /-!
 # Rooted ball types and isomorphism

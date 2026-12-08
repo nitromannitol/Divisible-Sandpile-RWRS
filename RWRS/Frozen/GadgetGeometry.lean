@@ -16,8 +16,12 @@ root `x` is `gadgetRoot`.  The cardinality in (c) is the `encard` of the ball,
 in `[0,∞]`, so a hypothetical infinite ball would not be given a junk finite
 value.
 -/
-import RWRS.Support.GadgetBall
-import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+module
+
+public import RWRS.Support.GadgetBall
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+
+@[expose] public section
 
 open scoped ENNReal
 

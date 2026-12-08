@@ -8,7 +8,11 @@ where the block variable is bounded by a deterministic multiple of `N^{1+β}`
 because a walk cannot travel further than its own length, and the walk event has
 the probability of `eq:poly-good-walk`.
 -/
-import RWRS.Support.SubPolyRadius
+module
+
+public import RWRS.Support.SubPolyRadius
+
+@[expose] public section
 
 namespace RWRS.Support
 

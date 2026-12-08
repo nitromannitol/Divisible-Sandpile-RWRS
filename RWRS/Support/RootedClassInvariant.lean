@@ -1,4 +1,8 @@
-import RWRS.Support.RootedClassKernelStationary
+module
+
+public import RWRS.Support.RootedClassKernelStationary
+
+@[expose] public section
 
 /-!
 # Rerooting-invariant class events

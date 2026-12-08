@@ -3,8 +3,12 @@ Measurability of the Step-1 rule in the scenery: for a fixed trajectory, the
 level sets of the rule are measurable, because membership in the rule set
 is, in the scenery, a single trap event.
 -/
-import RWRS.Support.DTStages
-import RWRS.Support.DTBlocks
+module
+
+public import RWRS.Support.DTStages
+public import RWRS.Support.DTBlocks
+
+@[expose] public section
 
 open MeasureTheory
 
@@ -39,7 +43,6 @@ theorem sum_range_eq_sum_ite {M : Type*} [AddCommMonoid M] (f : ℕ → M) (τ N
         intro x hx
         have hxl : x < N + 1 := (Finset.mem_range.mp hx).trans (by omega)
         simp only [ite_eq_left hxl]
-
 
 variable {V : Type*} {G : SimpleGraph V} [G.LocallyFinite]
   [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V]
@@ -116,7 +119,6 @@ theorem measurableSet_trapRule_le (r : ℕ) (C : V → Finset V) (K : Finset V) 
           exact h3 ⟨hlt, ⟨i', hi1', hi2'⟩⟩
       rw [this]
       exact MeasurableSet.empty
-
 
 omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] in
 /-- **The payoff at the rule is measurable in the scenery.**  For a fixed
@@ -223,7 +225,6 @@ theorem measurable_rulePosition (r : ℕ) (C : V → Finset V) (K : Finset V) (N
     rw [he]
     exact MeasurableSet.empty.inter (hfiber n)
 
-
 /-- **The trap potential at the rule is measurable in the scenery.** -/
 theorem measurable_trapPotential_rule (r : ℕ) (C : V → Finset V) (K : Finset V) (N : ℕ)
     (ε : ℝ) (X : ℕ → V) :
@@ -256,6 +257,5 @@ theorem measurable_trapPotential_rule (r : ℕ) (C : V → Finset V) (K : Finset
   have hpair : Measurable fun ξ : V → ℝ => (ξ, X (trapRule G r C K N ε ξ X)) :=
     Measurable.prod measurable_id hpos
   exact hjoint.comp hpair
-
 
 end RWRS.Support

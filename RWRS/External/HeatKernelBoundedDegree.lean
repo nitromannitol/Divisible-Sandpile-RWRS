@@ -9,9 +9,13 @@ Proved here on every infinite connected graph (`heatKernelBoundedDegree_of_conne
 via the shared library's Nash-inequality machinery); no hypothesis of any
 frozen statement carries it any longer.
 -/
-import RWRS.Setting
-import RWRS.Support.LibraryBridge
-import LatticeProb.Graph.OnDiagonal
+module
+
+public import RWRS.Setting
+public import RWRS.Support.LibraryBridge
+public import LatticeProb.Graph.OnDiagonal
+
+@[expose] public section
 
 -- FROZEN-STATEMENT-BEGIN
 /-- Example 5.14 of the cited notes, as `rwrs.tex` quotes it: on graphs of

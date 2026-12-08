@@ -7,8 +7,12 @@ for a vertex set in any universe.
 so the three regimes are assembled here once and the frozen statement is the
 specialization.
 -/
-import RWRS.Support.LocalTimeSum
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import RWRS.Support.LocalTimeSum
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+
+@[expose] public section
 
 open scoped ENNReal
 

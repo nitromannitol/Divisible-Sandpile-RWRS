@@ -10,7 +10,11 @@ two is in force depends only on how far the trajectory has travelled.  The
 weights of an increment and their squares are controlled on the good-walk event
 by `lem:good-walk`, exactly as in `prop:subcritical`.
 -/
-import RWRS.Support.SubPolyWalk
+module
+
+public import RWRS.Support.SubPolyWalk
+
+@[expose] public section
 
 namespace RWRS.Support
 

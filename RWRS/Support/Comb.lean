@@ -8,8 +8,12 @@ comb is a finite set of sites, it misses at least one site, and it is exactly th
 union of the trunk pipes with the sibling pipes hanging off the trunk branching
 vertices.
 -/
-import RWRS.Support.RayGadget
-import RWRS.Support.KilledGreen
+module
+
+public import RWRS.Support.RayGadget
+public import RWRS.Support.KilledGreen
+
+@[expose] public section
 
 namespace RWRS.Support
 

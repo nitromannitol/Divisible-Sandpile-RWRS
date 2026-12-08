@@ -24,9 +24,13 @@ and which part (i) reaches through `prop:subcritical`, and the bounded-degree
 heat kernel bound quoted at `rwrs.tex:144-149`, are all proved outright in
 `RWRS/External/`, so none of the three is a hypothesis here.
 -/
-import RWRS.Support.SubStabPoly
-import RWRS.External.CarneVaropoulosProved
-import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+module
+
+public import RWRS.Support.SubStabPoly
+public import RWRS.External.CarneVaropoulosProved
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+
+@[expose] public section
 
 open MeasureTheory
 open scoped ENNReal

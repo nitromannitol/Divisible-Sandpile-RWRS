@@ -1,4 +1,8 @@
-import RWRS.Support.ConditionalClassStationarity
+module
+
+public import RWRS.Support.ConditionalClassStationarity
+
+@[expose] public section
 
 /-!
 # Transferring class stationarity to network laws

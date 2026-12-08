@@ -9,8 +9,12 @@ weights are the local times divided by the degrees, and in that form the three
 parts of `lem:fuk-nagaev` apply to it site by site, the scenery being
 independent of the walk.
 -/
-import RWRS.Support.FukNagaevWeighted
-import RWRS.Support.GoodWalkMoment
+module
+
+public import RWRS.Support.FukNagaevWeighted
+public import RWRS.Support.GoodWalkMoment
+
+@[expose] public section
 
 namespace RWRS.Support
 

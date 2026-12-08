@@ -1,4 +1,8 @@
-import RWRS.Support.ClassRerootAverage
+module
+
+public import RWRS.Support.ClassRerootAverage
+
+@[expose] public section
 
 /-!
 # Stationarity on rooted graph classes

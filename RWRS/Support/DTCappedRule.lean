@@ -8,9 +8,13 @@ first `ℓ` traps is good the rule stops at the exit from `K` or at the
 horizon, where the trap potential vanishes or the walk is outside `K`, so
 no late-stage term enters the bias estimate.
 -/
-import RWRS.Support.DTStages
-import RWRS.Support.DTBlocks
-import RWRS.Support.DTRuleMeas
+module
+
+public import RWRS.Support.DTStages
+public import RWRS.Support.DTBlocks
+public import RWRS.Support.DTRuleMeas
+
+@[expose] public section
 
 open MeasureTheory
 

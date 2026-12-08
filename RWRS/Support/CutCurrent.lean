@@ -10,7 +10,11 @@ The second says that a finite piece of `C` attached to the rest at a single
 vertex and containing neither the source nor a boundary vertex carries the
 constant voltage of its attachment point.
 -/
-import RWRS.Support.KilledGreen
+module
+
+public import RWRS.Support.KilledGreen
+
+@[expose] public section
 
 namespace RWRS.Support
 

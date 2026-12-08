@@ -7,9 +7,13 @@ The bound itself is `sum_walkExp_localTimeOn_rpow_le`; what the chaining needs
 is its `[0,âˆž]`-valued form, the lower integral against the law of the walk, and
 that is what this file supplies.
 -/
-import RWRS.Support.GoodWalkTail
-import RWRS.Support.SubVar
-import RWRS.Support.SubMoment
+module
+
+public import RWRS.Support.GoodWalkTail
+public import RWRS.Support.SubVar
+public import RWRS.Support.SubMoment
+
+@[expose] public section
 
 namespace RWRS.Support
 
@@ -100,6 +104,5 @@ theorem lintegral_localTimeOnSum_le [Infinite V] (hG : G.Connected) {d_s A p : â
   refine tsum_ofReal_le_of_sum_le
     (fun v => walkExp_nonneg fun X => Real.rpow_nonneg (Nat.cast_nonneg _) p) fun S => ?_
   exact sum_walkExp_localTimeOn_rpow_le hG hds hsp hp x hab S
-
 
 end RWRS.Support

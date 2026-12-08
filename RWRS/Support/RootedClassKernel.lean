@@ -1,5 +1,9 @@
-import RWRS.Support.RootedClassLaw
-import Mathlib.Probability.Kernel.Defs
+module
+
+public import RWRS.Support.RootedClassLaw
+public import Mathlib.Probability.Kernel.Defs
+
+@[expose] public section
 
 /-!
 # The rerooting kernel on rooted graph classes

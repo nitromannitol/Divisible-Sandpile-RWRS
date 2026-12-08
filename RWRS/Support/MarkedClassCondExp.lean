@@ -1,4 +1,8 @@
-import RWRS.Support.MarkedClassInvariant
+module
+
+public import RWRS.Support.MarkedClassInvariant
+
+@[expose] public section
 
 /-!
 Transport of conditional expectations from the labelled graph σ-algebra to rooted classes.

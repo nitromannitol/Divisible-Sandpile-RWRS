@@ -1,5 +1,9 @@
-import RWRS.Frozen.StationaryPhase
-import RWRS.Support.ErgodicDecomposition
+module
+
+public import RWRS.Frozen.StationaryPhase
+public import RWRS.Support.ErgodicDecomposition
+
+@[expose] public section
 
 /-!
 # Stationary random-network results

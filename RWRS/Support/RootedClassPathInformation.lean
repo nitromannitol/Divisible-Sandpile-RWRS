@@ -1,7 +1,11 @@
-import RWRS.Support.RootedClassPathConditional
-import RWRS.Support.RootedClassPathInvariantValues
-import RWRS.Support.RootedClassHarmonicInvariant
-import Mathlib.Probability.Martingale.Convergence
+module
+
+public import RWRS.Support.RootedClassPathConditional
+public import RWRS.Support.RootedClassPathInvariantValues
+public import RWRS.Support.RootedClassHarmonicInvariant
+public import Mathlib.Probability.Martingale.Convergence
+
+@[expose] public section
 
 /-!
 # Invariant information of a stationary class walk

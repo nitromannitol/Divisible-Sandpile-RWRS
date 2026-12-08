@@ -1,5 +1,9 @@
-import RWRS.Support.RootedBallDescent
-import RWRS.Support.RootedGraphIsomorphism
+module
+
+public import RWRS.Support.RootedBallDescent
+public import RWRS.Support.RootedGraphIsomorphism
+
+@[expose] public section
 
 /-!
 # Rooted graph classes and measurable observables

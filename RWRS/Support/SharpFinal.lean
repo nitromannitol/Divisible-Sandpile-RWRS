@@ -6,11 +6,15 @@ is worth `(σ(o)-1)/deg(o)`, so an infinite mean of the positive part already
 makes the mean odometer infinite.  Off that case the marginal is integrable, and
 the mean `μ` is a real number.
 -/
-import RWRS.Support.SharpEvent
-import RWRS.Support.SharpTail
-import RWRS.Support.MomentDivergence
-import RWRS.Support.TailSum
-import RWRS.Support.Explosion
+module
+
+public import RWRS.Support.SharpEvent
+public import RWRS.Support.SharpTail
+public import RWRS.Support.MomentDivergence
+public import RWRS.Support.TailSum
+public import RWRS.Support.Explosion
+
+@[expose] public section
 
 namespace RWRS.Support
 
@@ -68,7 +72,6 @@ theorem lintegral_odometerLimit_eq_top_of_posPart (hG : G.Connected) (o : V)
   rw [hcoord, hkey] at hle
   exact top_le_iff.1 hle
 
-
 /-- Half of a real at least one is below its floor. -/
 theorem half_le_floor {x : ℝ} (hx : 1 ≤ x) : x / 2 ≤ (⌊x⌋₊ : ℝ) := by
   have h1 : (1 : ℝ) ≤ (⌊x⌋₊ : ℝ) := by
@@ -110,7 +113,6 @@ theorem card_ball_lower {o : V} {c_vol d_f d_w : ℝ} (hcv : 0 < c_vol) (hdf : 0
     rw [this, ← hsplit]
     exact mul_le_mul_of_nonneg_left hstep hcv.le
   exact le_trans hkey (card_ballFinset_ge hA3 hR1)
-
 
 omit [Infinite V] in
 /-- **Step 5, in the vocabulary of the ball.**  The volume-weighted tail sum
@@ -157,7 +159,6 @@ theorem tsum_ball_tail_eq_top {o : V} {c_vol d_f d_w α K : ℝ}
       _ = ENNReal.ofReal (((ballFinset G o ⌊(t : ℝ) ^ (1 / d_w)⌋₊).card : ℝ)
           * (ν {z : ℝ | K * (t : ℝ) ^ α ≤ z}).toReal) := by
           rw [ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_toReal hmeas]
-
 
 /-- `ENNReal.ofReal` commutes with taking a minimum against `1`, by a case split on whether
 `x ≤ 1`. -/

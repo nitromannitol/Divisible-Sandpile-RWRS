@@ -15,7 +15,11 @@ vertex the comb may carry when it is embedded in a larger network: the flag `e`
 turns it on, and then it is joined to the root by a single edge and to nothing
 else, which is the paper's "extra boundary edge of unit resistance".
 -/
-import RWRS.Setting
+module
+
+public import RWRS.Setting
+
+@[expose] public section
 
 namespace RWRS
 

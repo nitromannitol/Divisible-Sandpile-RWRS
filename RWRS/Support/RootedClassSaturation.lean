@@ -1,4 +1,8 @@
-import RWRS.Support.RootedClassSigma
+module
+
+public import RWRS.Support.RootedClassSigma
+
+@[expose] public section
 
 /-!
 # Rerooting saturation of class events

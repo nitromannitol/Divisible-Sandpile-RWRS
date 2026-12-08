@@ -12,7 +12,11 @@ The constant is universal, so it is bound before the probability space, the
 index set, and the variables.  `B` is the nonnegative square root of the sum of
 the variances, which is how the paper's `B^2` and `B` are used.
 -/
-import RWRS.Support.PositivePart
+module
+
+public import RWRS.Support.PositivePart
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 

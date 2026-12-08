@@ -12,7 +12,11 @@ The inner supremum is taken in `[0,∞]` and the outer expectation is its
 `lintegral` against the i.i.d. law, so both finiteness assertions are that a
 value in `[0,∞]` is not `⊤`.
 -/
-import RWRS.Support.ShortClock
+module
+
+public import RWRS.Support.ShortClock
+
+@[expose] public section
 
 open MeasureTheory
 open scoped ENNReal

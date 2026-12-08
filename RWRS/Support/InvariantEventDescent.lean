@@ -1,4 +1,8 @@
-import RWRS.Support.RootedGraphClasses
+module
+
+public import RWRS.Support.RootedGraphClasses
+
+@[expose] public section
 
 /-!
 # Descent of invariant events

@@ -1,5 +1,9 @@
-import RWRS.Support.ConditionalClassPath
-import RWRS.Support.ConditionalClassObservables
+module
+
+public import RWRS.Support.ConditionalClassPath
+public import RWRS.Support.ConditionalClassObservables
+
+@[expose] public section
 
 /-!
 # Invariant observables on conditional class paths

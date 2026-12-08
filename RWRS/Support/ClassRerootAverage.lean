@@ -1,5 +1,9 @@
-import RWRS.Support.GoodNetExtend
-import RWRS.Support.ErgReroot
+module
+
+public import RWRS.Support.GoodNetExtend
+public import RWRS.Support.ErgReroot
+
+@[expose] public section
 
 /-!
 # Rerooting averages on rooted graph classes

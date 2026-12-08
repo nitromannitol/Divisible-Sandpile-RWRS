@@ -11,8 +11,12 @@ coordinate inside an earlier block contributes at most `E|ξ|` times the
 probability of the conditioning, divided by the probability of the block event
 it sits in.
 -/
-import RWRS.Support.DTAdmissible
-import LatticeProb.Prob.MomentInequalities.Blocks
+module
+
+public import RWRS.Support.DTAdmissible
+public import LatticeProb.Prob.MomentInequalities.Blocks
+
+@[expose] public section
 
 namespace RWRS.Support
 

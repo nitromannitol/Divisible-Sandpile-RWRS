@@ -10,12 +10,16 @@ and the mean reciprocal degree is positive.  The general case follows by
 truncating the marks above at `M`, which preserves stabilization, and letting
 `M` grow, the mark law having a finite first moment.
 -/
-import RWRS.Support.ErgSuper
-import RWRS.Support.ErgDom
-import RWRS.Support.ProbHelpers
-import RWRS.Frozen.StationaryToppling
-import RWRS.Frozen.IidStationary
-import RWRS.Support.ErgStab
+module
+
+public import RWRS.Support.ErgSuper
+public import RWRS.Support.ErgDom
+public import RWRS.Support.ProbHelpers
+public import RWRS.Frozen.StationaryToppling
+public import RWRS.Frozen.IidStationary
+public import RWRS.Support.ErgStab
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Filter Topology
 open scoped ENNReal
@@ -111,7 +115,6 @@ theorem integral_id_le_one_of_bddAbove
     rw [add_zero] at hconv
     exact ge_of_tendsto hconv (Filter.Eventually.of_forall hle)
   nlinarith [hfinal, hcpos]
-
 
 /-- The supercritical estimate: if the sandpile stabilizes almost surely then
 the mean mark is at most one (`rwrs.tex:351-358`). -/

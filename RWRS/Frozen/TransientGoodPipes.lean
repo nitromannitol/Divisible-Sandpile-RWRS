@@ -11,7 +11,11 @@ of size at least `K L_n`.  The parameters are those the section fixes: `q` with
 `max(p,1) < q < 3`, `α` with `1/2 < α < min(1, 1/(q-1))`, the Pareto tail
 `P(Y ≥ t) = t^{-q}`, and the constant `K` of `prop:comb-estimates`(d).
 -/
-import RWRS.Support.TrGood
+module
+
+public import RWRS.Support.TrGood
+
+@[expose] public section
 
 open MeasureTheory Filter
 open scoped ENNReal

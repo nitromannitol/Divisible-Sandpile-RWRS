@@ -27,7 +27,11 @@ supplies it in substance and as `lem:dyadic`, `lem:good-walk` and
 trajectory, and `(ξ,X) ↦ ξ(X_j)` is measurable exactly when the singletons of
 the vertex set are.
 -/
-import RWRS.Support.SubPolyFinal
+module
+
+public import RWRS.Support.SubPolyFinal
+
+@[expose] public section
 
 open MeasureTheory
 open scoped ENNReal

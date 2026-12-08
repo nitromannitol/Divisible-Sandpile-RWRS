@@ -4,9 +4,13 @@ Cited input: the Fuk--Nagaev inequality, cited in the proof of
 Proved outright by the shared library (`LatticeProb.fukNagaev_tail`); no
 hypothesis of any frozen statement carries it any longer.
 -/
-import RWRS.Setting
-import Mathlib.Probability.Independence.Basic
-import LatticeProb.Prob.BernsteinMomentBounds.FukNagaev
+module
+
+public import RWRS.Setting
+public import Mathlib.Probability.Independence.Basic
+public import LatticeProb.Prob.BernsteinMomentBounds.FukNagaev
+
+@[expose] public section
 
 open MeasureTheory
 

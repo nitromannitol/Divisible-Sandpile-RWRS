@@ -8,9 +8,13 @@ shared library's finite-product inequality to the partial integral over an
 increasing exhaustion of the index set and passing to the limit with Fatou;
 no hypothesis of any frozen statement carries it any longer.
 -/
-import RWRS.Setting
-import Mathlib.Probability.Moments.Variance
-import LatticeProb.Prob.MomentInequalities.EfronSteinCountable
+module
+
+public import RWRS.Setting
+public import Mathlib.Probability.Moments.Variance
+public import LatticeProb.Prob.MomentInequalities.EfronSteinCountable
+
+@[expose] public section
 
 open MeasureTheory
 open scoped ENNReal

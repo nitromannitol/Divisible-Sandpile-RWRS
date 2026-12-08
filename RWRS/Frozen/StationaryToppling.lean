@@ -15,7 +15,11 @@ its law, the image of `P` under that map.  Integrability of the degree-weighted
 mass is the hypothesis, and part (b) asserts in particular that the toppled mass
 is integrable, since the two integrals are equal and the second is finite.
 -/
-import RWRS.Support.Toppling
+module
+
+public import RWRS.Support.Toppling
+
+@[expose] public section
 
 open MeasureTheory
 

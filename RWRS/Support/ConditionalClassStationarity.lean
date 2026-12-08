@@ -1,8 +1,12 @@
-import RWRS.Support.RootedClassPathStationaryMarginals
-import RWRS.Support.ConditionalKernelStationarity
-import RWRS.Support.RootedClassTotalMap
-import RWRS.Support.RootedClassStationaryRestriction
-import RWRS.Support.ConditionalNet
+module
+
+public import RWRS.Support.RootedClassPathStationaryMarginals
+public import RWRS.Support.ConditionalKernelStationarity
+public import RWRS.Support.RootedClassTotalMap
+public import RWRS.Support.RootedClassStationaryRestriction
+public import RWRS.Support.ConditionalNet
+
+@[expose] public section
 
 /-!
 # Stationarity of conditional rooted-class laws

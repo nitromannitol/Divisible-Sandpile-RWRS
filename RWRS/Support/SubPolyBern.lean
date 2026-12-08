@@ -10,7 +10,11 @@ same transfer is made once more with the map carried by the site.  The
 coordinates of an i.i.d. field remain independent after site-dependent maps are
 applied to them, which is the only property of the field the inequality uses.
 -/
-import RWRS.Support.FukNagaevWeighted
+module
+
+public import RWRS.Support.FukNagaevWeighted
+
+@[expose] public section
 
 namespace RWRS.Support
 

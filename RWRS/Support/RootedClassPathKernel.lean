@@ -1,4 +1,8 @@
-import RWRS.Support.RootedClassPathShift
+module
+
+public import RWRS.Support.RootedClassPathShift
+
+@[expose] public section
 
 /-!
 # Rooted-class path kernel

@@ -11,9 +11,13 @@ through `k! ≥ 2·3^{k-2}`.  Independence then turns the moment generating func
 of the sum into a product, and Chernoff's bound at `λ = t/(B² + Mt/3)`, where
 `1 - λM/3 = B²/(B² + Mt/3)`, collapses the exponent to `-t²/(2(B² + Mt/3))`.
 -/
-import RWRS.Setting
-import Mathlib.Probability.Independence.Basic
-import LatticeProb.Prob.BernsteinMomentBounds.Bernstein
+module
+
+public import RWRS.Setting
+public import Mathlib.Probability.Independence.Basic
+public import LatticeProb.Prob.BernsteinMomentBounds.Bernstein
+
+@[expose] public section
 
 open MeasureTheory
 

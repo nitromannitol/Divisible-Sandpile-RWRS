@@ -1,4 +1,8 @@
-import RWRS.Support.RootedClassPathInitial
+module
+
+public import RWRS.Support.RootedClassPathInitial
+
+@[expose] public section
 
 /-!
 # The initial class of a rooted walk

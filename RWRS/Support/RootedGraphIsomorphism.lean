@@ -1,4 +1,8 @@
-import RWRS.Support.RootedBallCompatible
+module
+
+public import RWRS.Support.RootedBallCompatible
+
+@[expose] public section
 
 /-!
 # Rooted graph isomorphism from compatible balls

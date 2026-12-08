@@ -6,7 +6,11 @@ The two tails of `eq:Mk-tail-Ak` integrate to `poly(k) 2^{k(q-(p-1)(θ-η))}` an
 `poly(k) 2^{k(1+q-n(θ-δ))}`, and both exponents are negative for `η` small and
 `n` large.
 -/
-import RWRS.Support.SubGeom
+module
+
+public import RWRS.Support.SubGeom
+
+@[expose] public section
 
 namespace RWRS.Support
 
@@ -150,6 +154,5 @@ theorem exists_block_moment_bound [Infinite V] [MeasurableSpace V]
     have h5 : (0:ℝ) ≤ ((k : ℝ) + 1) ^ N := by positivity
     have h6 : (0:ℝ) < ((2:ℝ) ^ e) ^ k := by positivity
     nlinarith [h5, h6]
-
 
 end RWRS.Support

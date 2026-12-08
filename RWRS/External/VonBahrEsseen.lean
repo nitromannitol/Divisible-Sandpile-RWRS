@@ -4,9 +4,13 @@ Cited input: the von Bahr--Esseen inequality, cited in the proof of
 Proved outright by the shared library (`LatticeProb.vonBahrEsseen`); no
 hypothesis of any frozen statement carries it any longer.
 -/
-import RWRS.Setting
-import Mathlib.Probability.Independence.Basic
-import LatticeProb.Prob.MomentInequalities.VonBahrEsseenSum
+module
+
+public import RWRS.Setting
+public import Mathlib.Probability.Independence.Basic
+public import LatticeProb.Prob.MomentInequalities.VonBahrEsseenSum
+
+@[expose] public section
 
 open MeasureTheory
 

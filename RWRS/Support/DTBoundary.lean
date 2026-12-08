@@ -7,7 +7,11 @@ stage centre `Y_i` inside the component `D_i` of `V ∖ A_i`; the exit time of
 `D_i` is the next stage time because every neighbour of `D_i` outside `D_i`
 fails to be admissible (`rwrs.tex:900`).
 -/
-import RWRS.Support.DTAdmissible
+module
+
+public import RWRS.Support.DTAdmissible
+
+@[expose] public section
 
 namespace RWRS.Support
 

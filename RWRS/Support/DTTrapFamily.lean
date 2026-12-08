@@ -2,7 +2,11 @@
 The trap family of `def:trap-family` as data, and the geometry that makes the
 trap sets of far-apart centres disjoint.
 -/
-import RWRS.Support.DTBlocks
+module
+
+public import RWRS.Support.DTBlocks
+
+@[expose] public section
 
 namespace RWRS.Support
 

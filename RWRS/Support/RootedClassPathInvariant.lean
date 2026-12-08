@@ -1,5 +1,9 @@
-import RWRS.Support.RootedClassPath
-import RWRS.Support.RootedClassSigma
+module
+
+public import RWRS.Support.RootedClassPath
+public import RWRS.Support.RootedClassSigma
+
+@[expose] public section
 
 /-!
 # Invariant events along rooted-class paths

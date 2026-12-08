@@ -1,5 +1,9 @@
-import RWRS.Support.ConditionalClassStationarity
-import RWRS.Support.RootedClassPathKernel
+module
+
+public import RWRS.Support.ConditionalClassStationarity
+public import RWRS.Support.RootedClassPathKernel
+
+@[expose] public section
 
 /-!
 # Conditional rooted-class path laws

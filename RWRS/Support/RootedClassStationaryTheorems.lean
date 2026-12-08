@@ -1,6 +1,10 @@
-import RWRS.Support.ClassLiftLaw
-import RWRS.Support.MarkedClassCondExp
-import RWRS.StationaryTheorems
+module
+
+public import RWRS.Support.ClassLiftLaw
+public import RWRS.Support.MarkedClassCondExp
+public import RWRS.StationaryTheorems
+
+@[expose] public section
 
 /-!
 Stationary zero–one and phase laws on the realized rooted graph classes.

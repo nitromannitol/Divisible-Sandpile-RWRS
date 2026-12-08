@@ -1,4 +1,8 @@
-import RWRS.Support.RootedClassPathKernel
+module
+
+public import RWRS.Support.RootedClassPathKernel
+
+@[expose] public section
 
 /-!
 # Dropping an initial path segment

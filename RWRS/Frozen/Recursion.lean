@@ -10,7 +10,11 @@ $\sigma\colon V\to\R$"), and `[Infinite V]` is the standing assumption of
 `ssec:notation` ("Throughout, $G=(V,E)$ denotes an infinite, locally finite,
 connected graph").  The positive part `(\cdot)^+` is `max \cdot 0`.
 -/
-import RWRS.Support.Odometer
+module
+
+public import RWRS.Support.Odometer
+
+@[expose] public section
 
 open RWRS RWRS.Support
 

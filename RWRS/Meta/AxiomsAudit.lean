@@ -1,7 +1,11 @@
-import RWRS.MainTheorems
-import RWRS.StationaryTheorems
-import RWRS.Support.RootedClassStationaryTheorems
-import RWRS.Support.MarkedClassPattern
+module
+
+public import RWRS.MainTheorems
+public import RWRS.StationaryTheorems
+public import RWRS.Support.RootedClassStationaryTheorems
+public import RWRS.Support.MarkedClassPattern
+
+@[expose] public section
 
 /-!
 # Axioms audit

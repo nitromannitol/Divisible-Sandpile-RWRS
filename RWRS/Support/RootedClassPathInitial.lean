@@ -1,4 +1,8 @@
-import RWRS.Support.RootedClassPath
+module
+
+public import RWRS.Support.RootedClassPath
+
+@[expose] public section
 
 /-!
 # Initial law of the rooted class path

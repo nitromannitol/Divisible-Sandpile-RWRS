@@ -9,7 +9,11 @@ from indicators to every non-negative measurable function by the monotone class
 argument, carrying the measurability of `N ↦ ∫⁻ f dK N` for the σ-algebra of
 rerooting-invariant events along with it.
 -/
-import RWRS.Support.ErgGraph
+module
+
+public import RWRS.Support.ErgGraph
+
+@[expose] public section
 
 namespace RWRS.Support
 

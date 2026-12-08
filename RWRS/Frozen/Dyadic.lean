@@ -22,8 +22,12 @@ spaces, and without it the right-hand side is a sum of lower integrals of
 functions that need not be measurable, which is not what the paper's sum of
 expectations means.
 -/
-import RWRS.Support.DyadicSup
-import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+module
+
+public import RWRS.Support.DyadicSup
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+
+@[expose] public section
 
 open MeasureTheory
 open scoped ENNReal

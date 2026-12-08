@@ -10,8 +10,12 @@ vertex `r_i` and as `s_k + ` the depth in the gadget on a gadget site, moves by
 at most one along an edge, so it is a lower bound for the distance to the root
 and the ball of radius `r` meets no gadget whose attachment point is beyond `r`.
 -/
-import RWRS.Support.GadgetBall
-import Mathlib.Data.Set.Card.Arithmetic
+module
+
+public import RWRS.Support.GadgetBall
+public import Mathlib.Data.Set.Card.Arithmetic
+
+@[expose] public section
 
 namespace RWRS.Support
 
@@ -142,7 +146,6 @@ theorem pipePred_ne_self {v : List (Fin B) × ℕ}
   rw [h] at this
   exact lt_irrefl _ this
 
-
 /-! ### The depth is realized by a path -/
 
 /-- `k ≤ gadgetRadius L k`, since each of the `k` pipe lengths summed is at least `1`. -/
@@ -223,7 +226,6 @@ theorem edist_root_le_depth (hL : ∀ j, 1 ≤ j → 1 ≤ L j) {m : ℕ}
   obtain ⟨p, hp⟩ := exists_walk_le_depth hL (pipeDepth L (v : List (Fin B) × ℕ)) v le_rfl
   exact le_trans (SimpleGraph.edist_le p) (by exact_mod_cast hp)
 
-
 /-! ### Counting the sites at bounded depth -/
 
 variable {α : ℝ}
@@ -259,7 +261,6 @@ theorem encard_depth_le_card (hc : CombCond B α) {m t : ℕ}
     _ ≤ (↑F : Set (List (Fin B) × ℕ)).encard := Set.encard_le_encard hsub
     _ = (F.card : ℕ∞) := Set.encard_coe_eq_coe_finsetCard F
     _ = _ := by rw [hF, Finset.card_product, Finset.card_range]
-
 
 /-! ### Counting the sites of a gadget from below -/
 
@@ -342,7 +343,6 @@ theorem gadgetSize_le_encard (B : ℕ) (L : ℕ → ℕ) (m : ℕ) :
     _ = (gadgetFinset B L m : Set (List (Fin B) × ℕ)).encard :=
         (Set.encard_coe_eq_coe_finsetCard _).symm
     _ ≤ (gadgetSites B L m).encard := Set.encard_le_encard (gadgetFinset_subset B L m)
-
 
 open scoped Classical in
 /-- The converse of `gadgetFinset_subset`: every gadget site other than the root belongs
@@ -541,7 +541,6 @@ theorem rayDepth_le_of_mem_ball (hRG : RayGadget G o B L m s ray φ) {x : V} {r 
   have hlen' : p.length ≤ r := by exact_mod_cast hlen
   exact le_trans (rayDepth_le_walk_length hRG p h) hlen'
 
-
 /-! ### The ball of the global graph -/
 
 /-- The part of the copy of `H(m_k)` that the ball of radius `r` can reach,
@@ -667,7 +666,6 @@ theorem encard_closedBall_le (hRG : RayGadget G o B L m s ray φ)
         by gcongr
     _ = _ := by rw [add_assoc, Nat.cast_sum]
 
-
 /-! ### The whole gadget sits inside the ball of radius `s_k + R_{m_k}` -/
 
 /-- The walk along the ray from the root to `r_i`. -/
@@ -738,7 +736,6 @@ theorem gadgetSize_le_encard_closedBall (hRG : RayGadget G o B L m s ray φ)
     _ = ((φ k) '' (Set.univ : Set ↥(gadgetSites B L (m k)))).encard :=
         ((hRG.embInj k).injOn.encard_image).symm
     _ ≤ _ := Set.encard_le_encard himg
-
 
 /-! ### The two halves of the volume bound in real form -/
 
@@ -840,7 +837,6 @@ theorem sum_gadgetSize_le {m s : ℕ → ℕ} {d_f : ℝ} (hdfpos : 0 < d_f)
     have hgz : (0 : ℝ) ≤ (gadgetSize B L (m 0) : ℝ) := Nat.cast_nonneg _
     linarith
 
-
 open scoped Classical in
 /-- **The volume upper bound of `prop:rec-growth`.** -/
 theorem encard_closedBall_le_real (hc : CombCond B α) {d_f : ℝ} (hdf : d_f = 1 + 1 / α)
@@ -920,7 +916,6 @@ theorem encard_closedBall_le_real (hc : CombCond B α) {d_f : ℝ} (hdf : d_f = 
               (Finset.sum_nonneg fun k _ => Nat.cast_nonneg _),
           ← ENNReal.ofReal_add (by positivity) (by positivity)]
     _ ≤ _ := ENNReal.ofReal_le_ofReal hfinal
-
 
 /-! ### The exponent of `eq:rec-rho` is below one -/
 

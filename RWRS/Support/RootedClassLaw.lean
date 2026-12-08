@@ -1,4 +1,8 @@
-import RWRS.Support.RootedClassStationary
+module
+
+public import RWRS.Support.RootedClassStationary
+
+@[expose] public section
 
 /-!
 # Probability laws on rooted graph classes

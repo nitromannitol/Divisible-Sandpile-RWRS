@@ -1,6 +1,10 @@
-import RWRS.Support.ConditionalClassPathObservables
-import RWRS.Support.RootedClassErgodicityTransfer
-import RWRS.Support.RootedClassStationarityTransfer
+module
+
+public import RWRS.Support.ConditionalClassPathObservables
+public import RWRS.Support.RootedClassErgodicityTransfer
+public import RWRS.Support.RootedClassStationarityTransfer
+
+@[expose] public section
 
 /-!
 # Conditional ergodicity from invariant average factors

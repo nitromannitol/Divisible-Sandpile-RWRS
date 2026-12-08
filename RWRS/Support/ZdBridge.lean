@@ -8,9 +8,13 @@ integral over the first increment is the averaging operator.  The only thing
 that needs care is integrability, and it comes for free from the same induction
 run first in `[0,∞]`, where no integrability hypothesis is needed.
 -/
-import RWRS.Zd.Basic
-import LatticeProb.Walk.SimpleRandomWalkKernels.Markov
-import LatticeProb.Prob.ProductMeasuresAndResampling.InfinitePiSplit
+module
+
+public import RWRS.Zd.Basic
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Markov
+public import LatticeProb.Prob.ProductMeasuresAndResampling.InfinitePiSplit
+
+@[expose] public section
 
 open MeasureTheory LatticeProb
 open scoped ENNReal

@@ -7,8 +7,12 @@ exceeds `u` then one increment exceeds `u/(k+1)`.  Summing `eq:w-tail` over the
 index set of those sub-intervals gives the tail of `Y_k`, for a fixed
 trajectory of the walk.
 -/
-import RWRS.Support.SubGood
-import RWRS.Support.SubBlock
+module
+
+public import RWRS.Support.SubGood
+public import RWRS.Support.SubBlock
+
+@[expose] public section
 
 namespace RWRS.Support
 
@@ -116,6 +120,5 @@ theorem meas_lt_dyadicY_le_good [IsProbabilityMeasure ν] {p c Cp : ℝ} (nn : �
     exact lt_dyadicY_iff ξ m d k X ht
   rw [hset]
   exact meas_block_gt_le_good nn hFN hdeg m hint hm hsq hp hmom hc hCp hX hu
-
 
 end RWRS.Support

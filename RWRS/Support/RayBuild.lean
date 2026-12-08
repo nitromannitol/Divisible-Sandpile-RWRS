@@ -8,7 +8,11 @@ is connected and infinite, and that it is locally finite, the gadgets attached
 at a given ray vertex being at most one because the attachment points are
 strictly increasing.
 -/
-import RWRS.Support.PipeSub
+module
+
+public import RWRS.Support.PipeSub
+
+@[expose] public section
 
 namespace RWRS.Support
 

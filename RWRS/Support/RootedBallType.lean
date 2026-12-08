@@ -1,4 +1,8 @@
-import RWRS.Support.RootedBallCode
+module
+
+public import RWRS.Support.RootedBallCode
+
+@[expose] public section
 
 /-!
 # Measurable rooted ball types

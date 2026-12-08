@@ -7,7 +7,11 @@ and the walk-averaged fluctuation `∑_v g_n(x,v)(ξ(v) - E[ξ])`.  The weak law
 once the drift diverges the payoff cannot stay below any fixed level, and the
 event that it does has probability zero for every level.
 -/
-import RWRS.Support.WeakLaw
+module
+
+public import RWRS.Support.WeakLaw
+
+@[expose] public section
 
 namespace RWRS.Support
 
@@ -76,7 +80,6 @@ theorem ae_supMeanPayoff_top_of_mean [Infinite V] (hG : G.Connected) (x : V)
   have h1 : ENNReal.ofReal (meanPayoff G ξ n x) ≤ supMeanPayoff G ξ x :=
     le_iSup (fun n : ℕ => ENNReal.ofReal (meanPayoff G ξ n x)) n
   exact le_trans ((ENNReal.ofReal_le_iff_le_toReal hlt).mp h1) hk.le
-
 
 /-! ### The extended mean -/
 
@@ -254,7 +257,6 @@ theorem ae_supMeanPayoff_top [Infinite V] (hG : G.Connected) (x : V)
     have hmpos : 0 < (posPart ν).toReal - (negPart ν).toReal := by
       linarith [toReal_lt_toReal_of_extMean hp hn hmean]
     exact ae_supMeanPayoff_top_of_mean hG x hA ν _ hmpos hint (integral_id_eq hint)
-
 
 /-! ### The clock on a graph of bounded degree -/
 

@@ -9,8 +9,12 @@ instruction in `[0,1)` selects an index below the degree, hence a genuine
 neighbour; the instructions lie in `[0,1)` almost surely because that is where
 their common law is carried.
 -/
-import RWRS.Support.SubPolyBlock
-import RWRS.Support.VoltageIdentity
+module
+
+public import RWRS.Support.SubPolyBlock
+public import RWRS.Support.VoltageIdentity
+
+@[expose] public section
 
 namespace RWRS.Support
 

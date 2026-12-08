@@ -1,5 +1,9 @@
-import RWRS.Support.RootedClassPathJoint
-import Mathlib.Probability.Kernel.Composition.IntegralCompProd
+module
+
+public import RWRS.Support.RootedClassPathJoint
+public import Mathlib.Probability.Kernel.Composition.IntegralCompProd
+
+@[expose] public section
 
 /-!
 # Conditional expectations of class-walk paths

@@ -1,7 +1,11 @@
-import RWRS.External.ErgodicDecomposition
-import RWRS.Support.ConditionalErgodicityFromPathInformation
-import RWRS.Support.RootedClassPathInformation
-import RWRS.Support.RootedClassStationarityTransfer
+module
+
+public import RWRS.External.ErgodicDecomposition
+public import RWRS.Support.ConditionalErgodicityFromPathInformation
+public import RWRS.Support.RootedClassPathInformation
+public import RWRS.Support.RootedClassStationarityTransfer
+
+@[expose] public section
 
 /-!
 # Ergodic decomposition of stationary rooted networks

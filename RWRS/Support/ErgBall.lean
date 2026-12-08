@@ -10,8 +10,12 @@ on the radius.  The two facts the proof needs are that the shells exhaust a
 connected graph and that two shells of radius `r` around vertices at distance
 more than `2r` are disjoint.
 -/
-import RWRS.Support.Marking
-import RWRS.Support.BallWalk
+module
+
+public import RWRS.Support.Marking
+public import RWRS.Support.BallWalk
+
+@[expose] public section
 
 namespace RWRS.Support
 
@@ -180,7 +184,6 @@ ball and `finite_closedBall`. -/
 theorem finite_netBallSet {m : ℕ} (N : RWRS.Net m) (r : ℕ) : (netBallSet N r).Finite := by
   rw [netBallSet_eq_closedBall]
   exact finite_closedBall (RWRS.netRoot N) r
-
 
 /-! ### The ball completed by the vertices the root cannot reach -/
 

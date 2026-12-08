@@ -1,6 +1,10 @@
-import RWRS.Support.RootedClassTotalMap
-import RWRS.Support.RootedGraphClasses
-import RWRS.Support.ErgStab
+module
+
+public import RWRS.Support.RootedClassTotalMap
+public import RWRS.Support.RootedGraphClasses
+public import RWRS.Support.ErgStab
+
+@[expose] public section
 
 /-!
 I.i.d. marking on isomorphism classes of rooted networks.

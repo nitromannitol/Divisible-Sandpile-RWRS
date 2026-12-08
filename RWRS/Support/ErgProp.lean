@@ -10,10 +10,13 @@ vertex with an infinite odometer reaches mass one, and the toppling update never
 lets the mass drop below one again, which is `liminf_k σ_k(ρ) ≥ 1`
 (`rwrs.tex:364`).
 -/
-import RWRS.Support.Odometer
+module
+
+public import RWRS.Support.Odometer
+
+@[expose] public section
 
 namespace RWRS.Support
-
 
 variable {V : Type*} {G : SimpleGraph V} [G.LocallyFinite]
 
@@ -56,7 +59,6 @@ theorem exists_one_le_config {σ : V → ℝ} {v : V}
     simp only [hodo, ENNReal.ofReal_zero, ciSup_const]
   rw [this] at hv
   exact absurd hv (by simp)
-
 
 /-- A finite odometer limit at `x` bounds the odometer at every finite round by
 `(odometerLimit G σ x).toReal`. -/
@@ -132,7 +134,6 @@ theorem odometerLimit_eq_top_of_adj [Infinite V] (hG : G.Connected) (σ : V → 
   have h2 := hC (n + k)
   have h3 := odometer_nonneg (G := G) σ n w
   linarith
-
 
 /-- An infinite odometer propagates along a walk. -/
 theorem odometerLimit_top_of_walk [Infinite V] (hG : G.Connected) (σ : V → ℝ) {v x : V}

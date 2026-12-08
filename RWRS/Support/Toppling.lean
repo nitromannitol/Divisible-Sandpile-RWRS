@@ -9,8 +9,12 @@ fixed is therefore measurable.  That is `measurable_of_countable_partition`,
 and it is what carries the recursion of the toppling through the sum over the
 neighbours of a vertex.
 -/
-import RWRS.Support.Marking
-import RWRS.Support.Odometer
+module
+
+public import RWRS.Support.Marking
+public import RWRS.Support.Odometer
+
+@[expose] public section
 
 namespace RWRS.Support
 
@@ -98,7 +102,6 @@ theorem measurable_degree {m : ℕ} (r : ℕ) :
     (g := fun S _ => (S.card : ℝ)) (fun S => measurable_const) ?_
   intro S N hN
   rw [SimpleGraph.degree, show (netGraph N).neighborFinset r = S from hN]
-
 
 /-! ### The toppling is a measurable function of the network -/
 
@@ -240,7 +243,6 @@ theorem netIso_netTopple {N N' : Net 1} (h : NetIso N N') (k : ℕ) :
     · simp only [netMark, netTopple, ite_eq_right hj]
       exact (netIso_odometer hadj _ _ hσ k i).symm
 
-
 /-! ### Rerooting and the toppling -/
 
 /-- Toppling commutes with rerooting: toppling the network rerooted at `y` equals rerooting the
@@ -356,7 +358,6 @@ theorem rerootAvg_netEmission (N : Net 1) (j : ℕ) (hdeg : 0 < (netGraph N).deg
     rw [ENNReal.ofReal_sum_of_nonneg fun y _ => emission_nonneg (G := netGraph N) _ y]
     rfl
   rw [rerootAvg, hsum, netInflow, ENNReal.ofReal_div_of_pos hd, ENNReal.ofReal_natCast]
-
 
 /-! ### Conservation of the degree-weighted mass -/
 

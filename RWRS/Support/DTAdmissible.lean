@@ -9,7 +9,11 @@ transience makes `∑_z g(v,z)^2` finite for every `v`, so only finitely many `z
 carry a Green weight above a positive threshold.  The walk therefore reaches the
 admissible set almost surely.
 -/
-import RWRS.Support.DTPotential
+module
+
+public import RWRS.Support.DTPotential
+
+@[expose] public section
 
 namespace RWRS.Support
 

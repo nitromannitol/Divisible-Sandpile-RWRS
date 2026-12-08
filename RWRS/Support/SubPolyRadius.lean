@@ -7,7 +7,11 @@ the radius is exactly that this exponent be at least a prescribed quantity, and
 that is what solving `R \geq (N(a+1)^{d_w-1})^{1/d_w}` for the exponent gives.
 The radius itself is chosen in `SubPolyExit`.
 -/
-import RWRS.Support.SubPolyGood
+module
+
+public import RWRS.Support.SubPolyGood
+
+@[expose] public section
 
 namespace RWRS.Support
 

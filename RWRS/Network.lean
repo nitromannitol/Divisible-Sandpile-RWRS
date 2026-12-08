@@ -29,7 +29,11 @@ How the paper's objects are modelled here:
   (`rwrs.tex:252`).  At `m = 0` there are no marks and the definition is
   `def:ergodic-graph` for rooted graphs.
 -/
-import RWRS.Setting
+module
+
+public import RWRS.Setting
+
+@[expose] public section
 
 open MeasureTheory
 open scoped ENNReal

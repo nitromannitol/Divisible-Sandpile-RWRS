@@ -7,8 +7,12 @@ in the lowest universe.  The scenery lives on the vertex set of a graph, at an
 arbitrary universe, so the inequalities are applied to the i.i.d. field indexed
 by `Fin n` and the answer is carried back by `FinsetTransfer`.
 -/
-import RWRS.Support.FinsetTransfer
-import RWRS.Support.SharpIndep
+module
+
+public import RWRS.Support.FinsetTransfer
+public import RWRS.Support.SharpIndep
+
+@[expose] public section
 
 namespace RWRS.Support
 
@@ -110,7 +114,6 @@ theorem meas_weighted_sum_ge {p Cp : ℝ}
   rw [hset, meas_readAlong (S : Set V) e hEmeas, hMp]
   exact hFN (RWRS.iidLaw (Fin n) ν) inferInstance Y hindep hint hzero _ rfl hmomfin t ht
 
-
 /-- **The Bernstein tail of a weighted sum of the scenery**, part (c) of
 `lem:fuk-nagaev` on an arbitrary vertex set. -/
 theorem meas_weighted_sum_ge_bernstein
@@ -179,7 +182,6 @@ theorem meas_weighted_sum_ge_bernstein
   rw [hset, meas_readAlong (S : Set V) e hEmeas]
   exact hBer (RWRS.iidLaw (Fin n) ν) inferInstance Y hindep hint hzero M B hM hB hbdd hB2'
     hsqint t ht
-
 
 /-- **The polynomial and Gaussian tail of a weighted sum of the scenery**, part
 (b) of `lem:fuk-nagaev` on an arbitrary vertex set. -/

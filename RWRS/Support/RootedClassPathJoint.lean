@@ -1,4 +1,8 @@
-import RWRS.Support.RootedClassPathRestart
+module
+
+public import RWRS.Support.RootedClassPathRestart
+
+@[expose] public section
 
 /-!
 # Prefix and future of a class walk

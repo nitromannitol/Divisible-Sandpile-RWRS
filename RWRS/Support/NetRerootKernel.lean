@@ -1,4 +1,8 @@
-import RWRS.Support.Marking
+module
+
+public import RWRS.Support.Marking
+
+@[expose] public section
 
 /-!
 # The uniform-neighbor rerooting measure

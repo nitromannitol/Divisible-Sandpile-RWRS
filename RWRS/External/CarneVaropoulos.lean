@@ -5,7 +5,11 @@ on Trees and Networks*, Theorem 13.4 (the citation at `rwrs.tex:143-149`). On a 
 nontrivial, locally finite graph with the discrete measurable structure,
 `P_x(X_n = y) ≤ 2 sqrt(deg(y)/deg(x)) exp(-dist(x,y)^2/(2n))` for `n ≥ 1`.
 -/
-import RWRS.Setting
+module
+
+public import RWRS.Setting
+
+@[expose] public section
 
 -- Proved outright by `RWRS.External.carneVaropoulos` in
 -- `RWRS/External/CarneVaropoulosProved.lean` (node `X-005`); no longer a

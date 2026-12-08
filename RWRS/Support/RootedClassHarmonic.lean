@@ -1,5 +1,9 @@
-import RWRS.Support.RootedClassPathKernel
-import Mathlib.Probability.Kernel.Composition.IntegralCompProd
+module
+
+public import RWRS.Support.RootedClassPathKernel
+public import Mathlib.Probability.Kernel.Composition.IntegralCompProd
+
+@[expose] public section
 
 /-!
 # Harmonic means of shift-invariant path observables

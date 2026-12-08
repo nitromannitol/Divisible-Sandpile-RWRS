@@ -1,6 +1,10 @@
-import RWRS.Support.DTCappedRule
-import RWRS.Support.DTRuleBound
-import RWRS.Support.DTRuleFubini
+module
+
+public import RWRS.Support.DTCappedRule
+public import RWRS.Support.DTRuleBound
+public import RWRS.Support.DTRuleFubini
+
+@[expose] public section
 
 /-!
 # Fubini for the capped rule
@@ -91,7 +95,5 @@ theorem integral_rulePayoffCapped_add_trapPotential (hG : G.Connected)
       exact Integrable.congr h (Filter.Eventually.of_forall fun ξ => by simp)
     exact hint'.const_mul c
   exact integral_walkExp hG hB N o _ hmeas hbd
-
-
 
 end RWRS.Support

@@ -1,4 +1,8 @@
-import RWRS.Support.RootedClassSigma
+module
+
+public import RWRS.Support.RootedClassSigma
+
+@[expose] public section
 
 /-!
 # Pullback of invariant class events

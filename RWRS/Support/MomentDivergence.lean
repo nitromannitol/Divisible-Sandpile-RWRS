@@ -9,8 +9,12 @@ thing is done by one pointwise inequality: for `z` above a threshold, every
 Integrating that inequality bounds the moment by the tail sum, so an infinite
 moment forces an infinite sum.
 -/
-import RWRS.Support.LocalTimeCount
-import RWRS.Scenery
+module
+
+public import RWRS.Support.LocalTimeCount
+public import RWRS.Scenery
+
+@[expose] public section
 
 namespace RWRS.Support
 

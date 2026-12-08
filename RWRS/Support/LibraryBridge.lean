@@ -7,8 +7,12 @@ The two developments define the transition kernel by the same first-step
 recursion, so the identification is an induction on the number of steps; every
 other object is built from the kernel and follows at once.
 -/
-import RWRS.Support.HeatBasic
-import LatticeProb.Network.FirstPassage
+module
+
+public import RWRS.Support.HeatBasic
+public import LatticeProb.Network.FirstPassage
+
+@[expose] public section
 
 namespace RWRS.Support
 

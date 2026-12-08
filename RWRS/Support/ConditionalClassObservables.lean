@@ -1,5 +1,9 @@
-import RWRS.Support.RootedClassInvariantVersion
-import RWRS.Support.ConditionalNet
+module
+
+public import RWRS.Support.RootedClassInvariantVersion
+public import RWRS.Support.ConditionalNet
+
+@[expose] public section
 
 /-!
 # Invariant class observables on conditional network laws

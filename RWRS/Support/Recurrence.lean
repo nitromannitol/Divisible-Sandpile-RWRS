@@ -12,7 +12,11 @@ when it is unbounded the escape limit vanishes at every vertex, by
 connectedness.  And the defect is at most `J + escapeProb J x · E_o[L_n(o)]`,
 so a vanishing escape limit makes `E_x[L_n(o)]/E_o[L_n(o)] → 1`.
 -/
-import RWRS.Support.LibraryBridge
+module
+
+public import RWRS.Support.LibraryBridge
+
+@[expose] public section
 
 namespace RWRS.Support
 
@@ -212,7 +216,6 @@ theorem meanLocalTime_eq_add_defect [Infinite V] (hG : G.Connected) (o : V) :
         rw [hU, hT, defect_succ_of_ne hx, ← hcomb]
         ring
 
-
 /-! ### The escape limit -/
 
 /-- `lim_k P_x(T_o > k)`, the probability that the walk from `x` never visits
@@ -399,7 +402,6 @@ theorem escapeLimit_eq_zero [Infinite V] (hG : G.Connected) (o : V)
     | cons hadj q ih => exact fun h => ih (hprop _ _ h hadj)
   obtain ⟨p⟩ := hG.preconnected o x
   exact hwalk o p (escapeLimit_self o)
-
 
 /-! ### The transient and the recurrent alternative -/
 

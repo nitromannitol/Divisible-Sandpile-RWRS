@@ -14,8 +14,12 @@ gadgets have disjoint vertex sets, and that
 with those two properties, and `E_k` is the event that some vertex of `A_k`
 carries a Pareto variable of size at least `K L_{m_k}`.
 -/
-import RWRS.Support.GoodEvents
-import Mathlib.Probability.Independence.Basic
+module
+
+public import RWRS.Support.GoodEvents
+public import Mathlib.Probability.Independence.Basic
+
+@[expose] public section
 
 open MeasureTheory
 open scoped ENNReal

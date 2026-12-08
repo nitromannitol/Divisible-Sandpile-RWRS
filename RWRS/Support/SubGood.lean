@@ -8,8 +8,12 @@ disposal of the chaining, which is all the later tail integration uses; the
 exponent `2n` is chosen at the end large enough that the term is summable in
 the scale.
 -/
-import RWRS.Support.SubGauss
-import RWRS.Support.SubVar
+module
+
+public import RWRS.Support.SubGauss
+public import RWRS.Support.SubVar
+
+@[expose] public section
 
 namespace RWRS.Support
 

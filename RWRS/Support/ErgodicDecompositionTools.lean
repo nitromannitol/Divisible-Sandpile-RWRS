@@ -1,6 +1,10 @@
-import RWRS.Support.ConditionalNet
-import RWRS.Support.NetGoodMeasurable
-import RWRS.Support.RootedBallCode
+module
+
+public import RWRS.Support.ConditionalNet
+public import RWRS.Support.NetGoodMeasurable
+public import RWRS.Support.RootedBallCode
+
+@[expose] public section
 
 /-!
 # Rooted graph decomposition tools

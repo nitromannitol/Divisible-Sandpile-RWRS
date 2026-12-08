@@ -1,8 +1,12 @@
-import RWRS.Support.DTAdmissible
-import RWRS.Support.DTTrapFamily
-import RWRS.Support.DTExitAux
-import LatticeProb.Graph.MarkovAE
-import LatticeProb.Graph.ExitTime
+module
+
+public import RWRS.Support.DTAdmissible
+public import RWRS.Support.DTTrapFamily
+public import RWRS.Support.DTExitAux
+public import LatticeProb.Graph.MarkovAE
+public import LatticeProb.Graph.ExitTime
+
+@[expose] public section
 
 /-!
 # Unconstrained stage recursion
@@ -77,8 +81,6 @@ theorem uncTime_succ_of_ex (G : SimpleGraph V) [G.LocallyFinite] (r : ℕ)
   simp only [uncTime, uncUsed, uncStageState, uncStageStep, ite_eq_right hne, dite_eq_left h]
   trivial
 
-
-
 open scoped Classical in
 /-- When no further admissible site exists after stage `i`, the `(i + 1)`-th stage time is `⊤`
 and the used set does not grow. -/
@@ -90,8 +92,6 @@ theorem uncTime_succ_of_nex (G : SimpleGraph V) [G.LocallyFinite] (r : ℕ)
     uncUsed G r C X (i + 1) = (uncStageState G r C X i).2 := by
   simp only [uncTime, uncUsed, uncStageState, uncStageStep]
   split <;> simp
-
-
 
 open scoped Classical in
 /-- As long as stage `i`'s time is finite, the next stage time strictly exceeds it, whether or
@@ -130,7 +130,6 @@ theorem uncTime_top_frozen (G : SimpleGraph V) [G.LocallyFinite] (r : ℕ)
     have heta : (uncStageState G r C X i)
         = ((uncStageState G r C X i).1, (uncStageState G r C X i).2) := Prod.mk.eta
     rw [heta, show ((uncStageState G r C X i).1 : ℕ∞) = ⊤ from hi]
-
 
 open scoped Classical in
 /-- If two existence predicates agree below and at `k`, and `k` is the least
@@ -312,7 +311,6 @@ theorem uncCentre_mem_used (G : SimpleGraph V) [G.LocallyFinite] (r : ℕ)
         show X 0 ∈ uncUsed G r C X (i + 1)
         rw [h2]
         exact uncStart_mem_used G r C hC X i
-
 
 open scoped Classical in
 /-- **The stage centre is not admissible for the used set.**  The centre lies

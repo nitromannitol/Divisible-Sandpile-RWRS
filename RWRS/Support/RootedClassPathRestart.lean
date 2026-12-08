@@ -1,4 +1,8 @@
-import RWRS.Support.RootedClassPathDrop
+module
+
+public import RWRS.Support.RootedClassPathDrop
+
+@[expose] public section
 
 /-!
 # Restarting the class walk after a fixed prefix

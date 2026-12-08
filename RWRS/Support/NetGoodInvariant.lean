@@ -1,4 +1,8 @@
-import RWRS.Support.NetGoodMeasurable
+module
+
+public import RWRS.Support.NetGoodMeasurable
+
+@[expose] public section
 
 /-!
 # Connectedness and rooted isomorphism

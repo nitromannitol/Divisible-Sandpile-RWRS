@@ -1,5 +1,9 @@
-import RWRS.Support.RootedClassInvariant
-import RWRS.Support.InvariantEventDescent
+module
+
+public import RWRS.Support.RootedClassInvariant
+public import RWRS.Support.InvariantEventDescent
+
+@[expose] public section
 
 /-!
 # The rerooting-invariant class σ-algebra

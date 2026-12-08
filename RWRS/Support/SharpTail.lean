@@ -12,7 +12,11 @@ Markov's inequality for series.
 The same inequality gives the second fact: a divergent lower bound valid from
 some index on still forces divergence.
 -/
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+module
+
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+
+@[expose] public section
 
 open scoped ENNReal
 

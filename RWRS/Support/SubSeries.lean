@@ -6,9 +6,13 @@ Summation over the scales, for `prop:subcritical`.
 geometric factors, so the series converges, and `lem:dyadic` turns it into a
 bound on the moment of the running supremum, uniform in the starting vertex.
 -/
-import RWRS.Support.SubBlockMoment
-import RWRS.Frozen.Dyadic
-import RWRS.Frozen.GoodWalk
+module
+
+public import RWRS.Support.SubBlockMoment
+public import RWRS.Frozen.Dyadic
+public import RWRS.Frozen.GoodWalk
+
+@[expose] public section
 
 namespace RWRS.Support
 
@@ -118,6 +122,5 @@ theorem exists_supPayoff_moment_bound [Infinite V] [MeasurableSpace V]
   · refine le_trans (RWRS.Frozen.dyadic hG d hbd ν inferInstance m hmext hmneg p hp hmom q hq1 x) ?_
     rw [← ENNReal.tsum_add]
     exact ENNReal.tsum_le_tsum (fun k => hkey x k)
-
 
 end RWRS.Support

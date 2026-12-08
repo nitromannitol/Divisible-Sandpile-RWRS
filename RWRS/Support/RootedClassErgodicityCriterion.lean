@@ -1,5 +1,9 @@
-import RWRS.Support.RootedClassPathTail
-import LatticeProb.Prob.ErgodicTheorems.ErgodicDecomposition
+module
+
+public import RWRS.Support.RootedClassPathTail
+public import LatticeProb.Prob.ErgodicTheorems.ErgodicDecomposition
+
+@[expose] public section
 
 /-!
 # Ergodicity from class-walk averages

@@ -10,9 +10,13 @@ the ones the odometer dominates.  Since the exit time is integrable and the
 payoff moves by at most a fixed step inside `C`, dominated convergence carries
 the bound to the limit.
 -/
-import RWRS.Support.VoltageIdentity
-import RWRS.Support.Representation
-import RWRS.Support.Countable
+module
+
+public import RWRS.Support.VoltageIdentity
+public import RWRS.Support.Representation
+public import RWRS.Support.Countable
+
+@[expose] public section
 
 namespace RWRS.Support
 

@@ -1,5 +1,9 @@
-import RWRS.Support.RootedClassPathInvariant
-import RWRS.Support.RootedClassPathShift
+module
+
+public import RWRS.Support.RootedClassPathInvariant
+public import RWRS.Support.RootedClassPathShift
+
+@[expose] public section
 
 /-!
 # Invariant events as path tail events

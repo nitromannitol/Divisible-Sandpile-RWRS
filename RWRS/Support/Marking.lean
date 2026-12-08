@@ -10,8 +10,12 @@ though the individual functions are not: an isomorphism moves the marks by a
 permutation of the vertex set, and the i.i.d. law is invariant under such a
 permutation.
 -/
-import RWRS.Network
-import LatticeProb.Prob.ErgodicTheorems.ZeroOne
+module
+
+public import RWRS.Network
+public import LatticeProb.Prob.ErgodicTheorems.ZeroOne
+
+@[expose] public section
 
 namespace RWRS.Support
 
@@ -98,7 +102,6 @@ theorem lintegral_markIid (Q : Measure (Net 0)) [IsProbabilityMeasure Q] (ν : M
   rw [lintegral_prod (fun p : Net 0 × (ℕ → ℝ) => h (markMap p))
     (hm.comp measurable_markMap).aemeasurable]
   rfl
-
 
 /-! ### The rerooting average -/
 

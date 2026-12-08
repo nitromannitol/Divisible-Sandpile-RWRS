@@ -10,8 +10,12 @@ field law, so the splice average has the same integral as the function itself,
 and it reads the marks only inside the ball, which is what makes two such
 averages at distant roots independent.
 -/
-import RWRS.Support.ErgReroot
-import LatticeProb.Prob.ProductMeasuresAndResampling.Splice
+module
+
+public import RWRS.Support.ErgReroot
+public import LatticeProb.Prob.ProductMeasuresAndResampling.Splice
+
+@[expose] public section
 
 namespace RWRS.Support
 

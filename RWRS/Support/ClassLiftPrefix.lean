@@ -1,5 +1,9 @@
-import RWRS.Support.ClassLiftStage
-import Mathlib.Data.Set.Card
+module
+
+public import RWRS.Support.ClassLiftStage
+public import Mathlib.Data.Set.Card
+
+@[expose] public section
 
 /-!
 Finite-prefix construction of compatible labelled rooted balls.

@@ -1,4 +1,8 @@
-import RWRS.Support.RootedClassPathInvariant
+module
+
+public import RWRS.Support.RootedClassPathInvariant
+
+@[expose] public section
 
 /-!
 # Stationary laws restricted to invariant class events

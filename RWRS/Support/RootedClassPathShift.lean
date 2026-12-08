@@ -1,5 +1,9 @@
-import RWRS.Support.RootedClassPathMap
-import RWRS.Support.RootedClassPathStationaryMarginals
+module
+
+public import RWRS.Support.RootedClassPathMap
+public import RWRS.Support.RootedClassPathStationaryMarginals
+
+@[expose] public section
 
 /-!
 # Shifted rooted-class path laws

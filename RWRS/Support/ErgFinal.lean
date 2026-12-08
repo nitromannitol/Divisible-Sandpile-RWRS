@@ -1,8 +1,12 @@
 /-
 The ergodicity of the i.i.d. marking.
 -/
-import RWRS.Support.ErgDecor
-import RWRS.Support.ErgMarking
+module
+
+public import RWRS.Support.ErgDecor
+public import RWRS.Support.ErgMarking
+
+@[expose] public section
 
 namespace RWRS.Support
 
@@ -571,7 +575,6 @@ theorem nearBound_le_one {N : RWRS.Net 0} (hN : RWRS.NetGood N) (r n : ℕ) :
     (le_of_eq (rerootIter_const 1 n N hN))
   rw [Finset.sum_ite_eq F (RWRS.netRoot M) (fun _ => (1 : ℝ≥0∞))]
   by_cases h : RWRS.netRoot M ∈ F <;> simp [h]
-
 
 /-! ### The ergodicity of the marked law -/
 

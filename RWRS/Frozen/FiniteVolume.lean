@@ -24,7 +24,11 @@ carries its discrete measurable structure; the vertex set of a locally finite
 connected graph is countable, and the paper's walk on path space is the law of a
 sequence of vertices, which is a measure only for that structure.
 -/
-import RWRS.Support.FiniteVol
+module
+
+public import RWRS.Support.FiniteVol
+
+@[expose] public section
 
 open MeasureTheory
 

@@ -1,4 +1,8 @@
-import RWRS.Support.RootedClassPathNext
+module
+
+public import RWRS.Support.RootedClassPathNext
+
+@[expose] public section
 
 /-!
 # Stationary one-time rooted-class path laws

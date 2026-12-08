@@ -8,7 +8,11 @@ bounded part has variance at most `M^2` times the sum of the squared weights, so
 Chebyshev's inequality controls it.  Both halves use the weighted-sum machinery
 of `prop:critical`(a).
 -/
-import RWRS.Support.SecondMoment
+module
+
+public import RWRS.Support.SecondMoment
+
+@[expose] public section
 
 namespace RWRS.Support
 

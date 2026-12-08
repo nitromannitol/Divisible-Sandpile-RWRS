@@ -1,5 +1,9 @@
-import RWRS.Support.MarkedClassObservables
-import RWRS.Support.ClassInvariantPullback
+module
+
+public import RWRS.Support.MarkedClassObservables
+public import RWRS.Support.ClassInvariantPullback
+
+@[expose] public section
 
 /-!
 Invariant graph events on marked classes and their pullbacks to labelled networks.

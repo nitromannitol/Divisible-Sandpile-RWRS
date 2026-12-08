@@ -21,7 +21,11 @@ above and the product construction of `markIid`.
 Assumed here.  It enters only as an explicit hypothesis of the results whose
 proofs use it.
 -/
-import RWRS.Network
+module
+
+public import RWRS.Network
+
+@[expose] public section
 
 open MeasureTheory
 open scoped ENNReal

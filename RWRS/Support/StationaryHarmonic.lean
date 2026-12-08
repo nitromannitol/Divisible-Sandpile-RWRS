@@ -1,4 +1,8 @@
-import Mathlib.Probability.Kernel.Composition.IntegralCompProd
+module
+
+public import Mathlib.Probability.Kernel.Composition.IntegralCompProd
+
+@[expose] public section
 
 /-!
 # Bounded harmonic functions of stationary kernels

@@ -9,7 +9,11 @@ that finite index set, of the events that one increment exceeds `u/(k+1)`.
 Each of those has the polynomial tail of `lem:fuk-nagaev`, so the block maximum
 does too, with the index set as the multiplicity.
 -/
-import RWRS.Support.SubChain
+module
+
+public import RWRS.Support.SubChain
+
+@[expose] public section
 
 namespace RWRS.Support
 

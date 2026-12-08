@@ -1,7 +1,11 @@
-import RWRS.Support.RootedBallDescent
-import RWRS.Support.RootedBallProjection
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Logic.Equiv.Fin.Basic
+module
+
+public import RWRS.Support.RootedBallDescent
+public import RWRS.Support.RootedBallProjection
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Logic.Equiv.Fin.Basic
+
+@[expose] public section
 
 /-!
 # Finite labelled rooted-ball stages

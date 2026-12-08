@@ -1,5 +1,9 @@
-import RWRS.Support.RootedBallEquiv
-import Mathlib.Basic.Finite.Prod
+module
+
+public import RWRS.Support.RootedBallEquiv
+public import Mathlib.Basic.Finite.Prod
+
+@[expose] public section
 
 /-!
 # Restrictions of rooted ball isomorphisms

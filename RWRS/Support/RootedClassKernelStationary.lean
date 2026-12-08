@@ -1,4 +1,8 @@
-import RWRS.Support.RootedClassKernel
+module
+
+public import RWRS.Support.RootedClassKernel
+
+@[expose] public section
 
 /-!
 # Stationarity of the class rerooting kernel

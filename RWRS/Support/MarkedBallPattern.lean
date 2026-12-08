@@ -1,5 +1,9 @@
-import RWRS.Support.RootedBallCode
-import Mathlib.MeasureTheory.Function.Floor
+module
+
+public import RWRS.Support.RootedBallCode
+public import Mathlib.MeasureTheory.Function.Floor
+
+@[expose] public section
 
 /-!
 # Marked rooted ball patterns

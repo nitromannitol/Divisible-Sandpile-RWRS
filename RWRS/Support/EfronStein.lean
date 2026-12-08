@@ -7,9 +7,13 @@ here it is only restated in the vocabulary of this repository, whose `resample`
 is the library's `Function.update` and whose `iidLaw` is the library's
 `Measure.infinitePi`.
 -/
-import RWRS.External.EfronStein
-import RWRS.Support.Countable
-import LatticeProb.Prob.MomentInequalities.EfronSteinCountable
+module
+
+public import RWRS.External.EfronStein
+public import RWRS.Support.Countable
+public import LatticeProb.Prob.MomentInequalities.EfronSteinCountable
+
+@[expose] public section
 
 open MeasureTheory
 open scoped ENNReal

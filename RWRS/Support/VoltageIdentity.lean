@@ -11,9 +11,13 @@ identity that Section 3 reads the finite-volume value through, and the one that
 Sections 5 and 6 use to bound the odometer from below by an electrical
 computation.
 -/
-import RWRS.Support.KilledGreen
-import RWRS.Setting
-import LatticeProb.Graph.ExitTime
+module
+
+public import RWRS.Support.KilledGreen
+public import RWRS.Setting
+public import LatticeProb.Graph.ExitTime
+
+@[expose] public section
 
 namespace RWRS.Support
 

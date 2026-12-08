@@ -1,5 +1,9 @@
-import RWRS.Support.RootedBallProjection
-import Mathlib.Order.KonigLemma
+module
+
+public import RWRS.Support.RootedBallProjection
+public import Mathlib.Order.KonigLemma
+
+@[expose] public section
 
 /-!
 # Compatible rooted ball isomorphisms

@@ -1,5 +1,9 @@
-import RWRS.Support.PipeTree
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import RWRS.Support.PipeTree
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+
+@[expose] public section
 
 /-!
 # Existence of the combinatorial parameters
@@ -79,6 +83,5 @@ theorem exists_params (p : ℝ) (hp3 : p < 3) :
     have hmin2 : min 1 (1 / ((max p 1 + 3) / 2 - 1)) ≤ 1 / ((max p 1 + 3) / 2 - 1) :=
       min_le_right _ _
     linarith)
-
 
 end RWRS.Support

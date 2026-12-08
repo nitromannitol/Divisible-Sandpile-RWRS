@@ -1,4 +1,8 @@
-import RWRS.Support.RootedClassReach
+module
+
+public import RWRS.Support.RootedClassReach
+
+@[expose] public section
 
 /-!
 # Invariant versions of class observables

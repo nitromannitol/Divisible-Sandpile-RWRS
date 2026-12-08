@@ -5,7 +5,11 @@ centres read disjoint blocks of scenery coordinates, so they are independent,
 and the probability that none of the first `ℓ` fires is at most
 `(1 - p₀ ^ M) ^ ℓ`, where `p₀ = ν(ξ ≤ -ε)` and `M` bounds the block size.
 -/
-import RWRS.Support.DTStageEvents
+module
+
+public import RWRS.Support.DTStageEvents
+
+@[expose] public section
 
 namespace RWRS.Support
 
@@ -171,6 +175,5 @@ theorem indicator_sum_hitEvent_add_noHit (C : ℕ → Finset V) (ε : ℝ) (ℓ 
     rw [Finset.sum_congr rfl hzero, Finset.sum_const_zero]
     rw [Set.indicator_of_mem (Set.mem_ofPred.2 fun i _ => hex i (by omega)) _]
     ring
-
 
 end RWRS.Support

@@ -3,8 +3,12 @@ The optimal stopping representation of the odometer: the two halves of
 `thm:RW`, that the odometer is an upper bound for every bounded stopping rule
 and that it is the value of one of them.
 -/
-import RWRS.Support.Walk
-import RWRS.Frozen.Recursion
+module
+
+public import RWRS.Support.Walk
+public import RWRS.Frozen.Recursion
+
+@[expose] public section
 
 namespace RWRS.Support
 
@@ -105,7 +109,6 @@ theorem odometer_isLUB (hG : G.Connected) (σ : V → ℝ) :
           rw [this]
           exact zero_mem_stopValues hG (excess σ) (n + 1) x
 
-
 /-- **The odometer is the least upper bound of the stopping values.**  Immediate
 from the two halves of `odometer_isLUB`. -/
 theorem isLUB_odometer (hG : G.Connected) (σ : V → ℝ) (n : ℕ) (x : V) :
@@ -197,7 +200,6 @@ theorem optimalStop_cons (hG : G.Connected) (σ : V → ℝ) (n : ℕ) (x : V)
       ≤ sInf (stopSet G (excess σ) n X') + 1 :=
     Nat.sInf_le ((hmem _).2 (Nat.sInf_mem (stopSet_nonempty hG σ n X')))
   omega
-
 
 /-- **`optimalStop` achieves the odometer.**  The expected payoff up to
 `optimalStop` equals the odometer, by induction on the horizon using the

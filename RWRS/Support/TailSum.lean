@@ -6,8 +6,12 @@ every earlier one and the partial sum is exactly `n+1`.  Integrating turns a
 divergent tail sum into an infinite mean, which is how `lem:moment-sharpness`
 reads its lower bounds on `P(u_∞(o) > t)`.
 -/
-import RWRS.Support.LocalTimeCount
-import RWRS.Scenery
+module
+
+public import RWRS.Support.LocalTimeCount
+public import RWRS.Scenery
+
+@[expose] public section
 
 namespace RWRS.Support
 

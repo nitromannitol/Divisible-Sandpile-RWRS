@@ -7,11 +7,15 @@ for large `M` the truncated mean is still negative.  We may therefore assume
 slack `η` in the clock bound, the good-walk exponent `δ`, and the order `2n` of
 the polynomial replacing the Gaussian remainder.
 -/
-import RWRS.Support.SubSeries
-import RWRS.Support.SubTrunc
-import RWRS.Frozen.FukNagaev
-import RWRS.Support.SubStop
-import RWRS.External.Bernstein
+module
+
+public import RWRS.Support.SubSeries
+public import RWRS.Support.SubTrunc
+public import RWRS.Frozen.FukNagaev
+public import RWRS.Support.SubStop
+public import RWRS.External.Bernstein
+
+@[expose] public section
 
 namespace RWRS.Support
 
@@ -140,7 +144,6 @@ theorem lintegral_supPayoff_rpow_ne_top [Infinite V] [MeasurableSpace V]
   refine ne_top_of_le_ne_top hB (iSup_le fun x => ?_)
   exact le_trans (lintegral_supPayoff_rpow_le_lowTrunc ν hq0.le x) (hbound x)
 
-
 /-- **Part 2 of `prop:subcritical`**: when the exponent range contains `1`, the
 value of the optimal bounded rule is almost surely finite. -/
 theorem ae_supStopValue_ne_top [Infinite V] [MeasurableSpace V]
@@ -172,6 +175,5 @@ theorem ae_supStopValue_ne_top [Infinite V] [MeasurableSpace V]
   have h4 := ae_lt_top hmeasg h3
   filter_upwards [h4] with ξ hξ
   exact ne_top_of_le_ne_top (ne_of_lt hξ) (supStopValue_le_lintegral_supPayoff hG ξ x)
-
 
 end RWRS.Support

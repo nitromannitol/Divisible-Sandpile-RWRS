@@ -1,6 +1,10 @@
-import RWRS.Support.RootedBallDescent
-import RWRS.Support.RootedBallProjection
-import Mathlib.Topology.MetricSpace.PiNat
+module
+
+public import RWRS.Support.RootedBallDescent
+public import RWRS.Support.RootedBallProjection
+public import Mathlib.Topology.MetricSpace.PiNat
+
+@[expose] public section
 
 /-!
 # Local topology of rooted ball classes

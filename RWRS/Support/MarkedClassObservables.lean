@@ -1,5 +1,9 @@
-import RWRS.Support.MarkedClassLaw
-import RWRS.Support.ErgCondLaw
+module
+
+public import RWRS.Support.MarkedClassLaw
+public import RWRS.Support.ErgCondLaw
+
+@[expose] public section
 
 /-!
 The graph, stabilization event, and degree-weighted mass of a marked class.

@@ -1,4 +1,8 @@
-import RWRS.Support.RootedClassLaw
+module
+
+public import RWRS.Support.RootedClassLaw
+
+@[expose] public section
 
 /-!
 # A total class map
