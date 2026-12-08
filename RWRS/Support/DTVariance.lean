@@ -78,6 +78,7 @@ theorem measurable_supStopValue [Infinite V] (hG : G.Connected) (o : V) :
   rw [hfun]
   exact (measurable_odometerLimit o).comp measurable_shift
 
+
 /-- The finite-horizon value is at most `supStopValue`, being one term of the defining
 supremum `supStopValue_eq_iSup_value`. -/
 theorem ofReal_value_le_supStopValue [Infinite V] (hG : G.Connected) (ξ : V → ℝ) (n : ℕ)

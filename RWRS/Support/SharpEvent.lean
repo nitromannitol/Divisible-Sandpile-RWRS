@@ -74,6 +74,7 @@ theorem measurableSet_goodSite (μ m t : ℝ) (n : ℕ) (o v : V) :
       (fun u => RWRS.greenTime G n o u) (f := fun z => z - μ)
       (measurable_id.sub_const μ)) (measurableSet_Ici (a := -t))
 
+
 /-- The background at a site is above `-t` with probability at least `3/4`. -/
 theorem three_quarters_le_background (hG : G.Connected) (o : V) {μ : ℝ}
     (hint : Integrable (fun z => z - μ) ν) (hmean0 : ∫ z, (z - μ) ∂ν = 0)
@@ -122,6 +123,7 @@ theorem three_quarters_le_background (hG : G.Connected) (o : V) {μ : ℝ}
     ne_top_of_le_ne_top (by simp) tsub_le_self
   have := ENNReal.toReal_mono hfin hone
   rwa [ENNReal.toReal_ofReal (by norm_num)] at this
+
 
 /-- **The tail bound at a fixed horizon.**  If some site of the ball carries a
 mass above `K t^α` while its background is above `-t`, then the odometer at the

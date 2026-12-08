@@ -116,6 +116,7 @@ theorem integral_id_le_one_of_bddAbove
     exact ge_of_tendsto hconv (Filter.Eventually.of_forall hle)
   nlinarith [hfinal, hcpos]
 
+
 /-- The supercritical estimate: if the sandpile stabilizes almost surely then
 the mean mark is at most one (`rwrs.tex:351-358`). -/
 theorem integral_id_le_one_of_ae_stabilizes

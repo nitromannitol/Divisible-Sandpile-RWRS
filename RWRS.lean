@@ -287,4 +287,3 @@ public import RWRS.Support.SubStabPoly
 public import RWRS.MainTheorems
 
 @[expose] public section
-

@@ -115,4 +115,5 @@ theorem lintegral_good_dyadicY_rpow_le [Infinite V] [MeasurableSpace V]
   rw [mul_add, ofReal_tail_eq hq ha hK1 hqp, ofReal_tail_eq hq ha hK2 hq2] at hmain
   exact hmain
 
+
 end RWRS.Support

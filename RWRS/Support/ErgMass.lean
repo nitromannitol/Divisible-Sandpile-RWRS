@@ -67,6 +67,7 @@ theorem emission_config_le [Infinite V] (hG : G.Connected) {σ : V → ℝ} {M :
     have hmin : min (RWRS.config G σ k v) 1 ≤ 1 := min_le_right _ _
     refine max_le (by nlinarith) (by nlinarith [hdpos v])
 
+
 /-- The mark at the root is independent of the rooted graph: a function of it
 times a function of the rooted graph integrates as the product. -/
 theorem lintegral_markIid_mark_mul (Q : Measure (RWRS.Net 0)) [IsProbabilityMeasure Q]

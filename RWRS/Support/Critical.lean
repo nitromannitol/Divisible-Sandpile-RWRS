@@ -197,6 +197,9 @@ theorem memLp_weighted_sum (S : Finset V) (w : V → ℝ) {f : ℝ → ℝ} (hf 
 
 end Weighted
 
+
+
+
 /-! ### The Green weights at a finite horizon -/
 
 section Graph

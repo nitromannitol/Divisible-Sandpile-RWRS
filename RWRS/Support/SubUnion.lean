@@ -121,4 +121,5 @@ theorem meas_lt_dyadicY_le_good [IsProbabilityMeasure ν] {p c Cp : ℝ} (nn : �
   rw [hset]
   exact meas_block_gt_le_good nn hFN hdeg m hint hm hsq hp hmom hc hCp hX hu
 
+
 end RWRS.Support

@@ -103,6 +103,7 @@ theorem lintegral_markIid (Q : Measure (Net 0)) [IsProbabilityMeasure Q] (ν : M
     (hm.comp measurable_markMap).aemeasurable]
   rfl
 
+
 /-! ### The rerooting average -/
 
 /-- The right side of the identity of `def:stationary-graph`, as a function of

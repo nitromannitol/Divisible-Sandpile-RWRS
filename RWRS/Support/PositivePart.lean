@@ -171,6 +171,7 @@ theorem RWRS.Support.positivePart_bound {Ω ι : Type*} [MeasurableSpace Ω] [Fi
   field_simp
   ring
 
+
 /-- The positive-part mean bound `positivePart_bound`, repackaged as an existential
 statement over some universal constant, witnessed here by `cStar`. -/
 theorem RWRS.Support.exists_positivePart :

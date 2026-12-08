@@ -42,6 +42,7 @@ theorem abs_payoff_trapRule_le (r : ℕ) (C : V → Finset V) (K : Finset V) (N 
     exact div_le_self (abs_nonneg _) (by exact_mod_cast (Nat.succ_le_of_lt (hdeg v hv)))
   exact le_trans h1 (le_trans h2 (mul_le_mul_of_nonneg_left h3 (by positivity)))
 
+
 /-- **The trap potential is dominated by the scenery on `K`.**  The killed
 Green function is largest at its source, so the potential at any position is
 bounded by the diagonal values times the absolute scenery on `K`. -/
@@ -66,5 +67,6 @@ theorem abs_trapPotential_le (K : Finset V)
             (killedGreenReal_nonneg_of_escape K hesc v v)) ?_
         rw [← Finset.mul_sum]
         exact le_of_eq (mul_comm _ _)
+
 
 end RWRS.Support

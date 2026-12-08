@@ -95,6 +95,7 @@ theorem payoff_cons (ξ : V → ℝ) (m : ℕ) (x : V) (X : ℕ → V) :
 /-- The payoff over zero steps is `0`. -/
 theorem payoff_zero (ξ : V → ℝ) (X : ℕ → V) : payoff G ξ 0 X = 0 := rfl
 
+
 /-- A stopping time that vanishes on the constant trajectory at `x` vanishes on
 every trajectory starting at `x`. -/
 theorem stopping_of_zero {τ : (ℕ → V) → ℕ} (hτ : IsStopping τ) {x : V} {X : ℕ → V}

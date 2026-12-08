@@ -156,6 +156,7 @@ theorem polyBlockConst_le {Cp : ℝ} (hCp : 0 ≤ Cp) (ν : Measure ℝ) {m p A 
         have h2 : (0:ℝ) < (2:ℝ) ^ ((k : ℝ) * (1 + E)) := Real.rpow_pos_of_pos (by norm_num) _
         nlinarith [h1, h2]
 
+
 /-- **The constant of the Gaussian term grows at the rate
 `2^{k(1+n+(α+δ)n)}`.** -/
 theorem gaussBlockConst_le {c : ℝ} (hc : 0 < c) (nn : ℕ) (ν : Measure ℝ) (m : ℝ)
@@ -251,5 +252,6 @@ theorem gaussBlockConst_le {c : ℝ} (hc : 0 < c) (nn : ℕ) (ν : Measure ℝ) 
         have h2' : (0:ℝ) < (2:ℝ) ^ ((k : ℝ) * (1 + (nn : ℝ) + (α + δ) * nn)) :=
           Real.rpow_pos_of_pos (by norm_num) _
         nlinarith [h1, h2']
+
 
 end RWRS.Support

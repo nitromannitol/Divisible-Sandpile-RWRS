@@ -185,6 +185,7 @@ theorem finite_netBallSet {m : ℕ} (N : RWRS.Net m) (r : ℕ) : (netBallSet N r
   rw [netBallSet_eq_closedBall]
   exact finite_closedBall (RWRS.netRoot N) r
 
+
 /-! ### The ball completed by the vertices the root cannot reach -/
 
 /-- The ball of radius `r` around the root, completed at every positive radius

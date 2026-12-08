@@ -20,6 +20,7 @@ namespace RWRS.Support
 open MeasureTheory
 open scoped ENNReal
 
+
 /-- The mark at the root of a marked net is a measurable function of the net. -/
 theorem measurable_netConfig_root :
     Measurable fun M : RWRS.Net 1 => RWRS.netConfig M (RWRS.netRoot M) := by
@@ -50,6 +51,7 @@ theorem integrable_markIid_mark_mul (Q : Measure (RWRS.Net 0)) [IsProbabilityMea
   rw [lintegral_markIid_mark_mul Q ν (f := fun z => ‖f z‖ₑ) hf.enorm
     (w := fun N => ‖w N‖ₑ) hw.enorm]
   exact ENNReal.mul_lt_top hfi.2 hwi.2
+
 
 /-- The Bochner form: the mark at the root is independent of the rooted graph. -/
 theorem integral_markIid_mark_mul (Q : Measure (RWRS.Net 0)) [IsProbabilityMeasure Q]

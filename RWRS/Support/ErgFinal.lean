@@ -576,6 +576,7 @@ theorem nearBound_le_one {N : RWRS.Net 0} (hN : RWRS.NetGood N) (r n : ℕ) :
   rw [Finset.sum_ite_eq F (RWRS.netRoot M) (fun _ => (1 : ℝ≥0∞))]
   by_cases h : RWRS.netRoot M ∈ F <;> simp [h]
 
+
 /-! ### The ergodicity of the marked law -/
 
 /-- For a rerooting-invariant `A` and a good network `N`, the marked average

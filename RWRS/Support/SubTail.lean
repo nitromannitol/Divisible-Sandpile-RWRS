@@ -83,6 +83,7 @@ theorem lintegral_ofReal_rpow_Ioi {a r : ℝ} (ha : 0 < a) (hr : r < -1) :
     exact Real.rpow_nonneg (ha.trans ht).le _
   rw [← ofReal_integral_eq_lintegral_ofReal hint hnn, integral_Ioi_rpow_of_lt hr ha]
 
+
 /-! ### The two pieces of a shifted polynomial tail -/
 
 /-- The layer-cake integral below the shift. -/
@@ -153,6 +154,7 @@ theorem lintegral_tail_Ioi {a K q s : ℝ} (ha : 0 < a) (hK : 0 ≤ K) (hq : 0 <
         rw [he]
         field_simp
         ring
+
 
 /-- The whole layer-cake integral of a shifted polynomial tail. -/
 theorem lintegral_tail_full {a K q s : ℝ} (ha : 0 < a) (hK : 0 ≤ K) (hq : 0 < q) (hqs : q < s) :
@@ -277,5 +279,6 @@ theorem clockH_le_rpow (A d_s η : ℝ) (hds : 0 < d_s) (hη : 0 < η) :
     calc max A 1 * clockSum (d_s / 2) n
         ≤ max A 1 * (1 + max T 0) := mul_le_mul_of_nonneg_left hcl hA0.le
       _ ≤ max A 1 * (1 + max T 0) * ((n : ℝ)) ^ η := by nlinarith
+
 
 end RWRS.Support

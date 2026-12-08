@@ -20,6 +20,7 @@ namespace RWRS.Support
 open MeasureTheory
 open scoped ENNReal
 
+
 /-- **Jensen's inequality for a convex power against a probability measure.** -/
 theorem lintegral_rpow_ge {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
     [IsProbabilityMeasure μ] {g : Ω → ℝ≥0∞} (hg : AEMeasurable g μ) {q : ℝ} (hq : 1 ≤ q) :
@@ -38,6 +39,7 @@ theorem lintegral_rpow_ge {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
         ≤ ((∫⁻ ω, g ω ^ q ∂μ) ^ (1 / q)) ^ q := ENNReal.rpow_le_rpow h hq0.le
       _ = ∫⁻ ω, g ω ^ q ∂μ := by
           rw [← ENNReal.rpow_mul, one_div, inv_mul_cancel₀ (ne_of_gt hq0), ENNReal.rpow_one]
+
 
 /-! ### The law of the excess -/
 
@@ -145,6 +147,7 @@ theorem extMean_map_sub_one_lt (ν : Measure ℝ) [IsProbabilityMeasure ν]
       linarith
     exact_mod_cast hlt
 
+
 /-! ### The moments of the odometer -/
 
 variable {V : Type*} {G : SimpleGraph V} [G.LocallyFinite]
@@ -215,5 +218,6 @@ theorem lintegral_odometerLimit_rpow_ne_top [Infinite V] [MeasurableSpace V]
             MeasureTheory.lintegral_prod _ (measurable_supPayoff_rpow q).aemeasurable]
   rw [hchain]
   exact le_iSup (fun x : V => ∫⁻ z, RWRS.supPayoff G z.1 z.2 ^ q ∂(RWRS.jointLaw G ν' x)) v
+
 
 end RWRS.Support

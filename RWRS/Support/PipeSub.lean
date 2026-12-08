@@ -147,6 +147,7 @@ theorem killedGreenReal_pipeSub (C : Set (List (Fin B) × ℕ)) (u v : pipeSites
       = RWRS.killedGreenReal (pipeGraph B L false) C u.1 v.1 := by
   rw [RWRS.killedGreenReal, RWRS.killedGreenReal, killedGreen_pipeSub]
 
+
 /-! ### Connectivity, infinitude and the degree bound -/
 
 /-- Every site of `pipeDepth` at most `n` is reachable from `pipeRootSub` in the tree of
@@ -185,6 +186,7 @@ theorem pipeSub_connected (hL : ∀ j, 1 ≤ j → 1 ≤ L j) : (pipeSub B L).Co
   intro u v
   exact ((reachable_pipeRootSub hL _ u le_rfl).symm).trans
     (reachable_pipeRootSub hL _ v le_rfl)
+
 
 /-- The site set `pipeSites B L` is infinite whenever `B ≥ 1`: the map sending a word `w` to
 `(w, 0)` is an injection from the infinite type of words. -/
@@ -248,5 +250,6 @@ theorem boundedDegree_pipeSub : RWRS.BoundedDegree (pipeSub B L) (2 * B + 3) := 
     simp [pipeNbrList, List.length_flatMap]
     ring
   omega
+
 
 end RWRS.Support

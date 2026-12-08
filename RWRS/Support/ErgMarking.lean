@@ -173,6 +173,7 @@ theorem ae_eq_const_of_isErgodicNet {m : ℕ} {P : Measure (RWRS.Net m)}
     exact ⟨(prob_compl_eq_zero_iff (hSmeas c)).2 hSc, hlow⟩
   exact hnull
 
+
 /-! ### The conditional probability of a mark event given the graph -/
 
 /-- `q(G,o) = P((G,o,σ) ∈ A | G,o)`, the conditional probability of a mark event
@@ -272,5 +273,6 @@ theorem exists_markProb_ae_eq (Q : Measure (RWRS.Net 0)) [IsProbabilityMeasure Q
       ne_top_of_le_ne_top ENNReal.one_ne_top (markAvg_indicator_le_one ν A N)
     rw [← hN, markProb, ENNReal.ofReal_toReal hne]
   rw [lintegral_congr_ae hpt, lintegral_const, measure_univ, mul_one]
+
 
 end RWRS.Support

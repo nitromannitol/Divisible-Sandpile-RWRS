@@ -105,4 +105,5 @@ theorem lintegral_localTimeOnSum_le [Infinite V] (hG : G.Connected) {d_s A p : â
     (fun v => walkExp_nonneg fun X => Real.rpow_nonneg (Nat.cast_nonneg _) p) fun S => ?_
   exact sum_walkExp_localTimeOn_rpow_le hG hds hsp hp x hab S
 
+
 end RWRS.Support

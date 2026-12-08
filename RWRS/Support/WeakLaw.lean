@@ -69,6 +69,7 @@ theorem sub_clamp_eq_zero {m M z : ℝ} (h : |z - m| ≤ M) : z - clamp m M z = 
   rw [abs_le] at h
   rw [clamp_of_mem (by linarith) (by linarith), sub_self]
 
+
 /-! ### The coordinates of the i.i.d. field -/
 
 variable {V : Type*}
@@ -108,6 +109,7 @@ theorem integrable_coord (ν : Measure ℝ) [IsProbabilityMeasure ν] (v : V) {f
   refine (integrable_map_measure ?_ (measurable_pi_apply v).aemeasurable).mp ?_
   · rw [map_eval_iidLaw ν v]; exact hf.aestronglyMeasurable
   · rw [map_eval_iidLaw ν v]; exact hf
+
 
 /-- A bounded measurable function on a finite measure space is integrable. -/
 theorem integrable_of_bounded {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsFiniteMeasure P]
@@ -163,6 +165,7 @@ theorem measureReal_tail_le (ν : Measure ℝ) [IsProbabilityMeasure ν] (m : �
       = t * (iidLaw V ν).real {ξ : V → ℝ | t ≤ W ξ} := by ring
     _ ≤ ∫ ξ, W ξ ∂(iidLaw V ν) := hmark
     _ ≤ (∑ v ∈ F, w v) * ∫ z, g z ∂ν := hmaj
+
 
 /-! ### The truncation, by Chebyshev's inequality -/
 
@@ -253,6 +256,7 @@ theorem measureReal_trunc_le (ν : Measure ℝ) [IsProbabilityMeasure ν] (m : �
                   rw [abs_pow]; exact pow_le_pow_left₀ (abs_nonneg _) (hbound v ξ) 2
           _ = 4 * M ^ 2 * w v ^ 2 := by simp
     _ = 4 * M ^ 2 * ∑ v ∈ F, w v ^ 2 := by rw [Finset.mul_sum]
+
 
 /-! ### The weak law -/
 

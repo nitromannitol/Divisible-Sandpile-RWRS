@@ -228,6 +228,7 @@ theorem exists_polyR_gaussian_bound {d_f s : ℝ} (hdf : 0 ≤ d_f) (hs : 0 < s)
         (mul_le_mul_of_nonneg_left habsorb (Real.rpow_nonneg (by norm_num) _))
         (Real.exp_nonneg _)
 
+
 /-- Pointwise Gaussian transitions and rooted volume growth supply exit control
 at every polynomial radius strictly above the diffusive scale. -/
 theorem polynomialExitBoundAt_of_pointwise (hG : G.Connected)
@@ -258,5 +259,6 @@ theorem polynomialExitBoundAt_of_pointwise (hG : G.Connected)
     _ ≤ A * (C * Real.exp (-((N : ℝ) ^ (2 * s)) / 4)) := h
     _ ≤ (A * C + 1) * Real.exp (-((N : ℝ) ^ (2 * s)) / 4) := by
       nlinarith [Real.exp_pos (-((N : ℝ) ^ (2 * s)) / 4)]
+
 
 end RWRS.Support

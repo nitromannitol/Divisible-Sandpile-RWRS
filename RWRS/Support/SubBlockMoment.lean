@@ -155,4 +155,5 @@ theorem exists_block_moment_bound [Infinite V] [MeasurableSpace V]
     have h6 : (0:ℝ) < ((2:ℝ) ^ e) ^ k := by positivity
     nlinarith [h5, h6]
 
+
 end RWRS.Support

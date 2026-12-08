@@ -106,6 +106,7 @@ theorem pipeFlow_of_neither {u v : pipeSites B L}
     pipeFlow B L u v = 0 :=
   pipeFlowAmb_of_neither h1 h2
 
+
 /-- **The unit flow is a genuine flow.**  `pipeFlow` is antisymmetric and supported on the edges
 of `pipeSub`, checked case by case with the predecessor lemmas above. -/
 theorem isFlow_pipeFlow (hL : ∀ j, 1 ≤ j → 1 ≤ L j) :

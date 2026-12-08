@@ -96,4 +96,6 @@ theorem integral_rulePayoffCapped_add_trapPotential (hG : G.Connected)
     exact hint'.const_mul c
   exact integral_walkExp hG hB N o _ hmeas hbd
 
+
+
 end RWRS.Support

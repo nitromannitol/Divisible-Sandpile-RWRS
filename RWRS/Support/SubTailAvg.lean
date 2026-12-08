@@ -117,6 +117,7 @@ theorem meas_lt_dyadicY_le_good_poly [IsProbabilityMeasure ν] {p c Cp : ℝ} (n
   refine Finset.sum_le_sum fun q _ => add_le_add ?_ le_rfl
   exact polyTerm_le hdeg hCp (by linarith) hT _ _ X
 
+
 /-- `lem:local-time` over a discrete interval, in the notation of this file. -/
 theorem lintegral_localTimeOnSum_le' [Infinite V] (hG : G.Connected) {d_s A p : ℝ}
     (hds : 0 < d_s) (hsp : RWRS.SpectralDimensionBound G d_s A) (hp : 1 ≤ p)
@@ -206,5 +207,6 @@ theorem meas_jointLaw_good_lt_dyadicY_le [Infinite V] (hG : G.Connected)
   have hb := lintegral_localTimeOnSum_le' hG hds hsp hp x hlt
   rw [hlen] at hb
   exact hb
+
 
 end RWRS.Support

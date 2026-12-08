@@ -107,6 +107,7 @@ theorem eventually_clock_ge [Infinite V] (hG : G.Connected) (x : V) (hrec : gree
         rw [Finset.sum_const, nsmul_eq_mul]; ring
     _ ≤ ∑ v ∈ F, greenTime G n x v := Finset.sum_le_sum hterm
 
+
 /-! ### The two ratios -/
 
 /-- The diagonal value of the finite-time Green function is negligible against
@@ -169,6 +170,7 @@ theorem tendsto_fluct_div_clock_sq [Infinite V] (hG : G.Connected) (x : V)
         rw [sq]
         exact ENNReal.mul_div_mul_right _ _ hne hnt
 
+
 /-- The `ℓ²` mass of the finite-time Green function is negligible against the
 square of its `ℓ¹` mass, in real form. -/
 theorem tendsto_sumSq_div_clock_sq [Infinite V] (hG : G.Connected) (x : V)
@@ -187,6 +189,7 @@ theorem tendsto_sumSq_div_clock_sq [Infinite V] (hG : G.Connected) (x : V)
     exact mul_le_mul_of_nonneg_right (greenTime_le_diag hG n x v) (greenTime_nonneg n x v)
   refine le_trans (div_le_div_of_nonneg_right hsum (by positivity)) (le_of_eq ?_)
   field_simp
+
 
 /-! ### The diagonal value against the `ℓ²` mass
 

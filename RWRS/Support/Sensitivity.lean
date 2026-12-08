@@ -137,6 +137,7 @@ theorem isLUB_value [Infinite V] (hG : G.Connected) (ξ : V → ℝ) (n : ℕ) (
   rw [hv]
   exact h
 
+
 open scoped Classical in
 /-- Resampling at `v` and then resampling back to the original value `ξ v`
 recovers `ξ`. -/

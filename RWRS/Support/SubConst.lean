@@ -162,4 +162,5 @@ theorem meas_jointLaw_good_lt_dyadicY_le_const [Infinite V] [MeasurableSpace V]
     congr 1
     ring
 
+
 end RWRS.Support

@@ -111,6 +111,7 @@ theorem isProbabilityMeasure_markIid (Q : Measure (RWRS.Net 0)) [IsProbabilityMe
   rw [markIid_eq_map]
   exact inferInstance
 
+
 /-- The conditional law of an i.i.d. marked network given the rerooting-invariant
 events of the underlying rooted graph is the i.i.d. marking of the conditional
 law of the rooted graph.  This is the step of `rwrs.tex:337-340` at which the

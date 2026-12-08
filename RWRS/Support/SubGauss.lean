@@ -21,6 +21,7 @@ open scoped ENNReal
 
 variable {V : Type*} {ν : Measure ℝ}
 
+
 /-- A weighted sum whose variance vanishes is almost surely zero. -/
 theorem ae_weighted_sum_eq_zero_of_var_zero [IsProbabilityMeasure ν] (S : Finset V) (w : V → ℝ)
     {f : ℝ → ℝ} (hfsq : Integrable (fun z => f z ^ 2) ν)
@@ -101,6 +102,8 @@ theorem meas_weighted_sum_ge_gaussian_le [IsProbabilityMeasure ν] {p c Cp : ℝ
         ≤ Real.exp (-c * t ^ 2 / Bb ^ 2) := Real.exp_le_exp.2 hle
     linarith
 
+
+
 /-- The Gaussian remainder of `eq:w-tail` as a polynomial tail of order `2n`. -/
 theorem two_exp_neg_le (n : ℕ) {c t B2 : ℝ} (hc : 0 < c) (ht : 0 < t) (hB : 0 < B2) :
     2 * Real.exp (-c * t ^ 2 / B2)
@@ -123,5 +126,6 @@ theorem two_exp_neg_le (n : ℕ) {c t B2 : ℝ} (hc : 0 < c) (ht : 0 < t) (hB : 
       = 2 * Real.exp (-(c * t ^ 2 / B2)) := by rw [heq]
     _ ≤ 2 * ((Nat.factorial n : ℝ) * (B2 / c) ^ n / t ^ (2 * n)) := by linarith
     _ = 2 * (Nat.factorial n : ℝ) * (B2 / c) ^ n / t ^ (2 * n) := by ring
+
 
 end RWRS.Support

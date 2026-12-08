@@ -84,4 +84,5 @@ theorem exists_params (p : ℝ) (hp3 : p < 3) :
       min_le_right _ _
     linarith)
 
+
 end RWRS.Support

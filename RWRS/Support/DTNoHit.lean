@@ -176,4 +176,5 @@ theorem indicator_sum_hitEvent_add_noHit (C : ℕ → Finset V) (ε : ℝ) (ℓ 
     rw [Set.indicator_of_mem (Set.mem_ofPred.2 fun i _ => hex i (by omega)) _]
     ring
 
+
 end RWRS.Support

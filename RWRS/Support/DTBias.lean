@@ -89,6 +89,7 @@ theorem integral_earlierBlock_le (ν : Measure ℝ) [IsProbabilityMeasure ν]
     _ ≤ (∫ z, |z| ∂ν) * (∑ v ∈ C j, RWRS.killedGreenReal G (K : Set V) v y)
           * (((RWRS.iidLaw V ν (hitEvent C ε i)).toReal) / q) := hmul
 
+
 omit [DecidableEq V] in
 /-- **On the trap event, the current block contributes at most `-8m`.** -/
 theorem currentBlock_le (K : Finset V) (C : ℕ → Finset V) (i : ℕ) (y : V) (m ε : ℝ)
@@ -191,6 +192,8 @@ theorem integral_currentBlock_le (ν : Measure ℝ) [IsProbabilityMeasure ν]
     simp [Measure.real]
   rw [hintg2] at hmono
   exact hmono
+
+
 
 /-- **The summed earlier-block contribution to the conditional bias bound.**
 Summing `integral_earlierBlock_le` over `j < i` and capping the total weight
@@ -398,5 +401,6 @@ theorem integral_conditionalBias_le (ν : Measure ℝ) [IsProbabilityMeasure ν]
     exact mul_comm _ _
   rw [integral_congr_ae (Filter.Eventually.of_forall hrest2), hb3, add_zero]
   linarith [hb1, hb2]
+
 
 end RWRS.Support
