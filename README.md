@@ -327,6 +327,5 @@ voltage function behind the cited results proved here; the comparator audit in
 
 ## License
 
-The Lean code in this repository is licensed under the **Apache License 2.0**
-(see [`LICENSE`](LICENSE)).  The paper source in `paper/` is included for
-reference and is not covered by the Apache license.
+The Lean library, software, documentation and included paper are distributed under the
+[Apache License 2.0](LICENSE). Cited third-party works and dependencies retain their own licenses.
