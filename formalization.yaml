@@ -10,11 +10,14 @@ project:
     bounded-degree graphs at mean above one and at mean one (Theorem 1.2), its
     stabilization below mean one under a moment condition (Theorem 1.3), and
     every other labelled statement of the paper, including the stationary and
-    critical cases and the sharpness constructions.  Of the nine results the
-    paper cites from the literature, eight are proved here and the ergodic
-    decomposition of stationary random networks is an explicit hypothesis of
-    the statements that use it.  The three main theorems are independently
-    checked using the RWRSAudit/ comparator pairs.
+    critical cases and the sharpness constructions.  All nine results the
+    paper cites from the literature are proved here.  One of them, the ergodic
+    decomposition of stationary random networks (proved as
+    RWRS.External.ergodicDecomposition), is an explicit hypothesis of the two
+    frozen statements whose proofs use it, RWRS.Frozen.stationaryPhase and
+    RWRS.Frozen.zeroOneStationary; the final theorems RWRS.stationaryPhase and
+    RWRS.zeroOneStationary state the same results without it.  The three main
+    theorems are independently checked using the RWRSAudit/ comparator pairs.
   authors:
     - "Ahmed Bou-Rabee"
   responsible_maintainers:
@@ -51,7 +54,7 @@ related_formalizations:
     relationship: "builds-on"
     note: >-
       Ahmed Bou-Rabee, Lattice-Probability (public Lean library, pinned git
-      dependency at commit 9d44b4d4670df393bb86ac5a4e042f215001cddf).  It
+      dependency at commit 696c095c298f90b1f0a6f735e4d372ebd1f96c20).  It
       supplies the probability inequalities, the heat kernel estimates and the
       voltage function behind the cited results proved here.  It is a separate
       formalization by the same author, also written with AI models.
@@ -85,7 +88,11 @@ status:
     RWRS.Frozen.zeroOneStationary) take it as an explicit hypothesis, and
     RWRS.stationaryPhase and RWRS.zeroOneStationary
     (RWRS/StationaryTheorems.lean) restate them without it; ASSUMPTIONS.md
-    lists it with its Lean statement and proof.
+    lists it with its Lean statement and proof.  The nine cited results are
+    ten statements of ledger/manifest.yaml, which the README status counts:
+    the bounded voltage function has two, its case of a transient graph
+    (RWRS.External.voltageFunction) and the general form on every infinite
+    connected graph (RWRS.External.voltageFunction_of_connected).
     Not formalized: the open questions of Section 9, the proof ideas and
     related work of Sections 1.1 and 1.2, the example and remark environments,
     and the figures.  The main theorems are stated in full in
@@ -174,10 +181,13 @@ fidelity:
     bound before the quantities they must not depend on.  Theorem 1.3 uses the
     cited displacement input in its pointwise Carne-Varopoulos form, proved
     outright, and its part (ii) derives the exit estimate it needs from that
-    bound, a degree bound and volume growth at the origin.  The cited result
-    that is not proved enters as a hypothesis whose Lean statement is in
-    ASSUMPTIONS.md; that it renders the cited theorem faithfully is a reading,
-    not a check.
+    bound, a degree bound and volume growth at the origin.  The ergodic
+    decomposition of stationary random networks enters the frozen statements
+    RWRS.Frozen.stationaryPhase and RWRS.Frozen.zeroOneStationary as a
+    hypothesis whose Lean statement is in ASSUMPTIONS.md; it is proved as
+    RWRS.External.ergodicDecomposition, and RWRS.stationaryPhase and
+    RWRS.zeroOneStationary state both results without it.  That this Lean
+    statement renders the cited theorem faithfully is a reading, not a check.
 
 review:
   status: "author-verified"
